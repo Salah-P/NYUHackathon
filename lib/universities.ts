@@ -36,9 +36,16 @@ export const UNIVERSITIES: University[] = [
   { value: "waljat", name: "Waljat Colleges of Applied Sciences", city: "Rusayl", initials: "WCAS" },
 ]
 
-export const FEATURED_UNIVERSITIES = UNIVERSITIES.filter((university) =>
-  ["squ", "su", "unizwa", "du", "mec", "gutech"].includes(university.value)
+// Current launch is limited to National University of Science and Technology.
+// Keep the full UNIVERSITIES catalog so more campuses can be enabled later.
+export const ALLOWED_EMAIL_DOMAIN = "nu.edu.om"
+export const ACTIVE_UNIVERSITY_VALUES = ["nust"] as const
+
+export const ACTIVE_UNIVERSITIES = UNIVERSITIES.filter((university) =>
+  ACTIVE_UNIVERSITY_VALUES.includes(university.value as (typeof ACTIVE_UNIVERSITY_VALUES)[number])
 )
+
+export const FEATURED_UNIVERSITIES = ACTIVE_UNIVERSITIES
 
 export function getUniversityName(value: string): string {
   if (value === "other") return "Other University"

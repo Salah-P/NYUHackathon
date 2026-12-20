@@ -13,7 +13,7 @@ const faqData = [
   {
     id: "email-verification",
     question: "How do I verify my university email?",
-    answer: "Sign up with your university email ending in .edu or .edu.om. You'll receive a verification link."
+    answer: "Sign up with your National University of Science and Technology email ending in @nu.edu.om. You'll receive a verification link."
   },
   {
     id: "safety",

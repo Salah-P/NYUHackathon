@@ -303,7 +303,7 @@ export function RouteSelectionMap({
       }
 
       const result = await new Promise<google.maps.DirectionsResult>((resolve, reject) => {
-        directionsServiceRef.current!.route(request, (result: google.maps.DirectionsResult | null, status: google.maps.DirectionsStatus) => {
+        directionsServiceRef.current!.route(request, (result: google.maps.DirectionsResult | null, status: google.maps.DirectionsStatusString) => {
           if (status === google.maps.DirectionsStatus.OK && result) {
             resolve(result)
           } else {

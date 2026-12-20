@@ -22,7 +22,7 @@ export default function AboutPage() {
     {
       icon: Users,
       title: "Student Community",
-      description: "Building connections between university students across Oman, fostering friendships and reducing carbon footprint together."
+      description: "Building connections between National University of Science and Technology students, fostering friendships and reducing carbon footprint together."
     },
     {
       icon: Leaf,
@@ -95,9 +95,9 @@ export default function AboutPage() {
                 convenient, and sustainable.
               </p>
               <p className="text-lg text-gray-700 leading-relaxed">
-                Today, Wasla has grown into Oman's first student-exclusive carpooling platform, connecting 
-                verified university students across the country and making transportation more affordable 
-                while reducing our collective environmental impact.
+                Today, Wasla is launching as Oman's student-exclusive carpooling platform for National University of Science and Technology, connecting 
+                verified NUST students and making transportation more affordable 
+                while reducing our collective environmental impact. More universities will be added in a later release.
               </p>
             </div>
             
@@ -107,7 +107,7 @@ export default function AboutPage() {
                   <div className="w-20 h-20 mx-auto bg-white rounded-full flex items-center justify-center shadow-lg">
                     <Car className="w-10 h-10 text-emerald-600" />
                   </div>
-                  <p className="text-gray-600 font-medium">Students connecting across Oman</p>
+                  <p className="text-gray-600 font-medium">NUST students connecting on campus</p>
                 </div>
               </div>
             </div>
@@ -124,7 +124,7 @@ export default function AboutPage() {
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <p className="text-2xl font-semibold text-gray-800 leading-relaxed">
               To revolutionize student transportation in Oman by creating a safe, affordable, 
-              and sustainable carpooling community that connects verified university students across the country.
+              and sustainable carpooling community that currently connects verified National University of Science and Technology students.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
               <div className="text-center">
@@ -169,7 +169,7 @@ export default function AboutPage() {
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-4">1. Sign Up</h3>
               <p className="text-gray-600 leading-relaxed">
-                Create your account with your university email and verify your student status to join our community.
+                Create your account with your @nu.edu.om email and verify your student status to join our community.
               </p>
             </Card>
             
@@ -223,7 +223,7 @@ export default function AboutPage() {
           <div className="max-w-4xl mx-auto text-center space-y-8">
             <h2 className="text-4xl font-bold mb-4">Join the Wasla Community</h2>
             <p className="text-xl opacity-90 max-w-2xl mx-auto leading-relaxed">
-              Be part of the growing community of students making transportation more sustainable, affordable, and connected across Oman.
+              Be part of the growing NUST community making transportation more sustainable, affordable, and connected.
             </p>
             
             {/* Statistics */}

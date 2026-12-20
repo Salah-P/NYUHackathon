@@ -2,7 +2,7 @@ export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Wasla",
-  "description": "Student carpooling platform connecting university students across Oman for safe, affordable, and sustainable travel",
+  "description": "Student carpooling platform connecting National University of Science and Technology students in Oman for safe, affordable, and sustainable travel",
   "url": "https://wasla.om",
   "logo": {
     "@type": "ImageObject",
@@ -47,7 +47,7 @@ export const websiteSchema = {
   "@type": "WebSite",
   "name": "Wasla",
   "url": "https://wasla.om",
-  "description": "Connect with verified university students for safe, affordable carpooling across Oman",
+  "description": "Connect with verified National University of Science and Technology students for safe, affordable carpooling in Oman",
   "publisher": {
     "@type": "Organization",
     "name": "Wasla",

@@ -3,6 +3,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
 import { useRouter } from 'next/navigation'
 import { getUniversityName } from '@/lib/universities'
+import { isUniversityEmail } from '@/lib/form-validation'
 
 interface User {
   id: string
@@ -41,8 +42,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     {
       id: "test-user-001",
       name: "Ahmed Al Mansouri",
-      email: "test.user@squ.edu.om",
-      university: "Sultan Qaboos University",
+      email: "test.user@nu.edu.om",
+      university: "National University of Science and Technology",
       gender: "male",
       phone: "+968 9123 4567",
       rating: 4.8,
@@ -52,8 +53,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     {
       id: "test-user-002", 
       name: "Fatima Al Zaabi",
-      email: "fatima.test@su.edu.om",
-      university: "Sohar University",
+      email: "fatima.test@nu.edu.om",
+      university: "National University of Science and Technology",
       gender: "female",
       phone: "+968 9234 5678",
       rating: 4.9,
@@ -63,8 +64,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     {
       id: "test-user-003",
       name: "Mohammed Al Hashimi", 
-      email: "mohammed.test@unizwa.edu.om",
-      university: "The University of Nizwa",
+      email: "mohammed.test@nu.edu.om",
+      university: "National University of Science and Technology",
       gender: "male",
       phone: "+968 9345 6789",
       rating: 4.7,
@@ -156,6 +157,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     )
     
     if (foundStoredUser) {
+      if (!isUniversityEmail(foundStoredUser.email)) {
+        return null
+      }
       // Return user without password
       const { password: _, ...userWithoutPassword } = foundStoredUser
       return userWithoutPassword
@@ -163,9 +167,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     // Fallback: Test credentials for easy demo access
     const testCredentials = [
-      { email: "test@squ.edu.om", password: "test123", userIndex: 0 },
-      { email: "demo@su.edu.om", password: "demo456", userIndex: 1 },
-      { email: "admin@unizwa.edu.om", password: "admin789", userIndex: 2 },
+      { email: "test@nu.edu.om", password: "test123", userIndex: 0 },
+      { email: "demo@nu.edu.om", password: "demo456", userIndex: 1 },
+      { email: "admin@nu.edu.om", password: "admin789", userIndex: 2 },
     ]
 
     // Find matching credentials
@@ -182,7 +186,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user => user.email.toLowerCase() === emailOrId.toLowerCase()
     )
     
-    if (user && password === "password123") {
+    if (user && password === "password123" && isUniversityEmail(user.email)) {
       return user
     }
 
@@ -199,7 +203,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (savedUser) {
         const parsedUser = JSON.parse(savedUser)
         // Validate the parsed user has required fields
-        if (parsedUser && typeof parsedUser === 'object' && parsedUser.id && parsedUser.email) {
+        if (parsedUser && typeof parsedUser === 'object' && parsedUser.id && parsedUser.email && isUniversityEmail(parsedUser.email)) {
           setUser(parsedUser)
         } else {
           // Invalid user data, clear it
@@ -222,7 +226,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setTimeout(() => {
         const foundUser = findUserByCredentials(emailOrId, password)
         
-        if (foundUser) {
+        if (foundUser && isUniversityEmail(foundUser.email)) {
           // Calculate rating from reviews
           const reviews = getUserReviews(foundUser.id)
           const calculatedRating = calculateAverageRating(reviews)
@@ -288,11 +292,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Simulate API call
     return new Promise((resolve) => {
       setTimeout(() => {
+        if (!isUniversityEmail(userData.email)) {
+          setIsLoading(false)
+          resolve(false)
+          return
+        }
+
         const newUser: User & { balance?: number; totalEarnings?: number; totalSpent?: number; thisMonthEarnings?: number; thisMonthSpent?: number } = {
           id: Date.now().toString(),
           name: userData.name,
           email: userData.email,
-          university: getUniversityName(userData.university),
+          university: getUniversityName(userData.university || "nust"),
           gender: userData.gender,
           phone: userData.phone,
           rating: 0.0, // New users start with no rating

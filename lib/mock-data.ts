@@ -50,8 +50,8 @@ export interface Transaction {
 export const mockUser: User = {
   id: "1",
   name: "Ahmed Al Mansouri",
-  email: "ahmed.almansouri@squ.edu.om",
-  university: "Sultan Qaboos University",
+  email: "ahmed.almansouri@nu.edu.om",
+  university: "National University of Science and Technology",
   gender: "male",
   phone: "+968 9123 4567",
   rating: 4.8,
@@ -73,7 +73,7 @@ export const mockRides: Ride[] = [
     totalSeats: 3,
     costPerPerson: 2.5,
     genderPreference: "any",
-    university: "Sultan Qaboos University",
+    university: "National University of Science and Technology",
     status: "available",
   },
   {
@@ -89,7 +89,7 @@ export const mockRides: Ride[] = [
     totalSeats: 3,
     costPerPerson: 2.0,
     genderPreference: "any",
-    university: "Middle East College",
+    university: "National University of Science and Technology",
     status: "available",
   },
   {
@@ -105,7 +105,7 @@ export const mockRides: Ride[] = [
     totalSeats: 2,
     costPerPerson: 1.5,
     genderPreference: "female",
-    university: "The University of Nizwa",
+    university: "National University of Science and Technology",
     status: "available",
   },
   {
@@ -121,7 +121,7 @@ export const mockRides: Ride[] = [
     totalSeats: 3,
     costPerPerson: 1.0,
     genderPreference: "any",
-    university: "Sohar University",
+    university: "National University of Science and Technology",
     status: "available",
   },
   {
@@ -137,7 +137,7 @@ export const mockRides: Ride[] = [
     totalSeats: 3,
     costPerPerson: 1.5,
     genderPreference: "any",
-    university: "Dhofar University",
+    university: "National University of Science and Technology",
     status: "available",
   },
 ]

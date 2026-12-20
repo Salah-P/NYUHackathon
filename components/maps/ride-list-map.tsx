@@ -164,8 +164,7 @@ const RideListMap: React.FC<RideListMapProps> = ({
       // Responsive controls
       controlSize: window.innerWidth < 768 ? 32 : 40,
       zoomControlOptions: {
-        position: window.google.maps.ControlPosition.RIGHT_BOTTOM,
-        style: window.google.maps.ZoomControlStyle.SMALL
+        position: window.google.maps.ControlPosition.RIGHT_BOTTOM
       }
     })
 
@@ -212,7 +211,7 @@ const RideListMap: React.FC<RideListMapProps> = ({
       travelMode: window.google.maps.TravelMode.DRIVING
     }
 
-    directionsService.route(request, (result, status) => {
+    directionsService.route(request, (result: google.maps.DirectionsResult | null, status: google.maps.DirectionsStatus | google.maps.DirectionsStatusString) => {
       if (status === window.google.maps.DirectionsStatus.OK && result) {
         directionsRenderer.setDirections(result)
         routesRef.current.push(directionsRenderer as any)
@@ -349,8 +348,9 @@ const RideListMap: React.FC<RideListMapProps> = ({
       
       // Ensure minimum zoom level
       const listener = window.google.maps.event.addListener(mapInstanceRef.current, 'idle', () => {
-        if (mapInstanceRef.current && mapInstanceRef.current.getZoom() > 15) {
-          mapInstanceRef.current.setZoom(15)
+        const zoom = mapInstanceRef.current?.getZoom()
+        if (zoom !== undefined && zoom > 15) {
+          mapInstanceRef.current?.setZoom(15)
         }
         window.google.maps.event.removeListener(listener)
       })

@@ -530,16 +530,16 @@ export default function PrivacyPolicy() {
                 </div>
 
                 <p>
-                  As a platform focused on university student carpooling, we require users to be currently 
-                  enrolled university students. This inherently limits our user base to adults or young adults 
-                  attending higher education institutions.
+                  As a platform focused on university student carpooling, we currently require users to be currently 
+                  enrolled students at the National University of Science and Technology. This inherently limits our user base to adults or young adults 
+                  attending that institution.
                 </p>
 
                 <h3 className="text-xl font-medium text-gray-900">Age Verification</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>University Email Required:</strong> All users must have a valid university email 
-                    address (.edu or .edu.om domains)
+                    address (@nu.edu.om)
                   </li>
                   <li>
                     <strong>Student Status Verification:</strong> We verify university enrollment status 

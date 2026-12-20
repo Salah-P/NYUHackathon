@@ -13,7 +13,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { AlertCircle, Mail, Lock, CheckCircle } from "lucide-react"
 import { Logo } from "@/components/logo"
-import { validateEmail, validateRequired } from "@/lib/form-validation"
+import { getUniversityEmailError, isUniversityEmail, validateEmail, validateRequired } from "@/lib/form-validation"
 import { FormFieldWithError } from "@/components/ui/form-field-with-error"
 import { useToast } from "@/hooks/use-toast"
 import { measureFormSubmission } from "@/lib/performance-monitor"
@@ -46,8 +46,10 @@ export function LoginForm() {
         if (!value.trim()) {
           error = "Email or University ID is required"
         } else if (value.includes("@")) {
-          // It's an email - validate email format but don't require university domain for now
-          error = validateEmail(value, false) // Don't require university domain for testing
+          error = validateEmail(value, true)
+          if (!error && !isUniversityEmail(value)) {
+            error = getUniversityEmailError()
+          }
         }
         // If it's not an email (like U12345), no validation needed
         break
@@ -197,13 +199,13 @@ export function LoginForm() {
             <Input
               id="emailOrId"
               type="text"
-              placeholder="your.name@squ.edu.om or U12345"
+              placeholder="your.name@nu.edu.om or U12345"
               value={formData.emailOrId}
               onChange={(e) => handleFieldChange("emailOrId", e.target.value)}
               onBlur={(e) => handleFieldBlur("emailOrId", e.target.value)}
               leftIcon={Mail}
               className="h-12 rounded-xl border-2"
-              helperText="Enter your university email or student ID"
+              helperText="Enter your @nu.edu.om email or student ID"
               errorMessage={errors.emailOrId}
               isValid={!errors.emailOrId && formData.emailOrId.length > 0}
               required

@@ -31,7 +31,7 @@ interface LocationSearchInputProps {
 declare global {
   interface Window {
     google: any
-    initMap: () => void
+    initMap?: () => void
   }
 }
 

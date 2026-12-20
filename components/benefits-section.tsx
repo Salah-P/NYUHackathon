@@ -43,7 +43,7 @@ export function BenefitsSection() {
     {
       icon: GraduationCap,
       title: "Verified Network",
-      description: "Only students with university email IDs can join."
+      description: "Only National University of Science and Technology students with @nu.edu.om emails can join."
     },
     {
       icon: DollarSign,

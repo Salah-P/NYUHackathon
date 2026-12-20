@@ -39,7 +39,7 @@ function PickupConfirmationPageContent() {
     time: "14:30",
     availableSeats: 2,
     totalSeats: 3,
-    university: "SQU",
+    university: "National University of Science and Technology",
   }
 
   const formattedDate = new Date(rideDetails.date).toLocaleDateString("en-US", {

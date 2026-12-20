@@ -11,7 +11,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { useAuth } from "@/lib/auth-context"
 import { Camera, X, Check } from "lucide-react"
 import { toast } from "@/hooks/use-toast"
-import { UNIVERSITIES, getUniversityLabel } from "@/lib/universities"
+import { ACTIVE_UNIVERSITIES, getUniversityLabel } from "@/lib/universities"
+import { getUniversityEmailError, isUniversityEmail } from "@/lib/form-validation"
 
 interface EditProfileModalProps {
   isOpen: boolean
@@ -78,11 +79,10 @@ export function EditProfileModal({ isOpen, onClose }: EditProfileModalProps) {
       }
 
       // Validate email format
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-      if (!emailRegex.test(formData.email)) {
+      if (!isUniversityEmail(formData.email)) {
         toast({
           title: "Invalid Email",
-          description: "Please enter a valid email address.",
+          description: getUniversityEmailError(),
           variant: "destructive"
         })
         return
@@ -151,13 +151,10 @@ export function EditProfileModal({ isOpen, onClose }: EditProfileModalProps) {
     }
   }
 
-  const universityOptions = [
-    ...UNIVERSITIES.map((university) => ({
-      value: university.value,
-      label: getUniversityLabel(university),
-    })),
-    { value: "other", label: "Other University" },
-  ]
+  const universityOptions = ACTIVE_UNIVERSITIES.map((university) => ({
+    value: university.name,
+    label: getUniversityLabel(university),
+  }))
 
   const genderOptions = [
     { value: "male", label: "Male" },
@@ -282,7 +279,7 @@ export function EditProfileModal({ isOpen, onClose }: EditProfileModalProps) {
                 </SelectTrigger>
                 <SelectContent>
                   {universityOptions.map((option) => (
-                    <SelectItem key={option.value} value={option.label}>
+                    <SelectItem key={option.value} value={option.value}>
                       {option.label}
                     </SelectItem>
                   ))}

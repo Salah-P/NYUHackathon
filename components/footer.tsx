@@ -1,10 +1,5 @@
 "use client"
 
-import Link from "next/link"
-import { Facebook, Twitter, Instagram, Mail } from "lucide-react"
-import { Logo } from "@/components/logo"
-import { useAuth } from "@/lib/auth-context"
-
 export default function Footer() {
   return (
     <footer className="w-full bg-black text-white py-10 mt-16 border-t border-[#FFD700]">

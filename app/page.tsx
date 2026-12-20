@@ -3,7 +3,7 @@ import { HomePageClient } from "./home-page-client"
 
 export const metadata: Metadata = {
   title: "Wasla - Safe Student Carpooling in Oman",
-  description: "Connect with verified university students for safe, affordable carpooling across Oman. Save money, meet friends, travel sustainably.",
+  description: "Connect with verified National University of Science and Technology students for safe, affordable carpooling in Oman. Save money, meet friends, travel sustainably.",
 }
 
 // Cache control for the landing page

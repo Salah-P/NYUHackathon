@@ -2,8 +2,13 @@
  * Form validation utilities for Wasla
  */
 
-// Email validation for university domains
-const UNIVERSITY_EMAIL_PATTERN = /^[a-zA-Z0-9._%+-]+@(.*\.(edu|edu\.om))$/i
+import { ALLOWED_EMAIL_DOMAIN } from "@/lib/universities"
+
+// Current launch accepts only National University of Science and Technology emails.
+const UNIVERSITY_EMAIL_PATTERN = new RegExp(
+  `^[a-zA-Z0-9._%+-]+@${ALLOWED_EMAIL_DOMAIN.replace(/\./g, "\\.")}$`,
+  "i"
+)
 const GENERAL_EMAIL_PATTERN = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
 
 // Phone number pattern for Oman
@@ -23,6 +28,10 @@ export function isUniversityEmail(email: string): boolean {
   return UNIVERSITY_EMAIL_PATTERN.test(email.trim())
 }
 
+export function getUniversityEmailError(): string {
+  return `Please use your National University of Science and Technology email (example@${ALLOWED_EMAIL_DOMAIN}).`
+}
+
 /**
  * Validates email format and university domain
  */
@@ -36,7 +45,7 @@ export function validateEmail(email: string, requireUniversityDomain = false): s
   }
 
   if (requireUniversityDomain && !UNIVERSITY_EMAIL_PATTERN.test(email)) {
-    return "Email must be from a university domain (.edu or .edu.om)"
+    return `Email must be a National University of Science and Technology address (@${ALLOWED_EMAIL_DOMAIN})`
   }
 
   return null

@@ -18,17 +18,15 @@ export const metadata: Metadata = {
     default: "Wasla - Student Carpooling Across Oman",
     template: "%s | Wasla"
   },
-  description: "Connect with verified university students for safe, affordable carpooling across Oman. Save money, meet friends, travel sustainably.",
+  description: "Connect with verified National University of Science and Technology students for safe, affordable carpooling in Oman. Save money, meet friends, travel sustainably.",
   keywords: [
     "carpooling",
     "students",
     "Oman",
     "university",
-    "SQU",
-    "Sohar University",
-    "University of Nizwa",
-    "Dhofar University",
-    "Middle East College",
+    "NUST",
+    "National University of Science and Technology",
+    "nu.edu.om",
     "rides",
     "carpool",
     "muscat",
@@ -65,7 +63,7 @@ export const metadata: Metadata = {
     url: "https://wasla.om", // Update with your actual domain
     siteName: "Wasla",
     title: "Wasla - Student Carpooling Across Oman",
-    description: "Connect with verified university students for safe, affordable carpooling across Oman. Save money, meet friends, travel sustainably.",
+    description: "Connect with verified National University of Science and Technology students for safe, affordable carpooling in Oman. Save money, meet friends, travel sustainably.",
     images: [
       {
         url: "/og-image.svg", // Generated social share image
@@ -79,7 +77,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Wasla - Student Carpooling Across Oman",
-    description: "Connect with verified university students for safe, affordable carpooling across Oman. Save money, meet friends, travel sustainably.",
+    description: "Connect with verified National University of Science and Technology students for safe, affordable carpooling in Oman. Save money, meet friends, travel sustainably.",
     images: ["/og-image.svg"], // Using the same OG image for Twitter
     creator: "@wasla_om", // Update with your actual Twitter handle
     site: "@wasla_om", // Update with your actual Twitter handle
@@ -133,7 +131,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} scroll-smooth`}>
         {/* Structured Data - Organization Schema */}
         <Script

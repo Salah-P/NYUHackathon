@@ -21,7 +21,7 @@ import { SearchX, Map, List, ArrowLeft, Filter, X } from "lucide-react"
 // Use mock rides with pickup/dropoff + lat/lng for map compatibility
 import { getMockRides } from "@/lib/mock-rides"
 import type { Ride } from "@/lib/mock-rides"
-import { UNIVERSITIES } from "@/lib/universities"
+import { ACTIVE_UNIVERSITIES } from "@/lib/universities"
 
 // Lazy load map components
 const RideListMap = lazy(() => import("@/components/maps/ride-list-map"))
@@ -252,7 +252,7 @@ export function FindRidePageClient() {
                       const iso = date ? format(date, 'yyyy-MM-dd') : ''
                       setFilters(prev => ({ ...prev, date: iso }))
                     }}
-                    initialFocus
+                    autoFocus
                     captionLayout="dropdown"
                   />
                 </PopoverContent>
@@ -283,7 +283,7 @@ export function FindRidePageClient() {
                 </SelectTrigger>
                 <SelectContent className="bg-black text-white border-[#FFD700]">
                   <SelectItem value="all" className="text-white hover:bg-gray-800">All Universities</SelectItem>
-                  {UNIVERSITIES.map((university) => (
+                  {ACTIVE_UNIVERSITIES.map((university) => (
                     <SelectItem key={university.value} value={university.value} className="text-white hover:bg-gray-800">
                       {university.name}
                     </SelectItem>

@@ -17,8 +17,8 @@ import { AlertCircle, Upload, X, CheckCircle } from "lucide-react"
 import { Logo } from "@/components/logo"
 import { useToast } from "@/hooks/use-toast"
 import { PasswordStrength } from "@/components/ui/password-strength"
-import { UNIVERSITIES, getUniversityLabel } from "@/lib/universities"
-import { isUniversityEmail } from "@/lib/form-validation"
+import { ACTIVE_UNIVERSITIES, getUniversityLabel } from "@/lib/universities"
+import { getUniversityEmailError, isUniversityEmail } from "@/lib/form-validation"
 
 export function SignupForm() {
   const router = useRouter()
@@ -29,7 +29,7 @@ export function SignupForm() {
     email: "",
     password: "",
     confirmPassword: "",
-    university: "",
+    university: "nust",
     gender: "",
     phone: "",
     countryCode: "+968",
@@ -44,7 +44,7 @@ export function SignupForm() {
 
   const validateEmail = (email: string) => {
     if (email && !isUniversityEmail(email)) {
-      setEmailError("Please use your official university email (example@squ.edu.om).")
+      setEmailError(getUniversityEmailError())
     } else {
       setEmailError("")
     }
@@ -76,7 +76,7 @@ export function SignupForm() {
     setSuccess(false)
 
     if (!isUniversityEmail(formData.email)) {
-      setError("Please use your official university email (example@squ.edu.om).")
+      setError(getUniversityEmailError())
       return
     }
 
@@ -144,7 +144,7 @@ export function SignupForm() {
         <CardTitle className="text-2xl font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
           Create Account
         </CardTitle>
-        <CardDescription>Join Wasla with your university email</CardDescription>
+        <CardDescription>Join Wasla with your National University of Science and Technology email</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -177,7 +177,7 @@ export function SignupForm() {
             <Input
               id="email"
               type="email"
-              placeholder="your.name@squ.edu.om"
+              placeholder="your.name@nu.edu.om"
               value={formData.email}
               onChange={(e) => {
                 setFormData({ ...formData, email: e.target.value })
@@ -186,7 +186,7 @@ export function SignupForm() {
               onBlur={(e) => validateEmail(e.target.value)}
               errorMessage={emailError}
               isValid={!emailError && formData.email.length > 0 && isUniversityEmail(formData.email)}
-              helperText="Use your official university email (.edu.om)"
+              helperText="Use your @nu.edu.om university email"
               required
             />
           </div>
@@ -201,12 +201,11 @@ export function SignupForm() {
                 <SelectValue placeholder="Select your university" />
               </SelectTrigger>
               <SelectContent>
-                {UNIVERSITIES.map((university) => (
+                {ACTIVE_UNIVERSITIES.map((university) => (
                   <SelectItem key={university.value} value={university.value}>
                     {getUniversityLabel(university)}
                   </SelectItem>
                 ))}
-                <SelectItem value="other">Other</SelectItem>
               </SelectContent>
             </Select>
           </div>

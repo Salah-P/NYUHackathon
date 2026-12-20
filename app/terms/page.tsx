@@ -118,12 +118,12 @@ export default function TermsOfService() {
                 </p>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
-                    <strong>University Student Status:</strong> You must be a currently enrolled student at an 
-                    accredited university, college, or educational institution.
+                    <strong>University Student Status:</strong> You must be a currently enrolled student at the 
+                    National University of Science and Technology.
                   </li>
                   <li>
-                    <strong>Valid Email:</strong> You must have a valid email address ending in .edu or .edu.om
-                    (university domain) for verification purposes.
+                    <strong>Valid Email:</strong> You must have a valid National University of Science and Technology
+                    email address ending in @nu.edu.om for verification purposes.
                   </li>
                   <li>
                     <strong>Age Requirement:</strong> You must be at least 18 years old to use our services 

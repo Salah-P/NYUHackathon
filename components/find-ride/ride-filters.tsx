@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { LocationSearchInput, LocationData } from "@/components/maps/location-search-input"
 import { LocationMap } from "@/components/maps/location-map"
 import { Filter, MapPin } from "lucide-react"
-import { UNIVERSITIES } from "@/lib/universities"
+import { ACTIVE_UNIVERSITIES } from "@/lib/universities"
 
 interface RideFiltersProps {
   filters: {
@@ -81,7 +81,7 @@ export function RideFilters({ filters, onFilterChange }: RideFiltersProps) {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All universities</SelectItem>
-              {UNIVERSITIES.map((university) => (
+              {ACTIVE_UNIVERSITIES.map((university) => (
                 <SelectItem key={university.value} value={university.value}>
                   {university.name}
                 </SelectItem>

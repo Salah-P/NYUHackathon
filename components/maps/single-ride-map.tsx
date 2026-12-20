@@ -56,10 +56,10 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
   className = ''
 }) => {
   const mapRef = useRef<HTMLDivElement>(null)
-  const mapInstanceRef = useRef<window.google.maps.Map | null>(null)
-  const directionsRendererRef = useRef<window.google.maps.DirectionsRenderer | null>(null)
-  const pickupMarkerRef = useRef<window.google.maps.Marker | null>(null)
-  const dropoffMarkerRef = useRef<window.google.maps.Marker | null>(null)
+  const mapInstanceRef = useRef<google.maps.Map | null>(null)
+  const directionsRendererRef = useRef<google.maps.DirectionsRenderer | null>(null)
+  const pickupMarkerRef = useRef<google.maps.Marker | null>(null)
+  const dropoffMarkerRef = useRef<google.maps.Marker | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [hasError, setHasError] = useState(false)
   const [retryCount, setRetryCount] = useState(0)
@@ -76,7 +76,7 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
     if (!isOpen) return
 
     const loadGoogleMaps = () => {
-      if (window.google && window.google.maps) {
+      if (window.google && google.maps) {
         console.log('Google Maps API already loaded')
         initializeMap()
         return
@@ -106,7 +106,7 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
           let retryCount = 0
           const maxRetries = 5
           const retryInitialization = () => {
-            if (window.google && window.google.maps) {
+            if (window.google && google.maps) {
               console.log('Google Maps API ready, initializing...')
               initializeMap()
             } else if (retryCount < maxRetries) {
@@ -132,14 +132,14 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
   }, [isOpen])
 
   const initializeMap = useCallback(() => {
-    if (!mapRef.current || !window.google || !window.google.maps || !ride) {
+    if (!mapRef.current || !window.google || !google.maps || !ride) {
       console.warn('Map ref, Google Maps, or ride not available')
       return
     }
 
     console.log('Initializing single ride map...')
     
-    const map = new window.google.maps.Map(mapRef.current, {
+    const map = new google.maps.Map(mapRef.current, {
       center: defaultCenter,
       zoom: 12,
       styles: [
@@ -164,8 +164,7 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
       // Responsive controls
       controlSize: window.innerWidth < 768 ? 32 : 40,
       zoomControlOptions: {
-        position: window.google.maps.ControlPosition.RIGHT_BOTTOM,
-        style: window.google.maps.ZoomControlStyle.SMALL
+        position: google.maps.ControlPosition.RIGHT_BOTTOM
       }
     })
 
@@ -177,7 +176,7 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
 
   // Draw route and add markers
   const drawRoute = useCallback((ride: Ride) => {
-    if (!window.google || !window.google.maps || !mapInstanceRef.current) return
+    if (!window.google || !google.maps || !mapInstanceRef.current) return
 
     setIsLoading(true)
 
@@ -186,8 +185,8 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
     if (dropoffMarkerRef.current) dropoffMarkerRef.current.setMap(null)
     if (directionsRendererRef.current) directionsRendererRef.current.setMap(null)
 
-    const directionsService = new window.google.maps.DirectionsService()
-    const directionsRenderer = new window.google.maps.DirectionsRenderer({
+    const directionsService = new google.maps.DirectionsService()
+    const directionsRenderer = new google.maps.DirectionsRenderer({
       suppressMarkers: true,
       polylineOptions: {
         strokeColor: '#10b981', // emerald-500
@@ -200,12 +199,12 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
     directionsRendererRef.current = directionsRenderer
 
     // Create pickup marker (green)
-    const pickupMarker = new window.google.maps.Marker({
-      position: new window.google.maps.LatLng(ride.pickup.latitude, ride.pickup.longitude),
+    const pickupMarker = new google.maps.Marker({
+      position: new google.maps.LatLng(ride.pickup.latitude, ride.pickup.longitude),
       map: mapInstanceRef.current,
       title: `Pickup: ${ride.pickup.address}`,
       icon: {
-        path: window.google.maps.SymbolPath.CIRCLE,
+        path: google.maps.SymbolPath.CIRCLE,
         scale: 15,
         fillColor: '#10b981', // emerald-500
         fillOpacity: 1,
@@ -221,12 +220,12 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
     })
 
     // Create dropoff marker (red)
-    const dropoffMarker = new window.google.maps.Marker({
-      position: new window.google.maps.LatLng(ride.dropoff.latitude, ride.dropoff.longitude),
+    const dropoffMarker = new google.maps.Marker({
+      position: new google.maps.LatLng(ride.dropoff.latitude, ride.dropoff.longitude),
       map: mapInstanceRef.current,
       title: `Dropoff: ${ride.dropoff.address}`,
       icon: {
-        path: window.google.maps.SymbolPath.CIRCLE,
+        path: google.maps.SymbolPath.CIRCLE,
         scale: 15,
         fillColor: '#ef4444', // red-500
         fillOpacity: 1,
@@ -245,16 +244,16 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
     dropoffMarkerRef.current = dropoffMarker
 
     // Draw route
-    const request: window.google.maps.DirectionsRequest = {
-      origin: new window.google.maps.LatLng(ride.pickup.latitude, ride.pickup.longitude),
-      destination: new window.google.maps.LatLng(ride.dropoff.latitude, ride.dropoff.longitude),
-      travelMode: window.google.maps.TravelMode.DRIVING
+    const request: google.maps.DirectionsRequest = {
+      origin: new google.maps.LatLng(ride.pickup.latitude, ride.pickup.longitude),
+      destination: new google.maps.LatLng(ride.dropoff.latitude, ride.dropoff.longitude),
+      travelMode: google.maps.TravelMode.DRIVING
     }
 
-    directionsService.route(request, (result, status) => {
+    directionsService.route(request, (result: google.maps.DirectionsResult | null, status: google.maps.DirectionsStatus | google.maps.DirectionsStatusString) => {
       setIsLoading(false)
       
-      if (status === window.google.maps.DirectionsStatus.OK && result) {
+      if (status === google.maps.DirectionsStatus.OK && result) {
         directionsRenderer.setDirections(result)
         
         // Extract route information
@@ -267,18 +266,21 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
         })
 
         // Fit bounds to show the entire route
-        const bounds = new window.google.maps.LatLngBounds()
-        bounds.extend(new window.google.maps.LatLng(ride.pickup.latitude, ride.pickup.longitude))
-        bounds.extend(new window.google.maps.LatLng(ride.dropoff.latitude, ride.dropoff.longitude))
+        const bounds = new google.maps.LatLngBounds()
+        bounds.extend(new google.maps.LatLng(ride.pickup.latitude, ride.pickup.longitude))
+        bounds.extend(new google.maps.LatLng(ride.dropoff.latitude, ride.dropoff.longitude))
         mapInstanceRef.current?.fitBounds(bounds)
         
         // Ensure minimum zoom level
-        const listener = window.google.maps.event.addListener(mapInstanceRef.current, 'idle', () => {
-          if (mapInstanceRef.current && mapInstanceRef.current.getZoom() > 15) {
-            mapInstanceRef.current.setZoom(15)
-          }
-          window.google.maps.event.removeListener(listener)
-        })
+        if (mapInstanceRef.current) {
+          const listener = google.maps.event.addListener(mapInstanceRef.current, 'idle', () => {
+            const zoom = mapInstanceRef.current?.getZoom()
+            if (zoom !== undefined && zoom > 15) {
+              mapInstanceRef.current?.setZoom(15)
+            }
+            google.maps.event.removeListener(listener)
+          })
+        }
       } else {
         console.error('Directions request failed:', status)
         setHasError(true)

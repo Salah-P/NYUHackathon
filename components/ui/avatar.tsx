@@ -95,7 +95,7 @@ const avatarTextVariants = cva(
 export interface AvatarProps
   extends React.ComponentProps<typeof AvatarPrimitive.Root>,
     VariantProps<typeof avatarVariants> {
-  name: string
+  name?: string
   src?: string
   alt?: string
   priority?: boolean
@@ -104,7 +104,7 @@ export interface AvatarProps
 const Avatar = React.forwardRef<
   React.ElementRef<typeof AvatarPrimitive.Root>,
   AvatarProps
->(({ className, size = 'md', name, src, alt, priority = false, ...props }, ref) => {
+>(({ className, size = 'md', name = 'U', src, alt, priority = false, ...props }, ref) => {
   const initials = getInitials(name)
   const backgroundColor = getAvatarColor(name)
   const avatarAlt = alt || `${name}'s avatar`

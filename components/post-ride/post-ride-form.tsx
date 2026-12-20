@@ -281,7 +281,7 @@ export function PostRideForm() {
                         const iso = date ? format(date, 'yyyy-MM-dd') : ''
                         setFormData(prev => ({ ...prev, date: iso }))
                       }}
-                      initialFocus
+                      autoFocus
                       captionLayout="dropdown"
                     />
                   </PopoverContent>

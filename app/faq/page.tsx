@@ -22,12 +22,12 @@ export default function FAQPage() {
         {
           id: "signup",
           question: "How do I sign up?",
-          answer: "Signing up is easy! Simply visit our signup page, enter your university email address (ending in .edu or .edu.om), provide your name, phone number, and university information. We'll verify your student status through your university email before you can start using the platform."
+          answer: "Signing up is easy! Simply visit our signup page, enter your National University of Science and Technology email address (ending in @nu.edu.om), provide your name, phone number, and university information. We'll verify your student status through your university email before you can start using the platform."
         },
         {
           id: "universities",
           question: "What universities are supported?",
-          answer: "Wasla currently supports universities and colleges across Oman, including Al Sharqiyah University, Al-Buraimi University College, Al-Zahra College for Women, Bayan College, College of Banking and Financial Studies, College of Shari'a Sciences, Dhofar University, German University of Technology in Oman, Global College of Engineering and Technology, Gulf College, Majan University College, Mazoon College, Middle East College, Modern College of Business and Science, Muscat College, Muscat University, National University of Science and Technology, Oman College of Management and Technology, Oman Dental College, Oman Tourism College, Scientific College of Design, Sohar University, Sultan Qaboos University, Sur University College, The University of Nizwa, University of Buraimi, University of Technology and Applied Sciences, and Waljat Colleges of Applied Sciences."
+          answer: "Wasla is currently available only to students at the National University of Science and Technology. Sign up with your @nu.edu.om email. More universities will be added in a later release."
         },
         {
           id: "free-to-use",
@@ -54,7 +54,7 @@ export default function FAQPage() {
         {
           id: "user-verification",
           question: "How are users verified?",
-          answer: "All users must have a valid university email address (.edu or .edu.om domains) and complete email verification. We also require profile information including name, university, and phone number. In some cases, we may request additional verification documents to ensure platform safety."
+          answer: "All users must have a valid National University of Science and Technology email address (@nu.edu.om) and complete email verification. We also require profile information including name, university, and phone number. In some cases, we may request additional verification documents to ensure platform safety."
         },
         {
           id: "safety-concern",

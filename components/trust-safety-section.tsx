@@ -57,7 +57,7 @@ export function TrustSafetySection() {
     {
       icon: Check,
       title: "Verified University Emails",
-      description: "Only .edu and .edu.om email addresses are accepted for registration"
+      description: "Only @nu.edu.om email addresses are accepted for registration"
     },
     {
       icon: Star,
@@ -94,7 +94,7 @@ export function TrustSafetySection() {
                 Safe & Verified Community
               </h2>
               <p className="text-xl text-gray-300 mb-6">
-                Only for university students with verified .edu or .edu.om emails
+                Only for National University of Science and Technology students with verified @nu.edu.om emails
               </p>
               <p className="text-gray-300 leading-relaxed">
                 We maintain the highest safety standards by exclusively serving verified university students. 
