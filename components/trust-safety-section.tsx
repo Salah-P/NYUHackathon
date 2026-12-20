@@ -3,6 +3,7 @@
 import { Check, Shield, Star, CreditCard, Headphones } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useScrollReveal } from "@/hooks/use-scroll-reveal"
+import { FEATURED_UNIVERSITIES } from "@/lib/universities"
 
 interface UniversityBadgeProps {
   initials: string
@@ -47,19 +48,16 @@ export function TrustSafetySection() {
     rootMargin: '0px 0px -50px 0px'
   })
 
-  const universities = [
-    { initials: "UAEU", name: "United Arab Emirates University" },
-    { initials: "AUS", name: "American University of Sharjah" },
-    { initials: "UOS", name: "University of Sharjah" },
-    { initials: "ZU", name: "Zayed University" },
-    { initials: "NYU", name: "NYU Abu Dhabi" }
-  ]
+  const universities = FEATURED_UNIVERSITIES.map((university) => ({
+    initials: university.initials,
+    name: university.name,
+  }))
 
   const safetyFeatures = [
     {
       icon: Check,
       title: "Verified University Emails",
-      description: "Only .edu and .ac.ae email addresses are accepted for registration"
+      description: "Only .edu and .edu.om email addresses are accepted for registration"
     },
     {
       icon: Star,
@@ -96,12 +94,12 @@ export function TrustSafetySection() {
                 Safe & Verified Community
               </h2>
               <p className="text-xl text-gray-300 mb-6">
-                Only for university students with verified .edu or .ac.ae emails
+                Only for university students with verified .edu or .edu.om emails
               </p>
               <p className="text-gray-300 leading-relaxed">
                 We maintain the highest safety standards by exclusively serving verified university students. 
                 Every member must provide a valid university email address, ensuring a trustworthy and 
-                secure carpooling environment for all UAE students.
+                secure carpooling environment for all Oman students.
               </p>
             </div>
 

@@ -37,10 +37,10 @@ interface RouteSelectionMapProps {
   disabled?: boolean
 }
 
-// Default center: Abu Dhabi, UAE
+// Default center: Muscat, Oman
 const DEFAULT_CENTER: LatLng = {
-  lat: 24.4539,
-  lng: 54.3773
+  lat: 23.5880,
+  lng: 58.3829
 }
 
 // Custom marker icons

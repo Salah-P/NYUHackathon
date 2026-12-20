@@ -6,7 +6,7 @@ import { Logo } from "@/components/logo"
 import { Users, Car, Star } from "lucide-react"
 import { useAuth } from "@/lib/auth-context"
 
-// TODO: Enhance background with a campus road, subtle route dots animating across the screen, and two illustrated students sharing a car/ride in the foreground for Poolara branding.
+// TODO: Enhance background with a campus road, subtle route dots animating across the screen, and two illustrated students sharing a car/ride in the foreground for Wasla branding.
 export function HeroSection() {
   const { isAuthenticated } = useAuth()
 
@@ -45,7 +45,7 @@ export function HeroSection() {
 
           {/* Subheadline */}
           <p className="mx-auto mb-12 max-w-2xl text-xl font-medium text-gray-200 md:text-2xl lg:text-3xl">
-            Poolara makes student ridesharing simple, safe, and social. Share rides, split costs, and make every commute count.
+            Wasla makes student ridesharing simple, safe, and social. Share rides, split costs, and make every commute count.
           </p>
 
           {/* Action Buttons - Only show for unauthenticated users */}

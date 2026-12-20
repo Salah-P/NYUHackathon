@@ -22,9 +22,9 @@ module.exports = {
         sans: ["Outfit", "Inter", "Poppins", ...fontFamily.sans],
       },
       colors: {
-        "poolara-blue": "#007BFF",
+        "wasla-blue": "#007BFF",
         "blue-bright": "#00C6FF",
-        "poolara-gold": "#FFD700",
+        "wasla-gold": "#FFD700",
         "gold-dark": "#FFB300",
         "gold-hover": "#FFC107",
         "gold-hov-dark": "#FF9800",
@@ -34,9 +34,9 @@ module.exports = {
         black: '#000000',
       },
       backgroundImage: {
-        'gradient-poolara-blue': 'linear-gradient(90deg, #007BFF 0%, #00C6FF 100%)',
-        'gradient-poolara-gold': 'linear-gradient(90deg, #FFD700 0%, #FFB300 100%)',
-        'gradient-poolara-gold-hover': 'linear-gradient(90deg, #FFC107 0%, #FF9800 100%)',
+        'gradient-wasla-blue': 'linear-gradient(90deg, #007BFF 0%, #00C6FF 100%)',
+        'gradient-wasla-gold': 'linear-gradient(90deg, #FFD700 0%, #FFB300 100%)',
+        'gradient-wasla-gold-hover': 'linear-gradient(90deg, #FFC107 0%, #FF9800 100%)',
       },
       letterSpacing: {
         wider: '0.05em',

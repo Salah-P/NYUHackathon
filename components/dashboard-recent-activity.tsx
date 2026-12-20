@@ -33,16 +33,16 @@ const getUpcomingRides = (userId: string): UpcomingRide[] => {
     "test-user-001": [
       {
         id: "1",
-        from: "UAEU Campus, Al Ain",
-        to: "Dubai Mall",
+        from: "SQU Campus, Muscat",
+        to: "City Centre Muscat",
         date: "2025-01-18",
         time: "15:30",
         role: "passenger"
       },
       {
         id: "2", 
-        from: "Sharjah City Center",
-        to: "Dubai Airport",
+        from: "Seeb",
+        to: "Muscat International Airport",
         date: "2025-01-19",
         time: "08:00",
         role: "driver"
@@ -51,8 +51,8 @@ const getUpcomingRides = (userId: string): UpcomingRide[] => {
     "test-user-002": [
       {
         id: "3",
-        from: "AUS, Sharjah",
-        to: "Abu Dhabi Mall",
+        from: "GUtech, Al Athaiba",
+        to: "Muscat Grand Mall",
         date: "2025-01-17",
         time: "14:00",
         role: "driver"
@@ -70,16 +70,16 @@ const getRecentTransactions = (userId: string): RecentTransaction[] => {
       {
         id: "1",
         type: "ride_earning",
-        amount: 75.0,
-        description: "Ride to Dubai Mall - 3 passengers",
+        amount: 7.5,
+        description: "Ride to City Centre Muscat - 3 passengers",
         date: "2025-01-14T15:30:00",
         status: "completed"
       },
       {
         id: "2",
         type: "ride_payment", 
-        amount: 25.0,
-        description: "Ride from UAEU to Dubai Mall",
+        amount: 2.5,
+        description: "Ride from SQU to City Centre Muscat",
         date: "2025-01-12T14:20:00", 
         status: "completed"
       }
@@ -88,15 +88,15 @@ const getRecentTransactions = (userId: string): RecentTransaction[] => {
       {
         id: "3",
         type: "ride_earning",
-        amount: 120.0,
-        description: "Ride to Abu Dhabi Airport",
+        amount: 12.0,
+        description: "Ride to Muscat International Airport",
         date: "2025-01-13T09:00:00",
         status: "completed"
       },
       {
         id: "4",
         type: "add_funds",
-        amount: 200.0,
+        amount: 20.0,
         description: "Added funds via Credit Card",
         date: "2025-01-11T10:15:00",
         status: "completed"
@@ -282,7 +282,7 @@ export function DashboardRecentActivity() {
                               {transaction.description}
                             </p>
                             <span className={`text-sm font-extrabold ${isPositive ? 'text-green-500' : 'text-red-500'}`}>
-                              {isPositive ? '+' : '-'}AED {transaction.amount.toFixed(2)}
+                              {isPositive ? '+' : '-'}OMR {transaction.amount.toFixed(2)}
                             </span>
                           </div>
                           <div className="flex items-center gap-1 text-sm text-gray-300">

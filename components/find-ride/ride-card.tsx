@@ -35,7 +35,7 @@ export function RideCard({ ride, isSelected = false, onViewOnMap }: RideCardProp
             </div>
           </div>
           <div className="text-right">
-            <div className="text-2xl font-bold text-accent-red">${ride.pricePerSeat ?? '-'}</div>
+            <div className="text-2xl font-bold text-accent-red">OMR {ride.pricePerSeat ?? '-'}</div>
             <div className="text-xs text-secondary-gray">per person</div>
           </div>
         </div>

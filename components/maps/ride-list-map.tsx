@@ -56,8 +56,8 @@ const RideListMap: React.FC<RideListMapProps> = ({
   const [isMapReady, setIsMapReady] = useState(false)
   const [retryCount, setRetryCount] = useState(0)
 
-  // Default center (Abu Dhabi, UAE)
-  const defaultCenter: LatLng = { lat: 24.4539, lng: 54.3773 }
+  // Default center (Muscat, Oman)
+  const defaultCenter: LatLng = { lat: 23.5880, lng: 58.3829 }
 
   // Color palette for routes
   const routeColors = [
@@ -280,7 +280,7 @@ const RideListMap: React.FC<RideListMapProps> = ({
         
         <div class="mb-4">
           <div class="text-sm text-gray-600 mb-1">Price:</div>
-          <div class="text-lg font-bold text-emerald-600">$${ride.pricePerSeat}</div>
+          <div class="text-lg font-bold text-emerald-600">OMR ${ride.pricePerSeat}</div>
         </div>
         
         <button 

@@ -173,7 +173,7 @@ export function LoginForm() {
         <CardTitle className="text-2xl font-bold bg-gradient-to-r from-[#FFD700] to-[#FFD700] bg-clip-text text-transparent">
           Welcome Back
         </CardTitle>
-        <CardDescription className="text-base text-gray-300">Sign in to your Poolara account</CardDescription>
+        <CardDescription className="text-base text-gray-300">Sign in to your Wasla account</CardDescription>
       </CardHeader>
       <CardContent>
         <form data-testid="login-form" onSubmit={handleSubmit} className="space-y-5" noValidate>
@@ -197,7 +197,7 @@ export function LoginForm() {
             <Input
               id="emailOrId"
               type="text"
-              placeholder="your.name@uaeu.ac.ae or U12345"
+              placeholder="your.name@squ.edu.om or U12345"
               value={formData.emailOrId}
               onChange={(e) => handleFieldChange("emailOrId", e.target.value)}
               onBlur={(e) => handleFieldBlur("emailOrId", e.target.value)}

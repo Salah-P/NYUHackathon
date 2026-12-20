@@ -11,6 +11,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { useAuth } from "@/lib/auth-context"
 import { Camera, X, Check } from "lucide-react"
 import { toast } from "@/hooks/use-toast"
+import { UNIVERSITIES, getUniversityLabel } from "@/lib/universities"
 
 interface EditProfileModalProps {
   isOpen: boolean
@@ -24,7 +25,7 @@ export function EditProfileModal({ isOpen, onClose }: EditProfileModalProps) {
     name: "",
     email: "",
     phone: "",
-    countryCode: "+971",
+    countryCode: "+968",
     phoneNumber: "",
     university: "",
     gender: "",
@@ -37,7 +38,7 @@ export function EditProfileModal({ isOpen, onClose }: EditProfileModalProps) {
       // Parse existing phone number to extract country code and number
       const phone = user.phone || ""
       const phoneMatch = phone.match(/^(\+\d{1,4})\s?(.+)$/)
-      const countryCode = phoneMatch ? phoneMatch[1] : "+971"
+      const countryCode = phoneMatch ? phoneMatch[1] : "+968"
       const phoneNumber = phoneMatch ? phoneMatch[2].replace(/\D/g, '') : ""
       
       setFormData({
@@ -151,15 +152,11 @@ export function EditProfileModal({ isOpen, onClose }: EditProfileModalProps) {
   }
 
   const universityOptions = [
-    { value: "uaeu", label: "United Arab Emirates University" },
-    { value: "aus", label: "American University of Sharjah" },
-    { value: "uos", label: "University of Sharjah" },
-    { value: "zu", label: "Zayed University" },
-    { value: "aud", label: "American University in Dubai" },
-    { value: "hct", label: "Higher Colleges of Technology" },
-    { value: "ajman", label: "Ajman University" },
-    { value: "rak", label: "RAK Medical & Health Sciences University" },
-    { value: "other", label: "Other University" }
+    ...UNIVERSITIES.map((university) => ({
+      value: university.value,
+      label: getUniversityLabel(university),
+    })),
+    { value: "other", label: "Other University" },
   ]
 
   const genderOptions = [
@@ -246,6 +243,7 @@ export function EditProfileModal({ isOpen, onClose }: EditProfileModalProps) {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
+                    <SelectItem value="+968">🇴🇲 +968</SelectItem>
                     <SelectItem value="+971">🇦🇪 +971</SelectItem>
                     <SelectItem value="+1">🇺🇸 +1</SelectItem>
                     <SelectItem value="+44">🇬🇧 +44</SelectItem>
@@ -254,7 +252,6 @@ export function EditProfileModal({ isOpen, onClose }: EditProfileModalProps) {
                     <SelectItem value="+974">🇶🇦 +974</SelectItem>
                     <SelectItem value="+965">🇰🇼 +965</SelectItem>
                     <SelectItem value="+973">🇧🇭 +973</SelectItem>
-                    <SelectItem value="+968">🇴🇲 +968</SelectItem>
                   </SelectContent>
                 </Select>
                 <Input

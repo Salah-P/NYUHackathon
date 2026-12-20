@@ -43,7 +43,7 @@ export function ScrollToTop() {
       className={cn(
         "fixed bottom-6 right-6 z-50 scroll-to-top-btn",
         "flex items-center justify-center w-12 h-12",
-        "bg-gradient-poolara-blue border-2 border-[#FFD700]",
+        "bg-gradient-wasla-blue border-2 border-[#FFD700]",
         "text-white rounded-full shadow-lg",
         "hover:shadow-xl",
         "focus:outline-none focus:ring-2 focus:ring-[#FFD700] focus:ring-offset-2",

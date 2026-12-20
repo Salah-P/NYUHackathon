@@ -29,8 +29,8 @@ const getUserTrips = (userId: string): Trip[] => {
     {
       id: "1",
       type: "driver",
-      from: "UAEU Campus",
-      to: "Dubai Mall",
+      from: "SQU Campus",
+      to: "City Centre Muscat",
       date: "2025-01-10",
       status: "completed",
       rating: 5,
@@ -39,8 +39,8 @@ const getUserTrips = (userId: string): Trip[] => {
     {
       id: "2",
       type: "passenger",
-      from: "AUS Campus",
-      to: "Sharjah City Center",
+      from: "MEC Campus",
+      to: "Qurum City Centre",
       date: "2025-01-08",
       status: "completed",
       rating: 4.5,
@@ -48,8 +48,8 @@ const getUserTrips = (userId: string): Trip[] => {
     {
       id: "3",
       type: "driver",
-      from: "Zayed University",
-      to: "Abu Dhabi Airport",
+      from: "The University of Nizwa",
+      to: "Muscat International Airport",
       date: "2025-01-20",
       status: "upcoming",
     },

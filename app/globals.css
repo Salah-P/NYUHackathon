@@ -252,8 +252,8 @@ nav {
 }
 
 /* Ensure logo displays properly */
-img[src="/poolara-logo.png"],
-img[alt="Poolara Logo"] {
+img[src="/wasla-logo.png"],
+img[alt="Wasla Logo"] {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;

@@ -18,13 +18,13 @@ const getUserWalletData = (userId: string, userRole: string) => {
 
   const walletDataMap: Record<string, any> = {
     "test-user-001": { // Ahmed Al Mansouri
-      balance: 450.75,
+      balance: 45.08,
     },
     "test-user-002": { // Fatima Al Zaabi
-      balance: 680.50,
+      balance: 68.05,
     },
     "test-user-003": { // Mohammed Al Hashimi
-      balance: 285.25,
+      balance: 28.53,
     }
   }
   
@@ -90,7 +90,7 @@ export function DashboardWelcomeHeader() {
         {/* Greeting Section */}
         <div className="mb-6">
           <h1 className="text-3xl font-extrabold text-white sm:text-4xl">
-            {isNewUser ? `Welcome to Poolara, ${user.name?.split(' ')[0] || 'there'}!` : `Welcome back, ${user.name?.split(' ')[0] || 'there'}!`}
+            {isNewUser ? `Welcome to Wasla, ${user.name?.split(' ')[0] || 'there'}!` : `Welcome back, ${user.name?.split(' ')[0] || 'there'}!`}
           </h1>
           <p className="mt-1 text-base font-semibold text-pink">
             {isNewUser ? "Let's get you started with your first ride!" : currentDate}
@@ -98,7 +98,7 @@ export function DashboardWelcomeHeader() {
           {isNewUser && (
             <div className="mt-3 p-4 bg-primary-pink/10 border border-primary-pink/20 rounded-lg">
               <p className="text-sm text-primary-pink">
-                🎉 <strong>New to Poolara?</strong> Start by finding a ride or posting one to connect with other university students!
+                🎉 <strong>New to Wasla?</strong> Start by finding a ride or posting one to connect with other university students!
               </p>
             </div>
           )}
@@ -125,7 +125,7 @@ export function DashboardWelcomeHeader() {
                 <div className="ml-3">
                   <p className="text-sm font-semibold text-white/80">Wallet Balance</p>
                   <p className="text-lg font-extrabold text-white">
-                    AED {walletData.balance.toFixed(2)}
+                    OMR {walletData.balance.toFixed(2)}
                   </p>
                 </div>
               </div>

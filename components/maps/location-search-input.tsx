@@ -117,7 +117,7 @@ export function LocationSearchInput({
         if (window.google.maps.places.PlaceAutocompleteElement) {
           // Create the new autocomplete element
           const autocompleteElement = new window.google.maps.places.PlaceAutocompleteElement({
-            componentRestrictions: { country: 'ae' }, // Restrict to UAE
+            componentRestrictions: { country: 'om' }, // Restrict to Oman
             types: ['establishment', 'geocode']
           })
 
@@ -166,10 +166,10 @@ export function LocationSearchInput({
             inputRef.current,
             {
               bounds: new window.google.maps.LatLngBounds(
-                new window.google.maps.LatLng(GOOGLE_MAPS_CONFIG.uaeBounds.south, GOOGLE_MAPS_CONFIG.uaeBounds.west),
-                new window.google.maps.LatLng(GOOGLE_MAPS_CONFIG.uaeBounds.north, GOOGLE_MAPS_CONFIG.uaeBounds.east)
+                new window.google.maps.LatLng(GOOGLE_MAPS_CONFIG.omanBounds.south, GOOGLE_MAPS_CONFIG.omanBounds.west),
+                new window.google.maps.LatLng(GOOGLE_MAPS_CONFIG.omanBounds.north, GOOGLE_MAPS_CONFIG.omanBounds.east)
               ),
-              componentRestrictions: { country: 'ae' }, // Restrict to UAE
+              componentRestrictions: { country: 'om' }, // Restrict to Oman
               fields: ['place_id', 'geometry', 'formatted_address', 'name', 'address_components'],
               types: ['establishment', 'geocode']
             }
@@ -410,7 +410,7 @@ export function LocationSearchInput({
       {/* Helper Text */}
       {!hasValidationError && !selectedLocation && (
         <p className="text-xs text-gray-500">
-          Start typing to search for locations in UAE
+          Start typing to search for locations in Oman
         </p>
       )}
     </div>

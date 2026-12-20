@@ -32,9 +32,9 @@ const getUserWalletData = (userId: string, userRole: string) => {
       // If this is a test account, merge localStorage updates with base data
       if (testAccountIds.includes(userId)) {
         const baseData = {
-          "test-user-001": { balance: 450.75, totalEarnings: 1250.0, totalSpent: 799.25, thisMonthEarnings: 135.0, thisMonthSpent: 50.0 },
-          "test-user-002": { balance: 680.50, totalEarnings: 2100.0, totalSpent: 1419.50, thisMonthEarnings: 245.0, thisMonthSpent: 85.0 },
-          "test-user-003": { balance: 285.25, totalEarnings: 950.0, totalSpent: 664.75, thisMonthEarnings: 95.0, thisMonthSpent: 35.0 },
+          "test-user-001": { balance: 45.08, totalEarnings: 125.0, totalSpent: 79.93, thisMonthEarnings: 13.5, thisMonthSpent: 5.0 },
+          "test-user-002": { balance: 68.05, totalEarnings: 210.0, totalSpent: 141.95, thisMonthEarnings: 24.5, thisMonthSpent: 8.5 },
+          "test-user-003": { balance: 28.53, totalEarnings: 95.0, totalSpent: 66.48, thisMonthEarnings: 9.5, thisMonthSpent: 3.5 },
         }[userId] || {}
         
         return {
@@ -65,27 +65,27 @@ const getUserWalletData = (userId: string, userRole: string) => {
   // Fallback for test accounts if no localStorage
   const walletDataMap: Record<string, any> = {
     "test-user-001": {
-      balance: 450.75,
-      totalEarnings: 1250.0,
-      totalSpent: 799.25,
-      thisMonthEarnings: 135.0,
-      thisMonthSpent: 50.0,
+      balance: 45.08,
+      totalEarnings: 125.0,
+      totalSpent: 79.93,
+      thisMonthEarnings: 13.5,
+      thisMonthSpent: 5.0,
       isDriver: true,
     },
     "test-user-002": {
-      balance: 680.50,
-      totalEarnings: 2100.0,
-      totalSpent: 1419.50,
-      thisMonthEarnings: 245.0,
-      thisMonthSpent: 85.0,
+      balance: 68.05,
+      totalEarnings: 210.0,
+      totalSpent: 141.95,
+      thisMonthEarnings: 24.5,
+      thisMonthSpent: 8.5,
       isDriver: true,
     },
     "test-user-003": {
-      balance: 285.25,
-      totalEarnings: 950.0,
-      totalSpent: 664.75,
-      thisMonthEarnings: 95.0,
-      thisMonthSpent: 35.0,
+      balance: 28.53,
+      totalEarnings: 95.0,
+      totalSpent: 66.48,
+      thisMonthEarnings: 9.5,
+      thisMonthSpent: 3.5,
       isDriver: true,
     }
   }
@@ -114,15 +114,15 @@ const getUserTransactions = (userId: string): Transaction[] => {
           {
             id: "1",
             type: "ride_earning",
-            amount: 75.0,
-            description: "Ride to Dubai Mall - 3 passengers",
+            amount: 7.5,
+            description: "Ride to City Centre Muscat - 3 passengers",
             date: "2025-01-14T15:30:00",
             status: "completed",
           },
           {
             id: "2",
             type: "add_funds",
-            amount: 200.0,
+            amount: 20.0,
             description: "Added funds via Credit Card",
             date: "2025-01-13T10:15:00",
             status: "completed",
@@ -130,8 +130,8 @@ const getUserTransactions = (userId: string): Transaction[] => {
           {
             id: "3",
             type: "ride_payment",
-            amount: 25.0,
-            description: "Ride from UAEU to Dubai Mall",
+            amount: 2.5,
+            description: "Ride from SQU to City Centre Muscat",
             date: "2025-01-12T14:20:00",
             status: "completed",
           },
@@ -142,15 +142,15 @@ const getUserTransactions = (userId: string): Transaction[] => {
           {
             id: "4",
             type: "ride_earning" as const,
-            amount: 120.0,
-            description: "Ride to Abu Dhabi Airport - 4 passengers",
+            amount: 12.0,
+            description: "Ride to Muscat International Airport - 4 passengers",
             date: "2025-01-11T09:00:00",
             status: "completed" as const,
           },
           {
             id: "5",
             type: "withdraw" as const,
-            amount: 400.0,
+            amount: 40.0,
             description: "Withdrawal to Bank Account",
             date: "2025-01-10T09:00:00",
             status: "completed" as const,
@@ -190,15 +190,15 @@ const getUserTransactions = (userId: string): Transaction[] => {
     {
       id: "1",
       type: "ride_earning",
-      amount: 75.0,
-      description: "Ride to Dubai Mall - 3 passengers",
+      amount: 7.5,
+      description: "Ride to City Centre Muscat - 3 passengers",
       date: "2025-01-14T15:30:00",
       status: "completed",
     },
     {
       id: "2",
       type: "add_funds",
-      amount: 200.0,
+      amount: 20.0,
       description: "Added funds via Credit Card",
       date: "2025-01-13T10:15:00",
       status: "completed",
@@ -206,8 +206,8 @@ const getUserTransactions = (userId: string): Transaction[] => {
     {
       id: "3",
       type: "ride_payment",
-      amount: 25.0,
-      description: "Ride from UAEU to Dubai Mall",
+      amount: 2.5,
+      description: "Ride from SQU to City Centre Muscat",
       date: "2025-01-12T14:20:00",
       status: "completed",
     },
@@ -219,15 +219,15 @@ const getUserTransactions = (userId: string): Transaction[] => {
       {
         id: "4",
         type: "ride_earning",
-        amount: 120.0,
-        description: "Ride to Abu Dhabi Airport - 4 passengers",
+        amount: 12.0,
+        description: "Ride to Muscat International Airport - 4 passengers",
         date: "2025-01-11T09:00:00",
         status: "completed",
       },
       {
         id: "5",
         type: "withdraw",
-        amount: 400.0,
+        amount: 40.0,
         description: "Withdrawal to Bank Account",
         date: "2025-01-10T09:00:00",
         status: "completed",
@@ -296,7 +296,7 @@ function WalletPageContent() {
       <div className="container mx-auto max-w-4xl space-y-6 px-4 py-8 pb-24 md:pb-8">
         <div className="space-y-2">
           <h1 className="text-3xl font-bold text-foreground">My Wallet</h1>
-          <p className="text-muted-foreground">Manage your Poolara wallet and transactions</p>
+          <p className="text-muted-foreground">Manage your Wasla wallet and transactions</p>
         </div>
         <div className="space-y-4">
           <div className="h-32 bg-gray-200 animate-pulse rounded-lg"></div>
@@ -315,7 +315,7 @@ function WalletPageContent() {
       {/* Header */}
       <div className="space-y-2">
         <h1 className="text-3xl font-bold text-foreground">My Wallet</h1>
-        <p className="text-muted-foreground">Manage your Poolara wallet and transactions</p>
+        <p className="text-muted-foreground">Manage your Wasla wallet and transactions</p>
       </div>
 
       {/* Balance Card */}
@@ -325,15 +325,15 @@ function WalletPageContent() {
             <Wallet className="h-6 w-6 text-[#FFD700]" />
             <span className="text-sm font-medium opacity-90">Current Balance</span>
           </div>
-          <p className="text-5xl font-bold">AED {walletData.balance.toFixed(2)}</p>
+          <p className="text-5xl font-bold">OMR {walletData.balance.toFixed(2)}</p>
           <div className="grid grid-cols-2 gap-4 pt-4">
             <div>
               <p className="text-sm opacity-75">Total Earnings</p>
-              <p className="text-xl font-semibold">AED {walletData.totalEarnings.toFixed(2)}</p>
+              <p className="text-xl font-semibold">OMR {walletData.totalEarnings.toFixed(2)}</p>
             </div>
             <div>
               <p className="text-sm opacity-75">Total Spent</p>
-              <p className="text-xl font-semibold">AED {walletData.totalSpent.toFixed(2)}</p>
+              <p className="text-xl font-semibold">OMR {walletData.totalSpent.toFixed(2)}</p>
             </div>
           </div>
         </div>
@@ -360,7 +360,7 @@ function WalletPageContent() {
             <div>
               <p className="text-sm text-muted-foreground">This Month</p>
               <p className="text-xl font-bold text-foreground">
-                {walletData.thisMonthEarnings > 0 ? `+AED ${walletData.thisMonthEarnings.toFixed(0)}` : "AED 0"}
+                {walletData.thisMonthEarnings > 0 ? `+OMR ${walletData.thisMonthEarnings.toFixed(2)}` : "OMR 0"}
               </p>
               {walletData.thisMonthEarnings === 0 && walletData.totalEarnings === 0 && (
                 <p className="text-xs text-muted-foreground mt-1">No data yet</p>
@@ -376,7 +376,7 @@ function WalletPageContent() {
             <div>
               <p className="text-sm text-muted-foreground">Spent</p>
               <p className="text-xl font-bold text-foreground">
-                {walletData.thisMonthSpent > 0 ? `-AED ${walletData.thisMonthSpent.toFixed(0)}` : "AED 0"}
+                {walletData.thisMonthSpent > 0 ? `-OMR ${walletData.thisMonthSpent.toFixed(2)}` : "OMR 0"}
               </p>
               {walletData.thisMonthSpent === 0 && walletData.totalSpent === 0 && (
                 <p className="text-xs text-muted-foreground mt-1">No data yet</p>
@@ -406,7 +406,7 @@ function WalletPageContent() {
               <CreditCard className="mx-auto h-12 w-12 text-[#FFD700] mb-4" />
               <h3 className="text-lg font-semibold text-foreground mb-2">No transactions yet</h3>
               <p className="text-sm text-muted-foreground mb-4">
-                Your transaction history will appear here once you start using Poolara.
+                Your transaction history will appear here once you start using Wasla.
               </p>
               <div className="flex gap-2 justify-center">
                 <a 

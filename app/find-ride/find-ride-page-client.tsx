@@ -21,6 +21,7 @@ import { SearchX, Map, List, ArrowLeft, Filter, X } from "lucide-react"
 // Use mock rides with pickup/dropoff + lat/lng for map compatibility
 import { getMockRides } from "@/lib/mock-rides"
 import type { Ride } from "@/lib/mock-rides"
+import { UNIVERSITIES } from "@/lib/universities"
 
 // Lazy load map components
 const RideListMap = lazy(() => import("@/components/maps/ride-list-map"))
@@ -282,9 +283,11 @@ export function FindRidePageClient() {
                 </SelectTrigger>
                 <SelectContent className="bg-black text-white border-[#FFD700]">
                   <SelectItem value="all" className="text-white hover:bg-gray-800">All Universities</SelectItem>
-                  <SelectItem value="nyu" className="text-white hover:bg-gray-800">NYU Abu Dhabi</SelectItem>
-                  <SelectItem value="uaeu" className="text-white hover:bg-gray-800">UAE University</SelectItem>
-                  <SelectItem value="aus" className="text-white hover:bg-gray-800">American University of Sharjah</SelectItem>
+                  {UNIVERSITIES.map((university) => (
+                    <SelectItem key={university.value} value={university.value} className="text-white hover:bg-gray-800">
+                      {university.name}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
@@ -500,7 +503,7 @@ export function FindRidePageClient() {
                           
                           <div className="flex items-center justify-between">
                             <div className="text-lg font-bold text-emerald-600">
-                              ${ride.pricePerSeat}
+                              OMR {ride.pricePerSeat}
                             </div>
                             <Button
                               size="sm"

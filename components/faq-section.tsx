@@ -13,11 +13,11 @@ const faqData = [
   {
     id: "email-verification",
     question: "How do I verify my university email?",
-    answer: "Sign up with your university email ending in .edu or .ac.ae. You'll receive a verification link."
+    answer: "Sign up with your university email ending in .edu or .edu.om. You'll receive a verification link."
   },
   {
     id: "safety",
-    question: "Is Poolara safe to use?",
+    question: "Is Wasla safe to use?",
     answer: "Yes! All users are verified students, and drivers are rated by passengers. We prioritize your safety."
   },
   {
@@ -40,7 +40,7 @@ export function FAQSection() {
           Frequently Asked Questions
         </h2>
         <p className="text-lg text-gray-600">
-          Find answers to common questions about Poolara
+          Find answers to common questions about Wasla
         </p>
       </div>
 

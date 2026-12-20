@@ -39,7 +39,7 @@ export function AddFundsDialog({ onPaymentSuccess }: AddFundsDialogProps) {
   })
   const [cardErrors, setCardErrors] = useState<{[key: string]: string}>({})
 
-  const quickAmounts = [50, 100, 200, 500]
+  const quickAmounts = [5, 10, 20, 50]
 
   // Credit card validation
   const validateCardData = () => {
@@ -189,7 +189,7 @@ export function AddFundsDialog({ onPaymentSuccess }: AddFundsDialogProps) {
       toast({
         variant: "success",
         title: "Payment Successful",
-        description: `AED ${amount} has been added to your wallet.`
+        description: `OMR ${amount} has been added to your wallet.`
       })
       
       // Trigger wallet data refresh immediately
@@ -233,7 +233,7 @@ export function AddFundsDialog({ onPaymentSuccess }: AddFundsDialogProps) {
         <DialogHeader>
           <DialogTitle>Add Funds to Wallet</DialogTitle>
           <DialogDescription>
-            Choose an amount and payment method to add funds to your Poolara wallet.
+            Choose an amount and payment method to add funds to your Wasla wallet.
           </DialogDescription>
         </DialogHeader>
         
@@ -241,7 +241,7 @@ export function AddFundsDialog({ onPaymentSuccess }: AddFundsDialogProps) {
           <div className="text-center py-8">
             <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-foreground mb-2">Payment Successful!</h3>
-            <p className="text-muted-foreground">AED {amount} has been added to your wallet.</p>
+            <p className="text-muted-foreground">OMR {amount} has been added to your wallet.</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -265,14 +265,14 @@ export function AddFundsDialog({ onPaymentSuccess }: AddFundsDialogProps) {
 
             {/* Custom Amount */}
             <div className="space-y-2">
-              <Label htmlFor="amount">Custom Amount (AED)</Label>
+              <Label htmlFor="amount">Custom Amount (OMR)</Label>
               <Input
                 id="amount"
                 type="number"
                 placeholder="Enter amount"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                min="10"
+                min="1"
                 disabled={isProcessing}
               />
             </div>
@@ -384,7 +384,7 @@ export function AddFundsDialog({ onPaymentSuccess }: AddFundsDialogProps) {
 
             <Button
               onClick={handleAddFunds}
-              disabled={!amount || !paymentMethod || Number.parseFloat(amount) < 10 || isProcessing}
+              disabled={!amount || !paymentMethod || Number.parseFloat(amount) < 1 || isProcessing}
               className="w-full"
               size="lg"
             >
@@ -394,7 +394,7 @@ export function AddFundsDialog({ onPaymentSuccess }: AddFundsDialogProps) {
                   Processing Payment...
                 </>
               ) : (
-                `Add AED ${amount || "0"} to Wallet`
+                `Add OMR ${amount || "0"} to Wallet`
               )}
             </Button>
           </div>

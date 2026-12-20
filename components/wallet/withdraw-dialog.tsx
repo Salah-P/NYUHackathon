@@ -111,7 +111,7 @@ export function WithdrawDialog({ currentBalance, onWithdrawSuccess }: WithdrawDi
       toast({
         variant: "success",
         title: "Withdrawal Successful",
-        description: `AED ${withdrawAmount.toFixed(2)} has been withdrawn.`
+        description: `OMR ${withdrawAmount.toFixed(2)} has been withdrawn.`
       })
 
       // Trigger wallet data refresh immediately
@@ -154,7 +154,7 @@ export function WithdrawDialog({ currentBalance, onWithdrawSuccess }: WithdrawDi
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Withdraw Funds</DialogTitle>
-          <DialogDescription>Transfer funds from your Poolara wallet to your bank account.</DialogDescription>
+          <DialogDescription>Transfer funds from your Wasla wallet to your bank account.</DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
           {showSuccess && (
@@ -165,19 +165,19 @@ export function WithdrawDialog({ currentBalance, onWithdrawSuccess }: WithdrawDi
           )}
           <Alert>
             <AlertCircle className="h-4 w-4" />
-            <AlertDescription>Available balance: AED {currentBalance.toFixed(2)}</AlertDescription>
+            <AlertDescription>Available balance: OMR {currentBalance.toFixed(2)}</AlertDescription>
           </Alert>
 
           {/* Withdraw Amount */}
           <div className="space-y-2">
-            <Label htmlFor="withdraw-amount">Withdrawal Amount (AED)</Label>
+            <Label htmlFor="withdraw-amount">Withdrawal Amount (OMR)</Label>
             <Input
               id="withdraw-amount"
               type="number"
               placeholder="Enter amount"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              min="10"
+              min="1"
               max={currentBalance}
               disabled={isProcessing}
             />
@@ -220,7 +220,7 @@ export function WithdrawDialog({ currentBalance, onWithdrawSuccess }: WithdrawDi
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Processing...
               </>
             ) : (
-              <>Withdraw AED {amount || "0"}</>
+              <>Withdraw OMR {amount || "0"}</>
             )}
           </Button>
         </div>

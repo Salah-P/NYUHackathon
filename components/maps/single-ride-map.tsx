@@ -68,8 +68,8 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
     duration: string
   } | null>(null)
 
-  // Default center (Abu Dhabi, UAE)
-  const defaultCenter: LatLng = { lat: 24.4539, lng: 54.3773 }
+  // Default center (Muscat, Oman)
+  const defaultCenter: LatLng = { lat: 23.5880, lng: 58.3829 }
 
   // Load Google Maps API
   useEffect(() => {
@@ -429,7 +429,7 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
                   <div className="text-sm text-gray-500 mb-1">Price per Seat</div>
                   <div className="flex items-center gap-1">
                     <DollarSign className="h-4 w-4 text-emerald-600" />
-                    <span className="font-bold text-emerald-600">${ride.pricePerSeat}</span>
+                    <span className="font-bold text-emerald-600">OMR {ride.pricePerSeat}</span>
                   </div>
                 </div>
                 {ride.carModel && (

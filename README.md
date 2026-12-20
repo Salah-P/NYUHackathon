@@ -1,11 +1,11 @@
-# Poolara — Campus Ridesharing for Students
+# Wasla — Campus Ridesharing for Students
 
 A vibrant, playful, and secure web app that helps students share rides, split costs, and build community. 
 
-## 🚗 What is Poolara?
-**Poolara** is a student-first ridesharing platform designed to make getting around campus easier, cheaper, and greener. Built with Next.js, React, and an energetic palette inspired by our logo (purple, magenta, coral, navy), Poolara delivers an ultra-modern, youthful experience for students everywhere. 
+## 🚗 What is Wasla?
+**Wasla** is a student-first ridesharing platform designed to make getting around campus easier, cheaper, and greener. Built with Next.js, React, and an energetic palette inspired by our logo (purple, magenta, coral, navy), Wasla delivers an ultra-modern, youthful experience for students everywhere. 
 
-**Why Poolara?** Because campus journeys are better when shared with friends! Poolara lets you:
+**Why Wasla?** Because campus journeys are better when shared with friends! Wasla lets you:
 - **Share or find rides** for classes, events, or weekend trips
 - **Split costs automatically** (no awkward math!)
 - **Reduce your carbon footprint** (every shared ride counts)
@@ -16,7 +16,7 @@ A vibrant, playful, and secure web app that helps students share rides, split co
 ## 🌈 Brand & Design System
 - **Logo-Inspired Colors:** Vibrant purple (#A259F7), magenta pink (#FF51AE), cheerful coral/peach (#FFC39E/#FF9076), deep navy background (#1F1632), classic white.
 - **Typography:** Poppins — rounded, bold, and approachable. Large playful headings, easy-to-read body text, and energetic button/text styles throughout.
-- **UX DNA:** Fluid gradients, circular community motifs, and generous spacing bring the Poolara brand to life.
+- **UX DNA:** Fluid gradients, circular community motifs, and generous spacing bring the Wasla brand to life.
 
 ---
 
@@ -24,7 +24,7 @@ A vibrant, playful, and secure web app that helps students share rides, split co
 - **Framework:** Next.js 16 (App Router, Turbopack)
 - **Language:** TypeScript
 - **React:** 19
-- **Styling:** Tailwind CSS (custom Poolara palette & typography), responsive mobile-first
+- **Styling:** Tailwind CSS (custom Wasla palette & typography), responsive mobile-first
 - **State:** React Context API
 - **Maps:** Google Maps JS API (directions, autocomplete)
 - **Forms:** React Hook Form + Zod
@@ -128,7 +128,7 @@ A vibrant, playful, and secure web app that helps students share rides, split co
 ## 🗺️ Project Structure
 ```
 app/           # Next.js App Router structure
-components/    # All Poolara components and UI
+components/    # All Wasla components and UI
 hooks/         # Custom hooks
 lib/           # App logic, helpers, maps, mocks
 public/        # Static assets (logo, images, etc.)
@@ -141,10 +141,10 @@ app/globals.css     # Global styling, fonts
 ## 📝 License & Community
 - Powered by Next.js, React, Tailwind CSS, Radix UI
 - Built by students, for students
-- Open to feedback and collaboration! [hello@poolara.com](mailto:hello@poolara.com)
+- Open to feedback and collaboration! [hello@wasla.om](mailto:hello@wasla.om)
 
 ---
 
 ## 🚀 Tagline
-### Poolara — Your Circle on the Move.
+### Wasla — Your Circle on the Move.
 

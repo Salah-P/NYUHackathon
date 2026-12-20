@@ -17,6 +17,8 @@ import { AlertCircle, Upload, X, CheckCircle } from "lucide-react"
 import { Logo } from "@/components/logo"
 import { useToast } from "@/hooks/use-toast"
 import { PasswordStrength } from "@/components/ui/password-strength"
+import { UNIVERSITIES, getUniversityLabel } from "@/lib/universities"
+import { isUniversityEmail } from "@/lib/form-validation"
 
 export function SignupForm() {
   const router = useRouter()
@@ -30,7 +32,7 @@ export function SignupForm() {
     university: "",
     gender: "",
     phone: "",
-    countryCode: "+971",
+    countryCode: "+968",
     phoneNumber: "",
     termsAccepted: false,
   })
@@ -41,8 +43,8 @@ export function SignupForm() {
   const [success, setSuccess] = useState(false)
 
   const validateEmail = (email: string) => {
-    if (email && !email.endsWith("@uaeu.ac.ae")) {
-      setEmailError("Please use your official U.A.E.U student email (example@uaeu.ac.ae).")
+    if (email && !isUniversityEmail(email)) {
+      setEmailError("Please use your official university email (example@squ.edu.om).")
     } else {
       setEmailError("")
     }
@@ -73,8 +75,8 @@ export function SignupForm() {
     setError("")
     setSuccess(false)
 
-    if (!formData.email.endsWith("@uaeu.ac.ae")) {
-      setError("Please use your official U.A.E.U student email (example@uaeu.ac.ae).")
+    if (!isUniversityEmail(formData.email)) {
+      setError("Please use your official university email (example@squ.edu.om).")
       return
     }
 
@@ -103,7 +105,7 @@ export function SignupForm() {
         setSuccess(true)
         toast({
           variant: "success",
-          title: "Account created! Welcome to Poolara",
+          title: "Account created! Welcome to Wasla",
           description: "You can now start finding and posting rides."
         })
         // Redirect after showing toast
@@ -142,7 +144,7 @@ export function SignupForm() {
         <CardTitle className="text-2xl font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
           Create Account
         </CardTitle>
-        <CardDescription>Join Poolara with your university email</CardDescription>
+        <CardDescription>Join Wasla with your university email</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -175,7 +177,7 @@ export function SignupForm() {
             <Input
               id="email"
               type="email"
-              placeholder="your.name@uaeu.ac.ae"
+              placeholder="your.name@squ.edu.om"
               value={formData.email}
               onChange={(e) => {
                 setFormData({ ...formData, email: e.target.value })
@@ -183,8 +185,8 @@ export function SignupForm() {
               }}
               onBlur={(e) => validateEmail(e.target.value)}
               errorMessage={emailError}
-              isValid={!emailError && formData.email.length > 0 && formData.email.endsWith("@uaeu.ac.ae")}
-              helperText="Use your official U.A.E.U student email"
+              isValid={!emailError && formData.email.length > 0 && isUniversityEmail(formData.email)}
+              helperText="Use your official university email (.edu.om)"
               required
             />
           </div>
@@ -199,14 +201,11 @@ export function SignupForm() {
                 <SelectValue placeholder="Select your university" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="uaeu">United Arab Emirates University (UAEU)</SelectItem>
-                <SelectItem value="aus">American University of Sharjah (AUS)</SelectItem>
-                <SelectItem value="uos">University of Sharjah (UOS)</SelectItem>
-                <SelectItem value="zu">Zayed University (ZU)</SelectItem>
-                <SelectItem value="aud">American University in Dubai (AUD)</SelectItem>
-                <SelectItem value="hct">Higher Colleges of Technology (HCT)</SelectItem>
-                <SelectItem value="ajman">Ajman University (AU)</SelectItem>
-                <SelectItem value="rak">RAK Medical & Health Sciences University</SelectItem>
+                {UNIVERSITIES.map((university) => (
+                  <SelectItem key={university.value} value={university.value}>
+                    {getUniversityLabel(university)}
+                  </SelectItem>
+                ))}
                 <SelectItem value="other">Other</SelectItem>
               </SelectContent>
             </Select>
@@ -238,6 +237,7 @@ export function SignupForm() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
+                  <SelectItem value="+968">🇴🇲 +968</SelectItem>
                   <SelectItem value="+971">🇦🇪 +971</SelectItem>
                   <SelectItem value="+1">🇺🇸 +1</SelectItem>
                   <SelectItem value="+44">🇬🇧 +44</SelectItem>
@@ -246,13 +246,12 @@ export function SignupForm() {
                   <SelectItem value="+974">🇶🇦 +974</SelectItem>
                   <SelectItem value="+965">🇰🇼 +965</SelectItem>
                   <SelectItem value="+973">🇧🇭 +973</SelectItem>
-                  <SelectItem value="+968">🇴🇲 +968</SelectItem>
                 </SelectContent>
               </Select>
               <Input
                 id="phoneNumber"
                 type="tel"
-                placeholder="50 123 4567"
+                placeholder="9123 4567"
                 value={formData.phoneNumber}
                 onChange={(e) => {
                   const value = e.target.value.replace(/\D/g, '') // Only allow numbers
@@ -336,7 +335,7 @@ export function SignupForm() {
               onCheckedChange={(checked) => setFormData({ ...formData, termsAccepted: checked as boolean })}
             />
             <Label htmlFor="terms" className="text-sm font-normal leading-relaxed">
-              I agree to Poolara's{" "}
+              I agree to Wasla's{" "}
               <Link href="/terms" className="text-primary underline-offset-4 hover:underline">
                 Terms & Conditions
               </Link>

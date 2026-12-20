@@ -95,7 +95,7 @@ export function InteractiveMap({ onLocationSelect, initialLocation, className }:
         fullscreenControl: true,
         zoomControl: true,
         restriction: {
-          latLngBounds: GOOGLE_MAPS_CONFIG.uaeBounds,
+          latLngBounds: GOOGLE_MAPS_CONFIG.omanBounds,
           strictBounds: false
         }
       })
@@ -118,10 +118,10 @@ export function InteractiveMap({ onLocationSelect, initialLocation, className }:
           searchInputRef.current,
           {
             bounds: new window.google.maps.LatLngBounds(
-              new window.google.maps.LatLng(GOOGLE_MAPS_CONFIG.uaeBounds.south, GOOGLE_MAPS_CONFIG.uaeBounds.west),
-              new window.google.maps.LatLng(GOOGLE_MAPS_CONFIG.uaeBounds.north, GOOGLE_MAPS_CONFIG.uaeBounds.east)
+              new window.google.maps.LatLng(GOOGLE_MAPS_CONFIG.omanBounds.south, GOOGLE_MAPS_CONFIG.omanBounds.west),
+              new window.google.maps.LatLng(GOOGLE_MAPS_CONFIG.omanBounds.north, GOOGLE_MAPS_CONFIG.omanBounds.east)
             ),
-            componentRestrictions: { country: 'ae' }, // Restrict to UAE
+            componentRestrictions: { country: 'om' }, // Restrict to Oman
             fields: ['place_id', 'geometry', 'formatted_address', 'name']
           }
         )
@@ -275,7 +275,7 @@ export function InteractiveMap({ onLocationSelect, initialLocation, className }:
             <Input
               ref={searchInputRef}
               type="text"
-              placeholder="Search for a location in UAE..."
+              placeholder="Search for a location in Oman..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-10"

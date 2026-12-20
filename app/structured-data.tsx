@@ -1,32 +1,32 @@
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "Poolara",
-  "description": "Student carpooling platform connecting university students across UAE for safe, affordable, and sustainable travel",
-  "url": "https://poolara.ae",
+  "name": "Wasla",
+  "description": "Student carpooling platform connecting university students across Oman for safe, affordable, and sustainable travel",
+  "url": "https://wasla.om",
   "logo": {
     "@type": "ImageObject",
-    "url": "https://poolara.ae/logo.png",
+    "url": "https://wasla.om/logo.png",
     "width": 200,
     "height": 200
   },
   "contactPoint": {
     "@type": "ContactPoint",
-    "telephone": "+971-50-123-4567",
+    "telephone": "+968-9123-4567",
     "contactType": "customer service",
-    "email": "support@poolara.ae",
+    "email": "support@wasla.om",
     "availableLanguage": ["English", "Arabic"]
   },
   "sameAs": [
-    "https://twitter.com/poolara_ae",
-    "https://facebook.com/poolara.ae",
-    "https://instagram.com/poolara.ae",
-    "https://linkedin.com/company/poolara"
+    "https://twitter.com/wasla_om",
+    "https://facebook.com/wasla.om",
+    "https://instagram.com/wasla.om",
+    "https://linkedin.com/company/wasla"
   ],
   "address": {
     "@type": "PostalAddress",
-    "addressCountry": "AE",
-    "addressRegion": "UAE"
+    "addressCountry": "OM",
+    "addressRegion": "Oman"
   },
   "foundingDate": "2024",
   "knowsAbout": [
@@ -37,7 +37,7 @@ export const organizationSchema = {
   ],
   "serviceArea": {
     "@type": "Country",
-    "name": "United Arab Emirates"
+    "name": "Oman"
   },
   "applicationCategory": "TravelApplication"
 }
@@ -45,23 +45,23 @@ export const organizationSchema = {
 export const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "Poolara",
-  "url": "https://poolara.ae",
-  "description": "Connect with verified university students for safe, affordable carpooling across UAE emirates",
+  "name": "Wasla",
+  "url": "https://wasla.om",
+  "description": "Connect with verified university students for safe, affordable carpooling across Oman",
   "publisher": {
     "@type": "Organization",
-    "name": "Poolara",
-    "url": "https://poolara.ae",
+    "name": "Wasla",
+    "url": "https://wasla.om",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://poolara.ae/logo.png"
+      "url": "https://wasla.om/logo.png"
     }
   },
   "potentialAction": {
     "@type": "SearchAction",
     "target": {
       "@type": "EntryPoint",
-      "urlTemplate": "https://poolara.ae/find-ride?q={search_term_string}"
+      "urlTemplate": "https://wasla.om/find-ride?q={search_term_string}"
     },
     "query-input": "required name=search_term_string"
   },
@@ -73,21 +73,21 @@ export const websiteSchema = {
 export const webApplicationSchema = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Poolara",
-  "url": "https://poolara.ae",
-  "description": "Student carpooling platform for UAE universities",
+  "name": "Wasla",
+  "url": "https://wasla.om",
+  "description": "Student carpooling platform for Oman universities",
   "applicationCategory": "TravelApplication",
   "operatingSystem": "Web Browser",
   "offers": {
     "@type": "Offer",
     "price": "0",
-    "priceCurrency": "AED"
+    "priceCurrency": "OMR"
   },
   "author": {
     "@type": "Organization",
-    "name": "Poolara"
+    "name": "Wasla"
   },
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "softwareVersion": "1.0",
-  "releaseNotes": "Initial release of Poolara student carpooling platform"
+  "releaseNotes": "Initial release of Wasla student carpooling platform"
 }

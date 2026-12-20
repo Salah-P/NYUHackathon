@@ -5,8 +5,8 @@ import { Card } from "@/components/ui/card"
 import { Logo } from "@/components/logo"
 
 export const metadata = {
-  title: "About Us | Poolara",
-  description: "Learn about Poolara's mission to connect university students through safe, affordable, and sustainable carpooling",
+  title: "About Us | Wasla",
+  description: "Learn about Wasla's mission to connect university students through safe, affordable, and sustainable carpooling",
 }
 
 // Cache control for about page - can be cached for longer as it's static content
@@ -22,7 +22,7 @@ export default function AboutPage() {
     {
       icon: Users,
       title: "Student Community",
-      description: "Building connections between university students across the UAE, fostering friendships and reducing carbon footprint together."
+      description: "Building connections between university students across Oman, fostering friendships and reducing carbon footprint together."
     },
     {
       icon: Leaf,
@@ -40,7 +40,7 @@ export default function AboutPage() {
     { number: "500+", label: "Active Students", icon: Users },
     { number: "1,000+", label: "Rides Completed", icon: Car },
     { number: "4.9/5", label: "Average Rating", icon: Heart },
-    { number: "8", label: "Universities Connected", icon: GraduationCap }
+    { number: "28", label: "Universities Connected", icon: GraduationCap }
   ]
 
   return (
@@ -64,8 +64,8 @@ export default function AboutPage() {
               The Smarter Way to Get Around Campus
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Poolara was built for students who want easier, cheaper, and greener ways to travel.
-              Whether it’s heading to class, events, or weekend plans — Poolara connects you with verified classmates going your way.
+              Wasla was built for students who want easier, cheaper, and greener ways to travel.
+              Whether it’s heading to class, events, or weekend plans — Wasla connects you with verified classmates going your way.
             </p>
           </div>
         </div>
@@ -83,9 +83,9 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <p className="text-lg text-gray-700 leading-relaxed">
-                Poolara was born from a simple observation: university students in the UAE face significant 
+                Wasla was born from a simple observation: university students in Oman face significant 
                 transportation challenges that affect both their wallets and the environment. Whether commuting 
-                between emirates or navigating busy city roads, students were struggling with expensive ride-hailing 
+                between cities or navigating busy Muscat roads, students were struggling with expensive ride-hailing 
                 costs and unreliable public transport schedules.
               </p>
               <p className="text-lg text-gray-700 leading-relaxed">
@@ -95,8 +95,8 @@ export default function AboutPage() {
                 convenient, and sustainable.
               </p>
               <p className="text-lg text-gray-700 leading-relaxed">
-                Today, Poolara has grown into the UAE's first student-exclusive carpooling platform, connecting 
-                verified university students across multiple emirates and making transportation more affordable 
+                Today, Wasla has grown into Oman's first student-exclusive carpooling platform, connecting 
+                verified university students across the country and making transportation more affordable 
                 while reducing our collective environmental impact.
               </p>
             </div>
@@ -107,7 +107,7 @@ export default function AboutPage() {
                   <div className="w-20 h-20 mx-auto bg-white rounded-full flex items-center justify-center shadow-lg">
                     <Car className="w-10 h-10 text-emerald-600" />
                   </div>
-                  <p className="text-gray-600 font-medium">Students connecting across UAE</p>
+                  <p className="text-gray-600 font-medium">Students connecting across Oman</p>
                 </div>
               </div>
             </div>
@@ -123,8 +123,8 @@ export default function AboutPage() {
           
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <p className="text-2xl font-semibold text-gray-800 leading-relaxed">
-              To revolutionize student transportation in the UAE by creating a safe, affordable, 
-              and sustainable carpooling community that connects verified university students across all emirates.
+              To revolutionize student transportation in Oman by creating a safe, affordable, 
+              and sustainable carpooling community that connects verified university students across the country.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
               <div className="text-center">
@@ -157,7 +157,7 @@ export default function AboutPage() {
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-gray-900 mb-4">How It Works</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Getting started with Poolara is simple and straightforward
+              Getting started with Wasla is simple and straightforward
             </p>
             <div className="w-24 h-1 bg-gradient-to-r from-emerald-500 to-teal-500 mx-auto rounded-full mt-6"></div>
           </div>
@@ -200,7 +200,7 @@ export default function AboutPage() {
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-gray-900 mb-4">Our Values</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              The principles that guide everything we do at Poolara
+              The principles that guide everything we do at Wasla
             </p>
             <div className="w-24 h-1 bg-gradient-to-r from-emerald-500 to-teal-500 mx-auto rounded-full mt-6"></div>
           </div>
@@ -221,9 +221,9 @@ export default function AboutPage() {
         {/* Join Us Section */}
         <section className="bg-gradient-to-br from-emerald-600 to-teal-600 rounded-2xl p-12 text-white">
           <div className="max-w-4xl mx-auto text-center space-y-8">
-            <h2 className="text-4xl font-bold mb-4">Join the Poolara Community</h2>
+            <h2 className="text-4xl font-bold mb-4">Join the Wasla Community</h2>
             <p className="text-xl opacity-90 max-w-2xl mx-auto leading-relaxed">
-              Be part of the growing community of students making transportation more sustainable, affordable, and connected across the UAE.
+              Be part of the growing community of students making transportation more sustainable, affordable, and connected across Oman.
             </p>
             
             {/* Statistics */}

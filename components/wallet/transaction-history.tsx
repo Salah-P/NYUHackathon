@@ -67,7 +67,7 @@ export function TransactionHistory({ transactions }: TransactionHistoryProps) {
         <EmptyState
           icon={Receipt}
           title="No transactions yet"
-          description="Your payment history will appear here once you start making transactions on Poolara."
+          description="Your payment history will appear here once you start making transactions on Wasla."
         />
       </Card>
     )
@@ -95,7 +95,7 @@ export function TransactionHistory({ transactions }: TransactionHistoryProps) {
             </div>
             <div className="text-right">
               <p className={cn("text-lg font-bold", getTransactionColor(transaction.type))}>
-                {getTransactionSign(transaction.type)}AED {transaction.amount.toFixed(2)}
+                {getTransactionSign(transaction.type)}OMR {transaction.amount.toFixed(2)}
               </p>
               <p
                 className={cn(

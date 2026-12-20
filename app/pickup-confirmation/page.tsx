@@ -33,13 +33,13 @@ function PickupConfirmationPageContent() {
   const rideDetails = {
     driverName: "Ahmed Al Mansouri",
     driverRating: 4.8,
-    startLocation: "UAEU - Al Ain Campus",
-    destination: "Dubai Mall, Dubai",
+    startLocation: "Sultan Qaboos University, Muscat",
+    destination: "City Centre Muscat, Seeb",
     date: "2025-01-20",
     time: "14:30",
     availableSeats: 2,
     totalSeats: 3,
-    university: "UAEU",
+    university: "SQU",
   }
 
   const formattedDate = new Date(rideDetails.date).toLocaleDateString("en-US", {

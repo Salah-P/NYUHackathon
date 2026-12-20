@@ -5,17 +5,17 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-// Estimate ride fare in AED based on distance (km) and duration (min)
+// Estimate ride fare in OMR based on distance (km) and duration (min)
 export function calculateEstimatedFare(
   distanceKm: number,
   durationMin: number,
   surgeMultiplier: number = 1.0,
 ): number {
-  const baseFare = 8.0
-  const costPerKm = 1.82
-  const costPerMin = 0.5
-  const bookingFee = 3.0
-  const minimumFare = 12.0
+  const baseFare = 0.8
+  const costPerKm = 0.18
+  const costPerMin = 0.05
+  const bookingFee = 0.3
+  const minimumFare = 1.2
 
   const rawTotal = baseFare + (costPerKm * distanceKm) + (costPerMin * durationMin) + bookingFee
   const withMinimum = Math.max(rawTotal, minimumFare)

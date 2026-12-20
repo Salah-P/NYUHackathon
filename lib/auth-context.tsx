@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
 import { useRouter } from 'next/navigation'
+import { getUniversityName } from '@/lib/universities'
 
 interface User {
   id: string
@@ -40,10 +41,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     {
       id: "test-user-001",
       name: "Ahmed Al Mansouri",
-      email: "test.user@uaeu.ac.ae",
-      university: "United Arab Emirates University",
+      email: "test.user@squ.edu.om",
+      university: "Sultan Qaboos University",
       gender: "male",
-      phone: "+971 50 123 4567",
+      phone: "+968 9123 4567",
       rating: 4.8,
       totalTrips: 24,
       role: "both",
@@ -51,10 +52,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     {
       id: "test-user-002", 
       name: "Fatima Al Zaabi",
-      email: "fatima.test@aus.edu",
-      university: "American University of Sharjah",
+      email: "fatima.test@su.edu.om",
+      university: "Sohar University",
       gender: "female",
-      phone: "+971 50 987 6543",
+      phone: "+968 9234 5678",
       rating: 4.9,
       totalTrips: 18,
       role: "driver",
@@ -62,10 +63,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     {
       id: "test-user-003",
       name: "Mohammed Al Hashimi", 
-      email: "mohammed.test@zu.ac.ae",
-      university: "Zayed University",
+      email: "mohammed.test@unizwa.edu.om",
+      university: "The University of Nizwa",
       gender: "male",
-      phone: "+971 55 555 7777",
+      phone: "+968 9345 6789",
       rating: 4.7,
       totalTrips: 31,
       role: "both",
@@ -162,9 +163,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     // Fallback: Test credentials for easy demo access
     const testCredentials = [
-      { email: "test@uaeu.ac.ae", password: "test123", userIndex: 0 },
-      { email: "demo@aus.edu", password: "demo456", userIndex: 1 },
-      { email: "admin@zu.ac.ae", password: "admin789", userIndex: 2 },
+      { email: "test@squ.edu.om", password: "test123", userIndex: 0 },
+      { email: "demo@su.edu.om", password: "demo456", userIndex: 1 },
+      { email: "admin@unizwa.edu.om", password: "admin789", userIndex: 2 },
     ]
 
     // Find matching credentials
@@ -284,19 +285,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signup = async (userData: any): Promise<boolean> => {
     setIsLoading(true)
     
-    // Map university codes to full names
-    const universityMap: Record<string, string> = {
-      "uaeu": "United Arab Emirates University",
-      "aus": "American University of Sharjah",
-      "uos": "University of Sharjah",
-      "zu": "Zayed University",
-      "aud": "American University in Dubai",
-      "hct": "Higher Colleges of Technology",
-      "ajman": "Ajman University",
-      "rak": "RAK Medical & Health Sciences University",
-      "other": "Other University"
-    }
-    
     // Simulate API call
     return new Promise((resolve) => {
       setTimeout(() => {
@@ -304,7 +292,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           id: Date.now().toString(),
           name: userData.name,
           email: userData.email,
-          university: universityMap[userData.university] || userData.university,
+          university: getUniversityName(userData.university),
           gender: userData.gender,
           phone: userData.phone,
           rating: 0.0, // New users start with no rating

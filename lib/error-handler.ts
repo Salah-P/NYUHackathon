@@ -1,5 +1,5 @@
 /**
- * Global error handling utilities for Poolara
+ * Global error handling utilities for Wasla
  */
 
 export interface ErrorInfo {
@@ -28,7 +28,7 @@ export function logError(error: Error, errorInfo?: any) {
 
   // Console logging for development only
   if (process.env.NODE_ENV === 'development') {
-    console.error("Poolara Error:", errorData)
+    console.error("Wasla Error:", errorData)
   }
 
   // TODO: Future error tracking service integration

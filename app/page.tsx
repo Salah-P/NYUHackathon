@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import { HomePageClient } from "./home-page-client"
 
 export const metadata: Metadata = {
-  title: "Poolara - Safe Student Carpooling in UAE",
-  description: "Connect with verified university students for safe, affordable carpooling across UAE emirates. Save money, meet friends, travel sustainably.",
+  title: "Wasla - Safe Student Carpooling in Oman",
+  description: "Connect with verified university students for safe, affordable carpooling across Oman. Save money, meet friends, travel sustainably.",
 }
 
 // Cache control for the landing page

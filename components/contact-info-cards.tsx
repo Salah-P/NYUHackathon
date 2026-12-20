@@ -58,14 +58,14 @@ export function ContactInfoCards() {
     {
       icon: Mail,
       label: "Email Us",
-      value: "support@poolara.ae",
-      href: "mailto:support@poolara.ae"
+      value: "support@wasla.om",
+      href: "mailto:support@wasla.om"
     },
     {
       icon: Phone,
       label: "Call Us", 
-      value: "+971 50 123 4567",
-      href: "tel:+971501234567"
+      value: "+968 9123 4567",
+      href: "tel:+96891234567"
     },
     {
       icon: Clock,

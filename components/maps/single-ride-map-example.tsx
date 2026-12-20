@@ -68,7 +68,7 @@ const SingleRideMapExample: React.FC<SingleRideMapExampleProps> = ({ rides }) =>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1">
                   <DollarSign className="h-4 w-4 text-emerald-600" />
-                  <span className="font-bold text-emerald-600">${ride.pricePerSeat}</span>
+                  <span className="font-bold text-emerald-600">OMR {ride.pricePerSeat}</span>
                 </div>
                 <Button
                   size="sm"

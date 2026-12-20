@@ -45,8 +45,8 @@ export function Logo({ size = "lg", className, nonClickable = false, wrappedInLi
     <div data-testid="logo" className="flex items-center gap-2">
       {!hasError ? (
         <img 
-          src="/poolara-logo.png"
-          alt="Poolara Logo" 
+          src="/wasla-logo.png"
+          alt="Wasla Logo" 
           width={iconSize} 
           height={iconSize} 
           className="rounded-full flex-shrink-0"
@@ -94,7 +94,7 @@ export function Logo({ size = "lg", className, nonClickable = false, wrappedInLi
           />
         </div>
       )}
-      <span className={textClasses}>POOLARA</span>
+      <span className={textClasses}>WASLA</span>
     </div>
   )
 

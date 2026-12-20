@@ -69,7 +69,7 @@ export function HomePageClient() {
       {/* How It Works Section */}
       <HowItWorks />
 
-      {/* Why Choose Poolara (Benefits) Section */}
+      {/* Why Choose Wasla (Benefits) Section */}
       <BenefitsSection />
 
       {/* Statistics Section */}

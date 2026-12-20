@@ -66,7 +66,7 @@ export function LocationMap({
           fullscreenControl: true,
           zoomControl: true,
           restriction: {
-            latLngBounds: GOOGLE_MAPS_CONFIG.uaeBounds,
+            latLngBounds: GOOGLE_MAPS_CONFIG.omanBounds,
             strictBounds: false
           }
         })

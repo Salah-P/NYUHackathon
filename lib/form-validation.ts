@@ -1,13 +1,13 @@
 /**
- * Form validation utilities for Poolara
+ * Form validation utilities for Wasla
  */
 
 // Email validation for university domains
-const UNIVERSITY_EMAIL_PATTERN = /^[a-zA-Z0-9._%+-]+@(.*\.(edu|ac\.ae))$/i
+const UNIVERSITY_EMAIL_PATTERN = /^[a-zA-Z0-9._%+-]+@(.*\.(edu|edu\.om))$/i
 const GENERAL_EMAIL_PATTERN = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
 
-// Phone number pattern for UAE
-const PHONE_PATTERN = /^(\+971|0)?[1-9]\d{8}$/
+// Phone number pattern for Oman
+const PHONE_PATTERN = /^(\+968|968|0)?[2-9]\d{7}$/
 
 export interface ValidationError {
   field: string
@@ -17,6 +17,10 @@ export interface ValidationError {
 export interface ValidationResult {
   isValid: boolean
   errors: ValidationError[]
+}
+
+export function isUniversityEmail(email: string): boolean {
+  return UNIVERSITY_EMAIL_PATTERN.test(email.trim())
 }
 
 /**
@@ -32,7 +36,7 @@ export function validateEmail(email: string, requireUniversityDomain = false): s
   }
 
   if (requireUniversityDomain && !UNIVERSITY_EMAIL_PATTERN.test(email)) {
-    return "Email must be from a university domain (.edu or .ac.ae)"
+    return "Email must be from a university domain (.edu or .edu.om)"
   }
 
   return null
@@ -50,22 +54,11 @@ export function validatePassword(password: string, minLength = 8): string | null
     return `Password must be at least ${minLength} characters long`
   }
 
-  // Optional: Add more password strength requirements
-  // if (!/(?=.*[a-z])/.test(password)) {
-  //   return "Password must contain at least one lowercase letter"
-  // }
-  // if (!/(?=.*[A-Z])/.test(password)) {
-  //   return "Password must contain at least one uppercase letter"
-  // }
-  // if (!/(?=.*\d)/.test(password)) {
-  //   return "Password must contain at least one number"
-  // }
-
   return null
 }
 
 /**
- * Validates phone number format (UAE numbers)
+ * Validates phone number format (Oman numbers)
  */
 export function validatePhoneNumber(phone: string): string | null {
   if (!phone || typeof phone !== 'string' || !phone.trim()) {
@@ -76,7 +69,7 @@ export function validatePhoneNumber(phone: string): string | null {
   const cleanedPhone = phone.replace(/[\s\-\(\)]/g, "")
 
   if (!PHONE_PATTERN.test(cleanedPhone)) {
-    return "Please enter a valid UAE phone number (e.g., +971 50 123 4567)"
+    return "Please enter a valid Oman phone number (e.g., +968 9123 4567)"
   }
 
   return null
@@ -142,19 +135,19 @@ export function validateMessage(message: string, minLength = 10): string | null 
 }
 
 /**
- * Formats phone number to standard UAE format
+ * Formats phone number to standard Oman format
  */
 export function formatPhoneNumber(phone: string): string {
   const cleaned = phone.replace(/[\s\-\(\)]/g, "")
   
-  // If it starts with 971, add +
-  if (cleaned.startsWith("971")) {
+  // If it starts with 968, add +
+  if (cleaned.startsWith("968")) {
     return `+${cleaned}`
   }
   
-  // If it starts with 0, replace with +971
+  // If it starts with 0, replace with +968
   if (cleaned.startsWith("0")) {
-    return `+971${cleaned.slice(1)}`
+    return `+968${cleaned.slice(1)}`
   }
   
   // If it doesn't start with +, add +

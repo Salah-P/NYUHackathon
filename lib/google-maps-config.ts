@@ -13,15 +13,15 @@
 export const GOOGLE_MAPS_CONFIG = {
   apiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
   defaultCenter: {
-    lat: 25.2048, // UAE center coordinates
-    lng: 55.2708
+    lat: 23.5880, // Muscat, Oman
+    lng: 58.3829
   },
   defaultZoom: 10,
-  uaeBounds: {
-    north: 26.0,
-    south: 22.5,
-    east: 56.4,
-    west: 51.0
+  omanBounds: {
+    north: 26.4,
+    south: 16.6,
+    east: 59.9,
+    west: 52.0
   }
 }
 

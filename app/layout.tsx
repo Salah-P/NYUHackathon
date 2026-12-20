@@ -13,29 +13,28 @@ import { Toaster } from "@/components/ui/toaster"
 import { organizationSchema, websiteSchema, webApplicationSchema } from "./structured-data"
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NODE_ENV === 'production' ? 'https://poolara.ae' : 'http://localhost:3000'),
+  metadataBase: new URL(process.env.NODE_ENV === 'production' ? 'https://wasla.om' : 'http://localhost:3000'),
   title: {
-    default: "Poolara - Student Carpooling Across UAE",
-    template: "%s | Poolara"
+    default: "Wasla - Student Carpooling Across Oman",
+    template: "%s | Wasla"
   },
-  description: "Connect with verified university students for safe, affordable carpooling across UAE emirates. Save money, meet friends, travel sustainably.",
+  description: "Connect with verified university students for safe, affordable carpooling across Oman. Save money, meet friends, travel sustainably.",
   keywords: [
     "carpooling",
     "students",
-    "UAE",
+    "Oman",
     "university",
-    "UAEU",
-    "AUS",
-    "UOS",
-    "ZU",
-    "AUD",
-    "HCT",
+    "SQU",
+    "Sohar University",
+    "University of Nizwa",
+    "Dhofar University",
+    "Middle East College",
     "rides",
     "carpool",
-    "dubai",
-    "abu dhabi",
-    "sharjah",
-    "ajman",
+    "muscat",
+    "salalah",
+    "sohar",
+    "nizwa",
     "sustainable travel",
     "student rides",
     "university carpooling",
@@ -43,11 +42,11 @@ export const metadata: Metadata = {
     "safe rides",
     "affordable transport"
   ],
-  authors: [{ name: "Poolara" }],
-  creator: "Poolara",
-  publisher: "Poolara",
+  authors: [{ name: "Wasla" }],
+  creator: "Wasla",
+  publisher: "Wasla",
   generator: "Next.js",
-  applicationName: "Poolara",
+  applicationName: "Wasla",
   referrer: "origin-when-cross-origin",
   robots: {
     index: true,
@@ -63,34 +62,34 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://poolara.ae", // Update with your actual domain
-    siteName: "Poolara",
-    title: "Poolara - Student Carpooling Across UAE",
-    description: "Connect with verified university students for safe, affordable carpooling across UAE emirates. Save money, meet friends, travel sustainably.",
+    url: "https://wasla.om", // Update with your actual domain
+    siteName: "Wasla",
+    title: "Wasla - Student Carpooling Across Oman",
+    description: "Connect with verified university students for safe, affordable carpooling across Oman. Save money, meet friends, travel sustainably.",
     images: [
       {
         url: "/og-image.svg", // Generated social share image
         width: 1200,
         height: 630,
-        alt: "Poolara - Student Carpooling Across UAE",
+        alt: "Wasla - Student Carpooling Across Oman",
         type: "image/svg+xml",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Poolara - Student Carpooling Across UAE",
-    description: "Connect with verified university students for safe, affordable carpooling across UAE emirates. Save money, meet friends, travel sustainably.",
+    title: "Wasla - Student Carpooling Across Oman",
+    description: "Connect with verified university students for safe, affordable carpooling across Oman. Save money, meet friends, travel sustainably.",
     images: ["/og-image.svg"], // Using the same OG image for Twitter
-    creator: "@poolara_ae", // Update with your actual Twitter handle
-    site: "@poolara_ae", // Update with your actual Twitter handle
+    creator: "@wasla_om", // Update with your actual Twitter handle
+    site: "@wasla_om", // Update with your actual Twitter handle
   },
   verification: {
     google: "your-google-verification-code", // Add your Google Search Console verification code
     yandex: "your-yandex-verification-code", // Add if you use Yandex
   },
   alternates: {
-    canonical: "https://poolara.ae", // Update with your actual domain
+    canonical: "https://wasla.om", // Update with your actual domain
   },
   category: "transportation",
   classification: "Student Transportation Service",

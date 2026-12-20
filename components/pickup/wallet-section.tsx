@@ -22,7 +22,7 @@ export function WalletSection({ balance, isConnected, onConnect }: WalletSection
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-muted-foreground">Current Balance</p>
-              <p className="text-2xl font-bold text-foreground">AED {balance.toFixed(2)}</p>
+              <p className="text-2xl font-bold text-foreground">OMR {balance.toFixed(2)}</p>
             </div>
             <CheckCircle2 className="h-8 w-8 text-primary" />
           </div>
@@ -40,7 +40,7 @@ export function WalletSection({ balance, isConnected, onConnect }: WalletSection
         </Button>
       )}
       <p className="text-xs text-muted-foreground">
-        {isConnected ? "Your wallet is connected and ready for payment" : "Connect your Poolara wallet to proceed"}
+        {isConnected ? "Your wallet is connected and ready for payment" : "Connect your Wasla wallet to proceed"}
       </p>
     </div>
   )

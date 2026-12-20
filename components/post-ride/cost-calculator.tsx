@@ -24,7 +24,7 @@ export function CostCalculator({ totalCost, passengers }: CostCalculatorProps) {
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-sm text-muted-foreground">Total Trip Cost</span>
-            <span className="font-semibold">${totalCost.toFixed(2)}</span>
+            <span className="font-semibold">OMR {totalCost.toFixed(2)}</span>
           </div>
           <div className="flex items-center justify-between">
             <span className="text-sm text-muted-foreground">Number of Passengers</span>
@@ -33,7 +33,7 @@ export function CostCalculator({ totalCost, passengers }: CostCalculatorProps) {
           <div className="border-t border-border pt-3">
             <div className="flex items-center justify-between">
               <span className="font-medium">Cost Per Person</span>
-              <span className="text-2xl font-bold text-primary">${costPerPerson}</span>
+              <span className="text-2xl font-bold text-primary">OMR {costPerPerson}</span>
             </div>
           </div>
         </div>

@@ -1,5 +1,5 @@
 /**
- * Performance monitoring utilities for Poolara
+ * Performance monitoring utilities for Wasla
  * Tracks Core Web Vitals and custom performance metrics
  */
 

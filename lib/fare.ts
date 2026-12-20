@@ -7,21 +7,21 @@ export type FareInputs = {
 }
 
 export type Wallets = {
-	admin_wallet_aed: number
-	driver_wallet_aed: number
-	passenger_wallets_aed: Record<string, number> // key: passenger_id
+	admin_wallet_omr: number
+	driver_wallet_omr: number
+	passenger_wallets_omr: Record<string, number> // key: passenger_id
 }
 
 export type RideSummary = {
-	total_fare_aed: number
-	admin_share_aed: number
-	per_person_share_aed: number
+	total_fare_omr: number
+	admin_share_omr: number
+	per_person_share_omr: number
 }
 
 export type WalletUpdates = {
-	driver_id: { wallet_aed: number }
-	passengers: Array<{ passenger_id: string; wallet_aed: number }>
-	admin: { wallet_aed: number }
+	driver_id: { wallet_omr: number }
+	passengers: Array<{ passenger_id: string; wallet_omr: number }>
+	admin: { wallet_omr: number }
 }
 
 export type FareResult = {
@@ -29,11 +29,11 @@ export type FareResult = {
 	wallet_updates: WalletUpdates
 }
 
-// Constants (AED)
-const BASE_FARE = 8.0
-const COST_PER_KM = 1.82
-const COST_PER_MIN = 0.5
-const BOOKING_FEE = 3.0
+// Constants (OMR)
+const BASE_FARE = 0.8
+const COST_PER_KM = 0.18
+const COST_PER_MIN = 0.05
+const BOOKING_FEE = 0.3
 
 // Surge multiplier (default 1.0). Accept optional override via function arg if needed
 const DEFAULT_SURGE = 1.0
@@ -65,53 +65,53 @@ export function computeFareAndWallets(
 	let totalFare =
 		BASE_FARE + COST_PER_KM * distance_km + COST_PER_MIN * duration_min + BOOKING_FEE
 	totalFare = totalFare * (surgeMultiplier ?? DEFAULT_SURGE)
-	const total_fare_aed = round2(totalFare)
+	const total_fare_omr = round2(totalFare)
 
 	// Step 2 — Admin Commission (10%)
-	const admin_share_raw = total_fare_aed * 0.1
-	const admin_share_aed = round2(admin_share_raw)
-	const driver_share_total_raw = total_fare_aed - admin_share_aed
+	const admin_share_raw = total_fare_omr * 0.1
+	const admin_share_omr = round2(admin_share_raw)
+	const driver_share_total_raw = total_fare_omr - admin_share_omr
 	const driver_share_total = round2(driver_share_total_raw)
 
 	// Step 3 — Split remaining amount among all people including driver
 	const peopleCount = Math.max(1, num_passengers)
 	const per_person_share_raw = driver_share_total / peopleCount
-	const per_person_share_aed = round2(per_person_share_raw)
+	const per_person_share_omr = round2(per_person_share_raw)
 
 	// Step 4 — Wallet updates, with validation first
 	// Validate passengers' balances (each passenger pays per_person_share)
 	for (const pid of passenger_ids) {
-		const current = wallets.passenger_wallets_aed[pid] ?? 0
-		if (current < per_person_share_aed) {
+		const current = wallets.passenger_wallets_omr[pid] ?? 0
+		if (current < per_person_share_omr) {
 			return `Insufficient wallet balance for ${pid}`
 		}
 	}
 
 	// Compute new balances (do not mutate input)
-	let newAdmin = round2(wallets.admin_wallet_aed + admin_share_aed)
-	let newDriver = wallets.driver_wallet_aed
+	let newAdmin = round2(wallets.admin_wallet_omr + admin_share_omr)
+	let newDriver = wallets.driver_wallet_omr
 
-	const passengerUpdates: Array<{ passenger_id: string; wallet_aed: number }> = []
+	const passengerUpdates: Array<{ passenger_id: string; wallet_omr: number }> = []
 	for (const pid of passenger_ids) {
-		const oldBal = wallets.passenger_wallets_aed[pid] ?? 0
-		const newBal = round2(oldBal - per_person_share_aed)
-		passengerUpdates.push({ passenger_id: pid, wallet_aed: newBal })
-		newDriver = round2(newDriver + per_person_share_aed)
+		const oldBal = wallets.passenger_wallets_omr[pid] ?? 0
+		const newBal = round2(oldBal - per_person_share_omr)
+		passengerUpdates.push({ passenger_id: pid, wallet_omr: newBal })
+		newDriver = round2(newDriver + per_person_share_omr)
 	}
 
 	// Driver keeps their own share (driver’s per_person_share)
-	newDriver = round2(newDriver + per_person_share_aed)
+	newDriver = round2(newDriver + per_person_share_omr)
 
 	const ride_summary: RideSummary = {
-		total_fare_aed,
-		admin_share_aed,
-		per_person_share_aed,
+		total_fare_omr,
+		admin_share_omr,
+		per_person_share_omr,
 	}
 
 	const wallet_updates: WalletUpdates = {
-		driver_id: { wallet_aed: newDriver },
+		driver_id: { wallet_omr: newDriver },
 		passengers: passengerUpdates,
-		admin: { wallet_aed: newAdmin },
+		admin: { wallet_omr: newAdmin },
 	}
 
 	return { ride_summary, wallet_updates }

@@ -1,5 +1,5 @@
 /**
- * Data fetching utilities with caching for Poolara
+ * Data fetching utilities with caching for Wasla
  * Uses the caching system for API responses and data
  */
 

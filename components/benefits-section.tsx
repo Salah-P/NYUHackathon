@@ -76,7 +76,7 @@ export function BenefitsSection() {
             Built for Students, by Students.
           </h2>
           <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-            Why Choose Poolara
+            Why Choose Wasla
           </p>
         </div>
         {/* Benefits Grid - 2x2 layout */}

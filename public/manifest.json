@@ -1,7 +1,7 @@
 {
-  "name": "Poolara - Student Carpooling",
-  "short_name": "Poolara",
-  "description": "Connect with verified university students for safe, affordable carpooling across UAE emirates",
+  "name": "Wasla - Student Carpooling",
+  "short_name": "Wasla",
+  "description": "Connect with verified university students for safe, affordable carpooling across Oman",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -30,7 +30,7 @@
       "sizes": "1200x630",
       "type": "image/svg+xml",
       "form_factor": "wide",
-      "label": "Poolara landing page"
+      "label": "Wasla landing page"
     }
   ]
 }

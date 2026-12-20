@@ -20,7 +20,7 @@ export function LocationInput({ id, label, value, onChange, placeholder }: Locat
         {label}
       </Label>
       <Input id={id} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} required />
-      <p className="text-xs text-muted-foreground">e.g., UAEU Campus Al Ain, Dubai Mall, Sharjah Airport</p>
+      <p className="text-xs text-muted-foreground">e.g., Sultan Qaboos University, City Centre Muscat, Muscat Airport</p>
     </div>
   )
 }
