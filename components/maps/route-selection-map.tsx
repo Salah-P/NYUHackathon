@@ -124,7 +124,7 @@ export function RouteSelectionMap({
       directionsRendererRef.current = new window.google.maps.DirectionsRenderer({
         suppressMarkers: true, // We'll use our custom markers
         polylineOptions: {
-          strokeColor: '#10b981', // emerald-500
+          strokeColor: '#D7FF65', // emerald-500
           strokeWeight: 4,
           strokeOpacity: 0.8
         }
@@ -196,7 +196,7 @@ export function RouteSelectionMap({
       position: location,
       map: mapInstanceRef.current,
       title: 'Pickup Location',
-      icon: createMarkerIcon('#10b981', true), // emerald-500
+      icon: createMarkerIcon('#D7FF65', true), // emerald-500
       draggable: !disabled,
       animation: window.google.maps.Animation.DROP
     })
@@ -447,7 +447,7 @@ export function RouteSelectionMap({
           position: controlledPickup,
           map: mapInstanceRef.current,
           title: 'Start Location',
-          icon: createMarkerIcon('#10b981', true),
+          icon: createMarkerIcon('#D7FF65', true),
           draggable: !disabled,
           animation: window.google.maps.Animation.DROP
         })
@@ -634,7 +634,7 @@ export function RouteSelectionMap({
         <div
           ref={mapRef}
           className={cn(
-            "w-full bg-gray-100 rounded-t-lg",
+            "w-full bg-card rounded-t-lg",
             "h-[500px] md:h-[500px]", // 500px for desktop, 350px for mobile
             "sm:h-[350px]"
           )}
@@ -642,21 +642,21 @@ export function RouteSelectionMap({
 
         {/* Loading Overlay */}
         {isLoading && (
-          <div className="absolute inset-0 bg-white/80 backdrop-blur-sm flex items-center justify-center rounded-t-lg">
+          <div className="absolute inset-0 bg-background/80 backdrop-blur-sm flex items-center justify-center rounded-t-lg">
             <div className="flex flex-col items-center gap-3">
-              <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
-              <p className="text-sm text-gray-600">Loading map...</p>
+              <Loader2 className="h-8 w-8 animate-spin text-primary" />
+              <p className="text-sm text-muted-foreground">Loading map...</p>
             </div>
           </div>
         )}
 
         {/* Error Overlay */}
         {hasError && (
-          <div className="absolute inset-0 bg-red-50 flex items-center justify-center rounded-t-lg">
+          <div className="absolute inset-0 bg-primary/10 flex items-center justify-center rounded-t-lg">
             <div className="text-center p-6">
               <MapPin className="h-12 w-12 text-red-400 mx-auto mb-3" />
-              <h3 className="text-lg font-semibold text-red-800 mb-2">Map Error</h3>
-              <p className="text-sm text-red-600 mb-4">
+              <h3 className="text-lg font-semibold text-destructive mb-2">Map Error</h3>
+              <p className="text-sm text-muted-foreground mb-4">
                 Unable to load the map. Please check your internet connection.
               </p>
               <Button
@@ -667,7 +667,7 @@ export function RouteSelectionMap({
                   setIsLoading(true)
                   initializeMap()
                 }}
-                className="border-red-300 text-red-700 hover:bg-red-50"
+                className="border-destructive/40 text-destructive hover:bg-destructive/10"
               >
                 Retry
               </Button>
@@ -677,9 +677,9 @@ export function RouteSelectionMap({
 
         {/* Instructions Overlay */}
         {!isLoading && !hasError && !pickup && !dropoff && (
-          <div className="absolute top-4 left-4 right-4 bg-white/90 backdrop-blur-sm rounded-lg p-4 border border-gray-200">
-            <div className="flex items-center gap-2 text-sm text-gray-600">
-              <Navigation className="h-4 w-4 text-emerald-600" />
+          <div className="absolute top-4 left-4 right-4 bg-card/90 backdrop-blur-sm rounded-lg p-4 border border-border">
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Navigation className="h-4 w-4 text-primary" />
               <span>Click on the map to set pickup and drop-off locations</span>
             </div>
           </div>
@@ -688,21 +688,21 @@ export function RouteSelectionMap({
 
       {/* Route Information */}
       {(routeData || isCalculatingRoute) && (
-        <div className="p-4 border-t bg-gray-50">
+        <div className="p-4 border-t bg-background">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               {/* Distance */}
               <div className="flex items-center gap-2">
-                <Route className="h-4 w-4 text-emerald-600" />
-                <span className="text-sm font-medium text-gray-700">
+                <Route className="h-4 w-4 text-primary" />
+                <span className="text-sm font-medium text-muted-foreground">
                   {isCalculatingRoute ? 'Calculating...' : routeData?.distance}
                 </span>
               </div>
 
               {/* Duration */}
               <div className="flex items-center gap-2">
-                <Clock className="h-4 w-4 text-emerald-600" />
-                <span className="text-sm font-medium text-gray-700">
+                <Clock className="h-4 w-4 text-primary" />
+                <span className="text-sm font-medium text-muted-foreground">
                   {isCalculatingRoute ? 'Calculating...' : routeData?.duration}
                 </span>
               </div>
@@ -714,7 +714,7 @@ export function RouteSelectionMap({
               size="sm"
               onClick={clearRoute}
               disabled={disabled || isCalculatingRoute}
-              className="border-gray-300 text-gray-600 hover:bg-gray-50"
+              className="border-border text-muted-foreground hover:bg-background"
             >
               <X className="h-4 w-4 mr-1" />
               Clear Route
@@ -724,7 +724,7 @@ export function RouteSelectionMap({
           {/* Route Status Badge */}
           {routeData && (
             <div className="mt-3">
-              <Badge variant="secondary" className="bg-emerald-100 text-emerald-700 border-emerald-200">
+              <Badge variant="secondary" className="bg-primary/15 text-primary-hover border-border">
                 Route calculated successfully
               </Badge>
             </div>
@@ -733,10 +733,10 @@ export function RouteSelectionMap({
       )}
 
       {/* Marker Legend */}
-      <div className="p-4 border-t bg-white">
-        <div className="flex items-center justify-center gap-6 text-xs text-gray-500">
+      <div className="p-4 border-t bg-card">
+        <div className="flex items-center justify-center gap-6 text-xs text-muted-foreground">
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-emerald-500"></div>
+            <div className="w-3 h-3 rounded-full bg-primary"></div>
             <span>Pickup Location</span>
           </div>
           <div className="flex items-center gap-2">

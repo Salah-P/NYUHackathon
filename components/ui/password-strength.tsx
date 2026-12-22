@@ -21,10 +21,10 @@ export function PasswordStrength({ password, className }: PasswordStrengthProps)
     
     score = Object.values(checks).filter(Boolean).length
     
-    if (score < 2) return { score, label: 'Weak', color: 'bg-red-500' }
+    if (score < 2) return { score, label: 'Weak', color: 'bg-destructive' }
     if (score < 4) return { score, label: 'Fair', color: 'bg-yellow-500' }
-    if (score < 5) return { score, label: 'Good', color: 'bg-blue-500' }
-    return { score, label: 'Strong', color: 'bg-green-500' }
+    if (score < 5) return { score, label: 'Good', color: 'bg-primary' }
+    return { score, label: 'Strong', color: 'bg-primary-hover' }
   }
 
   const { score, label, color } = getPasswordStrength(password)
@@ -34,13 +34,13 @@ export function PasswordStrength({ password, className }: PasswordStrengthProps)
   return (
     <div className={cn('space-y-2', className)}>
       <div className="flex items-center justify-between text-sm">
-        <span className="text-gray-600">Password strength:</span>
+        <span className="text-muted-foreground">Password strength:</span>
         <span className={cn(
           'font-medium',
-          score < 2 && 'text-red-600',
-          score === 2 && 'text-yellow-600',
-          score === 3 && 'text-blue-600',
-          score >= 4 && 'text-green-600'
+          score < 2 && 'text-destructive',
+          score === 2 && 'text-muted-foreground',
+          score === 3 && 'text-primary',
+          score >= 4 && 'text-primary-hover'
         )}>
           {label}
         </span>
@@ -51,7 +51,7 @@ export function PasswordStrength({ password, className }: PasswordStrengthProps)
             key={i}
             className={cn(
               'h-1 flex-1 rounded-full transition-colors duration-300',
-              i < score ? color : 'bg-gray-200'
+              i < score ? color : 'bg-border'
             )}
           />
         ))}

@@ -166,16 +166,16 @@ export function LoginForm() {
   }
 
   return (
-    <Card className="w-full max-w-md border-none shadow-xl bg-[#151627] border border-white/10">
+    <Card className="w-full max-w-md border-none shadow-xl bg-[#171717] border border-border">
       <CardHeader className="space-y-4 text-center">
         {/* Logo */}
         <div className="flex justify-center mb-2">
           <Logo size="lg" nonClickable />
         </div>
-        <CardTitle className="text-2xl font-bold bg-gradient-to-r from-[#FFD700] to-[#FFD700] bg-clip-text text-transparent">
+        <CardTitle className="text-2xl font-bold bg-gradient-to-r from-[#D7FF65] to-[#D7FF65] bg-clip-text text-transparent">
           Welcome Back
         </CardTitle>
-        <CardDescription className="text-base text-gray-300">Sign in to your Wasla account</CardDescription>
+        <CardDescription className="text-base text-muted-foreground">Sign in to your Wasla account</CardDescription>
       </CardHeader>
       <CardContent>
         <form data-testid="login-form" onSubmit={handleSubmit} className="space-y-5" noValidate>
@@ -186,14 +186,14 @@ export function LoginForm() {
             </Alert>
           )}
           {success && (
-            <Alert className="rounded-xl border-green-200 bg-green-50 text-green-800" role="status" aria-live="polite">
-              <CheckCircle className="h-4 w-4 text-green-600" aria-hidden="true" />
+            <Alert className="rounded-xl border-border bg-card text-foreground" role="status" aria-live="polite">
+              <CheckCircle className="h-4 w-4 text-primary" aria-hidden="true" />
               <AlertDescription>Login successful! Redirecting to dashboard...</AlertDescription>
             </Alert>
           )}
 
           <div className="space-y-2">
-            <Label htmlFor="emailOrId" className="text-sm font-medium text-gray-200">
+            <Label htmlFor="emailOrId" className="text-sm font-medium text-foreground">
               Email or University ID
             </Label>
             <Input
@@ -216,12 +216,12 @@ export function LoginForm() {
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <Label htmlFor="password" className="text-sm font-medium text-gray-200">
+              <Label htmlFor="password" className="text-sm font-medium text-foreground">
                 Password
               </Label>
               <Link
                 href="/forgot-password"
-                className="text-sm text-green-600 hover:text-green-700 hover:underline font-medium transition-colors"
+                className="text-sm text-primary hover:text-primary-hover hover:underline font-medium transition-colors"
               >
                 Forgot Password?
               </Link>
@@ -258,11 +258,11 @@ export function LoginForm() {
         </form>
       </CardContent>
       <CardFooter className="flex justify-center pb-6">
-        <p className="text-sm text-gray-300">
+        <p className="text-sm text-muted-foreground">
           Don't have an account?{" "}
           <Link
             href="/signup"
-            className="text-[#FFD700] hover:text-[#FFC107] font-semibold hover:underline transition-colors"
+            className="text-primary hover:text-primary-hover font-semibold hover:underline transition-colors"
           >
             Sign up here
           </Link>

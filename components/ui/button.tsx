@@ -10,15 +10,13 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // New Color Palette - Enhanced contrast for WCAG compliance
-        primary: 'bg-primary text-white hover:bg-red-700 hover:text-white focus-visible:ring-primary/20 shadow-sm hover:shadow-md disabled:bg-red-400 disabled:text-gray-200',
-        secondary: 'bg-primary-dark text-white hover:bg-gray-800 hover:text-white focus-visible:ring-primary-dark/20 shadow-sm hover:shadow-md disabled:bg-gray-400 disabled:text-gray-200',
-        outline: 'border border-primary bg-transparent text-primary hover:bg-red-50 hover:border-red-700 hover:text-red-700 focus-visible:ring-primary/20 disabled:border-gray-300 disabled:text-gray-400',
-        ghost: 'bg-transparent text-primary hover:bg-red-50 hover:text-red-700 focus-visible:ring-primary/20 disabled:text-gray-400',
-        // Legacy variants for compatibility
-        default: 'bg-primary text-primary-foreground hover:bg-primary/90',
+        primary: 'bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground focus-visible:ring-primary/20 shadow-sm hover:shadow-md disabled:bg-primary/40 disabled:text-primary-foreground/60',
+        secondary: 'bg-card text-foreground border border-border hover:bg-primary-hover hover:text-primary-foreground focus-visible:ring-primary/20 shadow-sm hover:shadow-md disabled:bg-card disabled:text-muted-foreground',
+        outline: 'border border-border bg-transparent text-foreground hover:bg-primary-hover hover:border-primary-hover hover:text-primary-foreground focus-visible:ring-primary/20 disabled:border-border disabled:text-muted-foreground',
+        ghost: 'bg-transparent text-foreground hover:bg-card hover:text-primary focus-visible:ring-primary/20 disabled:text-muted-foreground',
+        default: 'bg-primary text-primary-foreground hover:bg-primary-hover',
         destructive:
-          'bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60',
+          'bg-destructive text-foreground hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60',
         link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {

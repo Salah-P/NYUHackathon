@@ -61,7 +61,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
               <LeftIcon className={cn(
                 "h-4 w-4 transition-colors duration-200",
                 hasError ? "text-red-500" : 
-                isFocused ? "text-emerald-500" : "text-gray-400"
+                isFocused ? "text-primary" : "text-muted-foreground"
               )} />
             </div>
           )}
@@ -78,18 +78,18 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
               // Base styles
               'flex field-sizing-content min-h-16 w-full rounded-md border bg-transparent px-3 py-2 text-base shadow-xs',
               'transition-all duration-200 outline-none',
-              'disabled:cursor-not-allowed disabled:opacity-50 disabled:text-gray-400 disabled:bg-gray-50',
+              'disabled:cursor-not-allowed disabled:opacity-50 disabled:text-muted-foreground disabled:bg-card',
               'md:text-sm',
               
               // Padding adjustments for icons
               LeftIcon && 'pl-10',
               
               // Placeholder styles
-              'placeholder:text-gray-500',
+              'placeholder:text-muted-foreground bg-card text-foreground',
               
               // Border and focus states
-              !hasError && !isInputValid && 'border-gray-300 dark:border-gray-600',
-              isFocused && !hasError && 'border-emerald-500 ring-2 ring-emerald-500/20',
+              !hasError && !isInputValid && 'border-border',
+              isFocused && !hasError && 'border-primary ring-2 ring-primary/20',
               hasError && 'border-red-500 ring-2 ring-red-500/20',
               isInputValid && !isFocused && !hasError && 'border-green-500',
               
@@ -124,7 +124,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
               </p>
             )}
             {helperText && !hasError && (
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-muted-foreground">
                 {helperText}
               </p>
             )}
@@ -133,7 +133,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
             <p className={cn(
               "text-sm ml-2",
               hasError ? "text-red-500" : 
-              currentLength > maxLength! * 0.9 ? "text-yellow-500" : "text-gray-400"
+              currentLength > maxLength! * 0.9 ? "text-yellow-500" : "text-muted-foreground"
             )}>
               {currentLength}/{maxLength}
             </p>

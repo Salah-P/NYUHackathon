@@ -321,7 +321,7 @@ export function LocationSearchInput({
         htmlFor={label.toLowerCase().replace(/\s+/g, '-')}
         className={cn(
           "text-sm font-medium transition-colors",
-          hasValidationError ? "text-red-600" : "text-gray-700"
+          hasValidationError ? "text-red-600" : "text-muted-foreground"
         )}
       >
         {label}
@@ -333,7 +333,7 @@ export function LocationSearchInput({
         {/* Search Icon */}
         <Search className={cn(
           "absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 transition-colors",
-          isFocused ? "text-emerald-600" : "text-gray-400",
+          isFocused ? "text-primary" : "text-muted-foreground",
           hasValidationError ? "text-red-500" : ""
         )} />
 
@@ -351,11 +351,11 @@ export function LocationSearchInput({
           required={required}
           className={cn(
             "pl-10 pr-10 h-12 rounded-xl border-2 transition-all duration-200",
-            "focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500",
-            "hover:border-gray-300",
+            "focus:ring-2 focus:ring-primary/20 focus:border-primary",
+            "hover:border-border",
             hasValidationError && "border-red-500 focus:border-red-500 focus:ring-red-500/20",
-            isInputValid && "border-emerald-500 focus:border-emerald-500",
-            disabled && "bg-gray-50 cursor-not-allowed"
+            isInputValid && "border-primary focus:border-primary",
+            disabled && "bg-background cursor-not-allowed"
           )}
           aria-describedby={hasValidationError ? `${label.toLowerCase().replace(/\s+/g, '-')}-error` : undefined}
         />
@@ -365,30 +365,30 @@ export function LocationSearchInput({
           <button
             type="button"
             onClick={handleClear}
-            className="absolute right-3 top-1/2 transform -translate-y-1/2 p-1 rounded-full hover:bg-gray-100 transition-colors"
+            className="absolute right-3 top-1/2 transform -translate-y-1/2 p-1 rounded-full hover:bg-card transition-colors"
             aria-label="Clear input"
           >
-            <X className="h-4 w-4 text-gray-400 hover:text-gray-600" />
+            <X className="h-4 w-4 text-muted-foreground hover:text-muted-foreground" />
           </button>
         )}
 
         {/* Loading Indicator */}
         {isLoading && (
           <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-            <div className="h-4 w-4 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent"></div>
+            <div className="h-4 w-4 animate-spin rounded-full border-2 border-primary border-t-transparent"></div>
           </div>
         )}
       </div>
 
       {/* Selected Location Display */}
       {showSelectedLocation && selectedLocation && (
-        <div className="flex items-center gap-2 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-          <CheckCircle className="h-4 w-4 text-emerald-600 flex-shrink-0" />
+        <div className="flex items-center gap-2 p-3 bg-card border border-border rounded-lg">
+          <CheckCircle className="h-4 w-4 text-primary flex-shrink-0" />
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-emerald-800 truncate">
+            <p className="text-sm font-medium text-foreground truncate">
               {selectedLocation.address}
             </p>
-            <div className="flex gap-2 text-xs text-emerald-600 mt-1">
+            <div className="flex gap-2 text-xs text-primary mt-1">
               <span>Lat: {selectedLocation.latitude.toFixed(6)}</span>
               <span>•</span>
               <span>Lng: {selectedLocation.longitude.toFixed(6)}</span>
@@ -409,7 +409,7 @@ export function LocationSearchInput({
 
       {/* Helper Text */}
       {!hasValidationError && !selectedLocation && (
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-muted-foreground">
           Start typing to search for locations in Oman
         </p>
       )}

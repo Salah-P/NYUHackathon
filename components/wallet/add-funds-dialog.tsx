@@ -224,8 +224,8 @@ export function AddFundsDialog({ onPaymentSuccess }: AddFundsDialogProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button size="lg" className="w-full bg-gradient-to-r from-primary to-chart-2 border-2 border-black">
-          <Plus className="mr-2 h-5 w-5 text-[#FFD700]" />
+        <Button size="lg" className="w-full bg-primary text-primary-foreground hover:bg-primary-hover border-2 border-border">
+          <Plus className="mr-2 h-5 w-5 text-primary-foreground" />
           Add Funds
         </Button>
       </DialogTrigger>

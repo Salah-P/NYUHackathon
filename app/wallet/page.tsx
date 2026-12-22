@@ -11,12 +11,12 @@ import { useAuth } from "@/lib/auth-context"
 // Dynamic imports for dialog components to reduce initial bundle size
 const AddFundsDialog = dynamic(() => import("@/components/wallet/add-funds-dialog").then(mod => ({ default: mod.AddFundsDialog })), {
   ssr: false,
-  loading: () => <div className="h-12 w-full bg-gray-200 animate-pulse rounded-lg" />
+  loading: () => <div className="h-12 w-full bg-border animate-pulse rounded-lg" />
 })
 
 const WithdrawDialog = dynamic(() => import("@/components/wallet/withdraw-dialog").then(mod => ({ default: mod.WithdrawDialog })), {
   ssr: false,
-  loading: () => <div className="h-12 w-full bg-gray-200 animate-pulse rounded-lg" />
+  loading: () => <div className="h-12 w-full bg-border animate-pulse rounded-lg" />
 })
 
 
@@ -299,11 +299,11 @@ function WalletPageContent() {
           <p className="text-muted-foreground">Manage your Wasla wallet and transactions</p>
         </div>
         <div className="space-y-4">
-          <div className="h-32 bg-gray-200 animate-pulse rounded-lg"></div>
+          <div className="h-32 bg-border animate-pulse rounded-lg"></div>
           <div className="grid gap-4 md:grid-cols-3">
-            <div className="h-24 bg-gray-200 animate-pulse rounded-lg"></div>
-            <div className="h-24 bg-gray-200 animate-pulse rounded-lg"></div>
-            <div className="h-24 bg-gray-200 animate-pulse rounded-lg"></div>
+            <div className="h-24 bg-border animate-pulse rounded-lg"></div>
+            <div className="h-24 bg-border animate-pulse rounded-lg"></div>
+            <div className="h-24 bg-border animate-pulse rounded-lg"></div>
           </div>
         </div>
       </div>
@@ -319,10 +319,10 @@ function WalletPageContent() {
       </div>
 
       {/* Balance Card */}
-      <Card className="bg-gradient-to-br from-primary to-chart-2 p-6 text-white">
+      <Card className="bg-card border border-border p-6 text-foreground">
         <div className="space-y-4">
           <div className="flex items-center gap-2">
-            <Wallet className="h-6 w-6 text-[#FFD700]" />
+            <Wallet className="h-6 w-6 text-[#D7FF65]" />
             <span className="text-sm font-medium opacity-90">Current Balance</span>
           </div>
           <p className="text-5xl font-bold">OMR {walletData.balance.toFixed(2)}</p>
@@ -355,7 +355,7 @@ function WalletPageContent() {
         <Card className="p-4">
           <div className="flex items-center gap-3">
             <div className="rounded-full bg-primary/10 p-3">
-              <TrendingUp className="h-5 w-5 text-[#FFD700]" />
+              <TrendingUp className="h-5 w-5 text-[#D7FF65]" />
             </div>
             <div>
               <p className="text-sm text-muted-foreground">This Month</p>
@@ -371,7 +371,7 @@ function WalletPageContent() {
         <Card className="p-4">
           <div className="flex items-center gap-3">
             <div className="rounded-full bg-destructive/10 p-3">
-              <TrendingDown className="h-5 w-5 text-[#FFD700]" />
+              <TrendingDown className="h-5 w-5 text-[#D7FF65]" />
             </div>
             <div>
               <p className="text-sm text-muted-foreground">Spent</p>
@@ -386,8 +386,8 @@ function WalletPageContent() {
         </Card>
         <Card className="p-4">
           <div className="flex items-center gap-3">
-            <div className="rounded-full bg-chart-2/10 p-3">
-              <Activity className="h-5 w-5 text-[#FFD700]" />
+            <div className="rounded-full bg-primary/10 p-3">
+              <Activity className="h-5 w-5 text-[#D7FF65]" />
             </div>
             <div>
               <p className="text-sm text-muted-foreground">Transactions</p>
@@ -403,7 +403,7 @@ function WalletPageContent() {
         {userTransactions.length === 0 ? (
           <Card className="p-8">
             <div className="text-center">
-              <CreditCard className="mx-auto h-12 w-12 text-[#FFD700] mb-4" />
+              <CreditCard className="mx-auto h-12 w-12 text-[#D7FF65] mb-4" />
               <h3 className="text-lg font-semibold text-foreground mb-2">No transactions yet</h3>
               <p className="text-sm text-muted-foreground mb-4">
                 Your transaction history will appear here once you start using Wasla.

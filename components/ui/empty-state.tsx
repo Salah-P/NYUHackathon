@@ -30,16 +30,16 @@ export function EmptyState({
       className
     )}>
       <div className="mb-4">
-        <div className="w-16 h-16 mx-auto bg-gray-50 rounded-full flex items-center justify-center">
-          <Icon className="w-8 h-8 text-gray-500" />
+        <div className="w-16 h-16 mx-auto bg-background rounded-full flex items-center justify-center">
+          <Icon className="w-8 h-8 text-muted-foreground" />
         </div>
       </div>
       
-      <h3 className="text-lg font-medium text-gray-900 mb-2">
+      <h3 className="text-lg font-medium text-foreground mb-2">
         {title}
       </h3>
       
-      <p className="text-sm text-gray-600 mb-6 max-w-sm">
+      <p className="text-sm text-muted-foreground mb-6 max-w-sm">
         {description}
       </p>
       

@@ -36,8 +36,8 @@ const SingleRideMapExample: React.FC<SingleRideMapExampleProps> = ({ rides }) =>
   return (
     <div className="space-y-4">
       <div className="text-center">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Available Rides</h2>
-        <p className="text-gray-600">Click "View on Map" to see the route and details</p>
+        <h2 className="text-2xl font-bold text-foreground mb-2">Available Rides</h2>
+        <p className="text-muted-foreground">Click "View on Map" to see the route and details</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -59,7 +59,7 @@ const SingleRideMapExample: React.FC<SingleRideMapExampleProps> = ({ rides }) =>
             <CardContent className="space-y-3">
               <div className="flex items-center justify-between text-sm">
                 <div className="flex items-center gap-1">
-                  <Clock className="h-4 w-4 text-gray-400" />
+                  <Clock className="h-4 w-4 text-muted-foreground" />
                   <span>{ride.date} at {ride.time}</span>
                 </div>
                 <Badge variant="secondary">{ride.seatsAvailable} seats</Badge>
@@ -67,8 +67,8 @@ const SingleRideMapExample: React.FC<SingleRideMapExampleProps> = ({ rides }) =>
 
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1">
-                  <DollarSign className="h-4 w-4 text-emerald-600" />
-                  <span className="font-bold text-emerald-600">OMR {ride.pricePerSeat}</span>
+                  <DollarSign className="h-4 w-4 text-primary" />
+                  <span className="font-bold text-primary">OMR {ride.pricePerSeat}</span>
                 </div>
                 <Button
                   size="sm"

@@ -151,7 +151,7 @@ function PickupConfirmationPageContent() {
           <Card className="mb-6">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-lg">
-                <CheckCircle className="h-5 w-5 text-emerald-600" />
+                <CheckCircle className="h-5 w-5 text-primary" />
                 Selected Pickup Location
               </CardTitle>
             </CardHeader>

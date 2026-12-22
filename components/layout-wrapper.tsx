@@ -31,7 +31,7 @@ export function LayoutWrapper({ children }: LayoutWrapperProps) {
           <div className="min-h-screen flex items-center justify-center">
             <div className="text-center">
               <div className="mb-4 h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent mx-auto"></div>
-              <p className="text-secondary-gray font-medium">Loading...</p>
+              <p className="text-muted-foreground font-medium">Loading...</p>
             </div>
           </div>
         }>

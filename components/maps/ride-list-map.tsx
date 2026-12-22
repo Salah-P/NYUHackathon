@@ -61,16 +61,16 @@ const RideListMap: React.FC<RideListMapProps> = ({
 
   // Color palette for routes
   const routeColors = [
-    '#10b981', // emerald-500
-    '#059669', // emerald-600
-    '#047857', // emerald-700
-    '#065f46', // emerald-800
-    '#064e3b', // emerald-900
-    '#0d9488', // teal-600
-    '#0f766e', // teal-700
-    '#115e59', // teal-800
-    '#134e4a', // teal-900
-    '#0891b2', // cyan-600
+    '#D7FF65',
+    '#C3EB50',
+    '#D7FF65',
+    '#C3EB50',
+    '#D7FF65',
+    '#C3EB50',
+    '#D7FF65',
+    '#C3EB50',
+    '#D7FF65',
+    '#C3EB50',
   ]
 
   // Load Google Maps API
@@ -248,43 +248,43 @@ const RideListMap: React.FC<RideListMapProps> = ({
     const infoWindowContent = `
       <div class="p-4 max-w-sm">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-lg font-semibold text-gray-900">Ride ${index + 1}</h3>
+          <h3 class="text-lg font-semibold text-foreground">Ride ${index + 1}</h3>
           <div class="flex items-center">
             <span class="text-yellow-400">★</span>
-            <span class="ml-1 text-sm text-gray-600">${ride.driverRating.toFixed(1)}</span>
+            <span class="ml-1 text-sm text-muted-foreground">${ride.driverRating.toFixed(1)}</span>
           </div>
         </div>
         
         <div class="mb-3">
-          <div class="text-sm text-gray-600 mb-1">Route:</div>
-          <div class="text-sm font-medium text-gray-900">
+          <div class="text-sm text-muted-foreground mb-1">Route:</div>
+          <div class="text-sm font-medium text-foreground">
             ${ride.pickup.address} → ${ride.dropoff.address}
           </div>
         </div>
         
         <div class="mb-3">
-          <div class="text-sm text-gray-600 mb-1">Driver:</div>
-          <div class="text-sm font-medium text-gray-900">${ride.driverName}</div>
+          <div class="text-sm text-muted-foreground mb-1">Driver:</div>
+          <div class="text-sm font-medium text-foreground">${ride.driverName}</div>
         </div>
         
         <div class="mb-3">
-          <div class="text-sm text-gray-600 mb-1">Date & Time:</div>
-          <div class="text-sm font-medium text-gray-900">${ride.date} at ${ride.time}</div>
+          <div class="text-sm text-muted-foreground mb-1">Date & Time:</div>
+          <div class="text-sm font-medium text-foreground">${ride.date} at ${ride.time}</div>
         </div>
         
         <div class="mb-3">
-          <div class="text-sm text-gray-600 mb-1">Seats Available:</div>
-          <div class="text-sm font-medium text-gray-900">${ride.seatsAvailable}</div>
+          <div class="text-sm text-muted-foreground mb-1">Seats Available:</div>
+          <div class="text-sm font-medium text-foreground">${ride.seatsAvailable}</div>
         </div>
         
         <div class="mb-4">
-          <div class="text-sm text-gray-600 mb-1">Price:</div>
-          <div class="text-lg font-bold text-emerald-600">OMR ${ride.pricePerSeat}</div>
+          <div class="text-sm text-muted-foreground mb-1">Price:</div>
+          <div class="text-lg font-bold text-primary">OMR ${ride.pricePerSeat}</div>
         </div>
         
         <button 
           onclick="window.requestRide('${ride.id}')"
-          class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200"
+          class="w-full bg-primary hover:bg-primary-hover text-primary-foreground font-medium py-2 px-4 rounded-lg transition-colors duration-200"
         >
           Request Ride
         </button>
@@ -407,14 +407,14 @@ const RideListMap: React.FC<RideListMapProps> = ({
   if (hasError) {
     return (
       <div className={`${className}`}>
-        <div className="bg-red-50 border border-red-200 rounded-lg p-6 text-center">
-          <div className="text-red-600 font-medium mb-2">Failed to load map</div>
-          <div className="text-red-500 text-sm mb-4">
+        <div className="bg-destructive/10 border border-destructive/40 rounded-lg p-6 text-center">
+          <div className="text-destructive font-medium mb-2">Failed to load map</div>
+          <div className="text-muted-foreground text-sm mb-4">
             {retryCount > 0 ? `Retry attempt ${retryCount}` : 'Please check your internet connection and try again.'}
           </div>
           <button
             onClick={handleRetry}
-            className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+            className="bg-destructive hover:bg-destructive/90 text-foreground px-4 py-2 rounded-lg text-sm font-medium transition-colors"
           >
             Try Again
           </button>
@@ -433,26 +433,26 @@ const RideListMap: React.FC<RideListMapProps> = ({
               height: typeof window !== 'undefined' && window.innerWidth < 768 ? '400px' : '600px'
             }}
           >
-            <div className="flex flex-col items-center justify-center h-full bg-gray-50 rounded-lg">
+            <div className="flex flex-col items-center justify-center h-full bg-background rounded-lg">
               <div className="relative mb-4">
                 <div className="relative">
-                  <div className="h-8 w-8 text-emerald-600 animate-pulse flex items-center justify-center">
+                  <div className="h-8 w-8 text-primary animate-pulse flex items-center justify-center">
                     📍
                   </div>
                   <div className="absolute -top-1 -right-1">
-                    <div className="h-4 w-4 text-emerald-500 animate-spin border-2 border-emerald-500 border-t-transparent rounded-full"></div>
+                    <div className="h-4 w-4 text-primary animate-spin border-2 border-primary border-t-transparent rounded-full"></div>
                   </div>
                 </div>
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-12 h-12 border-2 border-emerald-200 rounded-full animate-ping"></div>
+                  <div className="w-12 h-12 border-2 border-border rounded-full animate-ping"></div>
                 </div>
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-16 h-16 border border-emerald-100 rounded-full animate-ping" style={{ animationDelay: '200ms' }}></div>
+                  <div className="w-16 h-16 border border-border rounded-full animate-ping" style={{ animationDelay: '200ms' }}></div>
                 </div>
               </div>
               <div className="text-center">
-                <p className="text-gray-700 font-medium mb-1">Loading map...</p>
-                <p className="text-gray-500 text-sm">Initializing ride locations...</p>
+                <p className="text-muted-foreground font-medium mb-1">Loading map...</p>
+                <p className="text-muted-foreground text-sm">Initializing ride locations...</p>
               </div>
             </div>
           </div>
@@ -461,7 +461,7 @@ const RideListMap: React.FC<RideListMapProps> = ({
       
       <div
         ref={mapRef}
-        className={`w-full bg-gray-100 rounded-lg ${
+        className={`w-full bg-card rounded-lg ${
           disabled ? 'opacity-50 pointer-events-none' : ''
         }`}
         style={{
@@ -470,10 +470,10 @@ const RideListMap: React.FC<RideListMapProps> = ({
       />
       
       {rides.length === 0 && !isLoading && (
-        <div className="absolute inset-0 bg-gray-50 rounded-lg flex items-center justify-center">
+        <div className="absolute inset-0 bg-background rounded-lg flex items-center justify-center">
           <div className="text-center">
-            <div className="text-gray-500 text-lg mb-2">No rides available</div>
-            <div className="text-gray-400 text-sm">Try adjusting your search filters</div>
+            <div className="text-muted-foreground text-lg mb-2">No rides available</div>
+            <div className="text-muted-foreground text-sm">Try adjusting your search filters</div>
           </div>
         </div>
       )}

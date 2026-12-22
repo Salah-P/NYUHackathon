@@ -133,7 +133,7 @@ export function LocationMap({
           icon: {
             url: `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
               <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="16" cy="16" r="12" fill="#10b981" stroke="white" stroke-width="2"/>
+                <circle cx="16" cy="16" r="12" fill="#D7FF65" stroke="white" stroke-width="2"/>
                 <text x="16" y="20" text-anchor="middle" fill="white" font-size="12" font-weight="bold">${index + 1}</text>
               </svg>
             `)}`,
@@ -146,8 +146,8 @@ export function LocationMap({
         const infoWindow = new window.google.maps.InfoWindow({
           content: `
             <div class="p-2">
-              <h3 class="font-semibold text-gray-900">${location.address}</h3>
-              <p class="text-sm text-gray-600 mt-1">
+              <h3 class="font-semibold text-foreground">${location.address}</h3>
+              <p class="text-sm text-muted-foreground mt-1">
                 Lat: ${location.latitude.toFixed(6)}<br>
                 Lng: ${location.longitude.toFixed(6)}
               </p>
@@ -213,11 +213,11 @@ export function LocationMap({
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center gap-2 p-4 border border-amber-200 bg-amber-50 rounded-lg">
-            <AlertCircle className="h-5 w-5 text-amber-600" />
+          <div className="flex items-center gap-2 p-4 border border-border bg-card rounded-lg">
+            <AlertCircle className="h-5 w-5 text-primary" />
             <div>
-              <p className="font-medium text-amber-800">Google Maps not configured</p>
-              <p className="text-sm text-amber-700">
+              <p className="font-medium text-foreground">Google Maps not configured</p>
+              <p className="text-sm text-muted-foreground">
                 Please add your Google Maps API key to .env.local file
               </p>
             </div>
@@ -250,7 +250,7 @@ export function LocationMap({
           {!isMapLoaded && (
             <div className="absolute inset-0 flex items-center justify-center bg-muted/50 rounded-lg">
               <div className="text-center">
-                <div className="h-8 w-8 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent mx-auto mb-2"></div>
+                <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent mx-auto mb-2"></div>
                 <p className="text-sm text-muted-foreground">Loading map...</p>
               </div>
             </div>
@@ -258,9 +258,9 @@ export function LocationMap({
         </div>
 
         {error && (
-          <div className="flex items-center gap-2 p-3 border border-red-200 bg-red-50 rounded-lg mt-4">
-            <AlertCircle className="h-4 w-4 text-red-600" />
-            <p className="text-sm text-red-800">{error}</p>
+          <div className="flex items-center gap-2 p-3 border border-destructive/40 bg-destructive/10 rounded-lg mt-4">
+            <AlertCircle className="h-4 w-4 text-destructive" />
+            <p className="text-sm text-destructive">{error}</p>
           </div>
         )}
 

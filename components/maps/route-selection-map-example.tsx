@@ -54,23 +54,23 @@ export function RouteSelectionMapExample() {
           <CardContent>
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2">
-                <h4 className="font-medium text-sm text-gray-700">Distance</h4>
-                <Badge variant="secondary" className="bg-emerald-100 text-emerald-700">
+                <h4 className="font-medium text-sm text-muted-foreground">Distance</h4>
+                <Badge variant="secondary" className="bg-primary/15 text-primary">
                   {routeData.routeData.distance}
                 </Badge>
               </div>
               <div className="space-y-2">
-                <h4 className="font-medium text-sm text-gray-700">Duration</h4>
-                <Badge variant="secondary" className="bg-blue-100 text-blue-700">
+                <h4 className="font-medium text-sm text-muted-foreground">Duration</h4>
+                <Badge variant="secondary" className="bg-primary/15 text-primary">
                   {routeData.routeData.duration}
                 </Badge>
               </div>
             </div>
             
             {routeData.pickup && routeData.dropoff && (
-              <div className="mt-4 p-3 bg-gray-50 rounded-lg">
-                <h4 className="font-medium text-sm text-gray-700 mb-2">Coordinates</h4>
-                <div className="grid gap-2 text-xs text-gray-600">
+              <div className="mt-4 p-3 bg-background rounded-lg">
+                <h4 className="font-medium text-sm text-muted-foreground mb-2">Coordinates</h4>
+                <div className="grid gap-2 text-xs text-muted-foreground">
                   <div>
                     <strong>Pickup:</strong> {routeData.pickup.lat.toFixed(6)}, {routeData.pickup.lng.toFixed(6)}
                   </div>

@@ -242,11 +242,11 @@ export function InteractiveMap({ onLocationSelect, initialLocation, className }:
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center gap-2 p-4 border border-amber-200 bg-amber-50 rounded-lg">
-            <AlertCircle className="h-5 w-5 text-amber-600" />
+          <div className="flex items-center gap-2 p-4 border border-border bg-card rounded-lg">
+            <AlertCircle className="h-5 w-5 text-primary" />
             <div>
-              <p className="font-medium text-amber-800">Google Maps not configured</p>
-              <p className="text-sm text-amber-700">
+              <p className="font-medium text-foreground">Google Maps not configured</p>
+              <p className="text-sm text-muted-foreground">
                 Please add your Google Maps API key to .env.local file
               </p>
             </div>
@@ -296,7 +296,7 @@ export function InteractiveMap({ onLocationSelect, initialLocation, className }:
           {!isMapLoaded && (
             <div className="absolute inset-0 flex items-center justify-center bg-muted/50 rounded-lg">
               <div className="text-center">
-                <div className="h-8 w-8 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent mx-auto mb-2"></div>
+                <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent mx-auto mb-2"></div>
                 <p className="text-sm text-muted-foreground">Loading map...</p>
               </div>
             </div>
@@ -305,20 +305,20 @@ export function InteractiveMap({ onLocationSelect, initialLocation, className }:
 
         {/* Error Display */}
         {error && (
-          <div className="flex items-center gap-2 p-3 border border-red-200 bg-red-50 rounded-lg">
-            <AlertCircle className="h-4 w-4 text-red-600" />
-            <p className="text-sm text-red-800">{error}</p>
+          <div className="flex items-center gap-2 p-3 border border-destructive/40 bg-destructive/10 rounded-lg">
+            <AlertCircle className="h-4 w-4 text-destructive" />
+            <p className="text-sm text-destructive">{error}</p>
           </div>
         )}
 
         {/* Selected Location Display */}
         {selectedLocation && (
           <div className="space-y-3">
-            <div className="flex items-center gap-2 p-3 border border-emerald-200 bg-emerald-50 rounded-lg">
-              <CheckCircle className="h-4 w-4 text-emerald-600" />
+            <div className="flex items-center gap-2 p-3 border border-border bg-card rounded-lg">
+              <CheckCircle className="h-4 w-4 text-primary" />
               <div className="flex-1">
-                <p className="font-medium text-emerald-800">Selected Location</p>
-                <p className="text-sm text-emerald-700">{selectedLocation.address}</p>
+                <p className="font-medium text-foreground">Selected Location</p>
+                <p className="text-sm text-primary-hover">{selectedLocation.address}</p>
                 <div className="flex gap-2 mt-1">
                   <Badge variant="secondary" className="text-xs">
                     Lat: {selectedLocation.lat.toFixed(6)}

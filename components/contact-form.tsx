@@ -96,13 +96,13 @@ export function ContactForm() {
       <Card className="w-full max-w-2xl mx-auto">
         <CardContent className="pt-8 pb-8">
           <div className="text-center animate-in fade-in-0 slide-in-from-bottom-2 duration-500">
-            <div className="mx-auto w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4 animate-in zoom-in-50 duration-300">
-              <CheckCircle className="w-8 h-8 text-green-600" />
+            <div className="mx-auto w-16 h-16 bg-primary/15 rounded-full flex items-center justify-center mb-4 animate-in zoom-in-50 duration-300">
+              <CheckCircle className="w-8 h-8 text-primary" />
             </div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">
+            <h3 className="text-xl font-semibold text-foreground mb-2">
               Thanks for contacting us!
             </h3>
-            <p className="text-gray-600 mb-6">
+            <p className="text-muted-foreground mb-6">
               We'll respond within 24 hours.
             </p>
             <Button 
@@ -111,7 +111,7 @@ export function ContactForm() {
                 form.reset()
               }}
               variant="outline"
-              className="text-primary border-red-200 hover:bg-red-50"
+              className="text-primary border-border hover:bg-primary/10"
             >
               Send Another Message
             </Button>
@@ -124,10 +124,10 @@ export function ContactForm() {
   return (
     <Card className="w-full max-w-2xl mx-auto">
       <CardHeader className="text-center">
-        <CardTitle className="text-2xl font-bold text-gray-900">
+        <CardTitle className="text-2xl font-bold text-foreground">
           Get in Touch
         </CardTitle>
-        <CardDescription className="text-gray-600">
+        <CardDescription className="text-muted-foreground">
           Have a question or need help? We're here to assist you.
         </CardDescription>
       </CardHeader>

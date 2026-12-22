@@ -39,11 +39,11 @@ function AnimatedLines() {
               width: '2px',
               height: '200%',
               background: `linear-gradient(to bottom, 
-                rgba(255, 215, 0, 0) 0%, 
-                rgba(255, 215, 0, 0.4) 20%, 
-                rgba(255, 215, 0, 0.6) 50%, 
-                rgba(255, 215, 0, 0.4) 80%, 
-                rgba(255, 215, 0, 0) 100%)`,
+                rgba(215, 255, 101, 0) 0%, 
+                rgba(215, 255, 101, 0.4) 20%, 
+                rgba(215, 255, 101, 0.6) 50%, 
+                rgba(215, 255, 101, 0.4) 80%, 
+                rgba(215, 255, 101, 0) 100%)`,
               transformOrigin: 'top center',
               transform: `rotate(${line.angle}deg) translateX(-1px)`,
               animationDelay: `${delay}ms`,
@@ -72,11 +72,11 @@ export function SignupPageClient() {
   // Show loading spinner while checking authentication status
   if (isLoading) {
     return (
-      <div className="container mx-auto flex min-h-[calc(100vh-8rem)] items-center justify-center px-4 bg-[#151627] relative overflow-hidden">
+      <div className="container mx-auto flex min-h-[calc(100vh-8rem)] items-center justify-center px-4 bg-[#090909] relative overflow-hidden">
         <AnimatedLines />
         <div className="text-center relative z-10">
-          <div className="mb-4 h-8 w-8 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent mx-auto"></div>
-          <p className="text-white font-medium">Loading...</p>
+          <div className="mb-4 h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent mx-auto"></div>
+          <p className="text-foreground font-medium">Loading...</p>
         </div>
       </div>
     )
@@ -85,11 +85,11 @@ export function SignupPageClient() {
   // If authenticated, show redirecting message (redirect will happen via useEffect)
   if (isAuthenticated) {
     return (
-      <div className="container mx-auto flex min-h-[calc(100vh-8rem)] items-center justify-center px-4 bg-[#151627] relative overflow-hidden">
+      <div className="container mx-auto flex min-h-[calc(100vh-8rem)] items-center justify-center px-4 bg-[#090909] relative overflow-hidden">
         <AnimatedLines />
         <div className="text-center relative z-10">
-          <div className="mb-4 h-8 w-8 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent mx-auto"></div>
-          <p className="text-white font-medium">Redirecting to dashboard...</p>
+          <div className="mb-4 h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent mx-auto"></div>
+          <p className="text-foreground font-medium">Redirecting to dashboard...</p>
         </div>
       </div>
     )
@@ -97,7 +97,7 @@ export function SignupPageClient() {
 
   // User is not authenticated, show the signup form
   return (
-    <div className="container mx-auto flex min-h-[calc(100vh-8rem)] items-center justify-center px-4 bg-[#151627] relative overflow-hidden">
+    <div className="container mx-auto flex min-h-[calc(100vh-8rem)] items-center justify-center px-4 bg-[#090909] relative overflow-hidden">
       <AnimatedLines />
       <div className="relative z-10 w-full flex justify-center">
         <SignupForm />

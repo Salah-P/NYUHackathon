@@ -24,12 +24,12 @@ export function TransactionHistory({ transactions }: TransactionHistoryProps) {
       case "ride_earning":
       case "add_funds":
       case "refund":
-        return <ArrowDownLeft className="h-5 w-5 text-[#FFD700]" />
+        return <ArrowDownLeft className="h-5 w-5 text-[#D7FF65]" />
       case "ride_payment":
       case "withdraw":
-        return <ArrowUpRight className="h-5 w-5 text-[#FFD700]" />
+        return <ArrowUpRight className="h-5 w-5 text-[#D7FF65]" />
       default:
-        return <Plus className="h-5 w-5 text-[#FFD700]" />
+        return <Plus className="h-5 w-5 text-[#D7FF65]" />
     }
   }
 

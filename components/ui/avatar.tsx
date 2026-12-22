@@ -7,23 +7,11 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '@/lib/utils'
 
-// Color palette for avatar backgrounds (emerald/teal/blue family)
 const avatarColors = [
-  'bg-emerald-500',
-  'bg-teal-500', 
-  'bg-cyan-500',
-  'bg-blue-500',
-  'bg-indigo-500',
-  'bg-emerald-600',
-  'bg-teal-600',
-  'bg-cyan-600',
-  'bg-blue-600',
-  'bg-indigo-600',
-  'bg-emerald-400',
-  'bg-teal-400',
-  'bg-cyan-400',
-  'bg-blue-400',
-  'bg-indigo-400',
+  'bg-primary',
+  'bg-primary-hover',
+  'bg-card',
+  'bg-background',
 ]
 
 // Generate consistent color based on name hash
@@ -75,7 +63,7 @@ const avatarImageSizes = {
 } as const
 
 const avatarTextVariants = cva(
-  'flex items-center justify-center font-semibold text-white',
+  'flex items-center justify-center font-semibold',
   {
     variants: {
       size: {
@@ -135,8 +123,11 @@ const Avatar = React.forwardRef<
       </AvatarPrimitive.Image>
       <AvatarPrimitive.Fallback
         className={cn(
-          'flex size-full items-center justify-center rounded-full text-white font-semibold',
+          'flex size-full items-center justify-center rounded-full font-semibold border border-border',
           backgroundColor,
+          backgroundColor === 'bg-primary' || backgroundColor === 'bg-primary-hover'
+            ? 'text-primary-foreground'
+            : 'text-foreground',
           avatarTextVariants({ size })
         )}
       >

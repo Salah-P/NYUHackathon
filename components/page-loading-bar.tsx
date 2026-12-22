@@ -88,17 +88,17 @@ export function PageLoadingBar() {
       <div className="relative">
         {/* Progress bar */}
         <div 
-          className="h-0.5 bg-emerald-500 transition-all duration-200 ease-out shadow-sm"
+          className="h-0.5 bg-primary transition-all duration-200 ease-out shadow-sm"
           style={{ 
             width: `${progress}%`,
-            boxShadow: progress > 0 ? '0 0 8px rgba(16, 185, 129, 0.4)' : 'none'
+            boxShadow: progress > 0 ? '0 0 8px rgba(215, 255, 101, 0.4)' : 'none'
           }}
         />
         
         {/* Shimmer effect */}
         {progress > 0 && progress > 10 && progress < 95 && (
           <div 
-            className="absolute top-0 h-0.5 bg-gradient-to-r from-transparent via-white/40 to-transparent shimmer-animation"
+            className="absolute top-0 h-0.5 bg-gradient-to-r from-transparent via-background/40 to-transparent shimmer-animation"
             style={{ 
               width: '60px',
               left: `${Math.max(0, progress - 30)}%`

@@ -158,7 +158,7 @@ export function WithdrawDialog({ currentBalance, onWithdrawSuccess }: WithdrawDi
         </DialogHeader>
         <div className="space-y-4">
           {showSuccess && (
-            <div className="flex items-center gap-2 text-green-600">
+            <div className="flex items-center gap-2 text-primary">
               <CheckCircle className="h-5 w-5" />
               <span>Withdrawal successful</span>
             </div>
@@ -190,7 +190,7 @@ export function WithdrawDialog({ currentBalance, onWithdrawSuccess }: WithdrawDi
           <div className="space-y-2">
             <Label htmlFor="bank-account">Bank Account</Label>
             <div className="flex items-center gap-2">
-              <span className="px-3 py-2 rounded-md border border-gray-300 bg-gray-50 text-sm text-gray-700 select-none">AE</span>
+              <span className="px-3 py-2 rounded-md border border-border bg-background text-sm text-muted-foreground select-none">AE</span>
               <Input
                 id="bank-account"
                 type="text"

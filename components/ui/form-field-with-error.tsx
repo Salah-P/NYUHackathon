@@ -25,7 +25,7 @@ export function FormFieldWithError({
         </div>
       )}
       {success && !error && (
-        <div className="flex items-center gap-1.5 text-sm text-green-600">
+        <div className="flex items-center gap-1.5 text-sm text-primary">
           <CheckCircle className="w-4 h-4 flex-shrink-0" />
           <span>Looks good!</span>
         </div>

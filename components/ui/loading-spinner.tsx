@@ -40,7 +40,7 @@ export function LoadingSpinner({
     return (
       <div className={cn(
         "fixed inset-0 z-50 flex items-center justify-center",
-        "bg-white/80 backdrop-blur-sm",
+        "bg-background/80 backdrop-blur-sm",
         className
       )}>
         <div className={cn(
@@ -54,13 +54,13 @@ export function LoadingSpinner({
           )}
           
           <Loader2 className={cn(
-            "animate-spin text-emerald-600",
+            "animate-spin text-primary",
             sizeClasses.lg
           )} />
           
           {text && (
             <p className={cn(
-              "text-gray-600 font-medium animate-pulse mt-4",
+              "text-muted-foreground font-medium animate-pulse mt-4",
               textSizeClasses.lg
             )}>
               {text}
@@ -85,13 +85,13 @@ export function LoadingSpinner({
       )}
       
       <Loader2 className={cn(
-        "animate-spin text-emerald-600",
+        "animate-spin text-primary",
         sizeClasses[size]
       )} />
       
       {text && (
         <p className={cn(
-          "text-gray-600 font-medium animate-pulse mt-2",
+          "text-muted-foreground font-medium animate-pulse mt-2",
           textSizeClasses[size]
         )}>
           {text}

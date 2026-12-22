@@ -14,7 +14,7 @@ interface UniversityBadgeProps {
 function UniversityBadge({ initials, name, className }: UniversityBadgeProps) {
   return (
     <div className={cn(
-      "flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 text-white font-bold text-lg shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105",
+      "flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-primary to-accent text-primary-foreground font-bold text-lg shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105",
       className
     )} title={name}>
       {initials}
@@ -31,12 +31,12 @@ interface SafetyFeatureProps {
 function SafetyFeature({ icon: Icon, title, description }: SafetyFeatureProps) {
   return (
     <div className="flex items-start gap-4">
-      <div className="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-emerald-100">
-        <Icon className="w-5 h-5 text-emerald-600" />
+      <div className="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-primary/15">
+        <Icon className="w-5 h-5 text-primary" />
       </div>
       <div>
-        <h4 className="font-semibold text-white mb-1">{title}</h4>
-        <p className="text-gray-300 text-sm">{description}</p>
+        <h4 className="font-semibold text-foreground mb-1">{title}</h4>
+        <p className="text-muted-foreground text-sm">{description}</p>
       </div>
     </div>
   )
@@ -80,7 +80,7 @@ export function TrustSafetySection() {
     <section 
       ref={elementRef}
       className={cn(
-        "w-full py-20 bg-[#151627] scroll-reveal",
+        "w-full py-20 bg-[#171717] scroll-reveal",
         isVisible && "visible"
       )}
     >
@@ -90,13 +90,13 @@ export function TrustSafetySection() {
           {/* Left Column - Content */}
           <div className="space-y-8">
             <div>
-              <h2 className="text-4xl font-bold text-white mb-4">
+              <h2 className="text-4xl font-bold text-foreground mb-4">
                 Safe & Verified Community
               </h2>
-              <p className="text-xl text-gray-300 mb-6">
+              <p className="text-xl text-muted-foreground mb-6">
                 Only for National University of Science and Technology students with verified @nu.edu.om emails
               </p>
-              <p className="text-gray-300 leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed">
                 We maintain the highest safety standards by exclusively serving verified university students. 
                 Every member must provide a valid university email address, ensuring a trustworthy and 
                 secure carpooling environment for all Oman students.
@@ -105,7 +105,7 @@ export function TrustSafetySection() {
 
             {/* University Badges */}
             <div>
-              <h3 className="text-lg font-semibold text-white mb-4">
+              <h3 className="text-lg font-semibold text-foreground mb-4">
                 Trusted by Students From
               </h3>
               <div className="flex flex-wrap gap-4 items-center">
@@ -131,12 +131,12 @@ export function TrustSafetySection() {
           </div>
 
           {/* Right Column - Safety Features */}
-          <div className="bg-[#151627] border border-white/10 rounded-2xl p-8 shadow-lg">
+          <div className="bg-[#171717] border border-border rounded-2xl p-8 shadow-lg">
             <div className="flex items-center gap-3 mb-8">
-              <div className="flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500">
-                <Shield className="w-6 h-6 text-white" />
+              <div className="flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-r from-primary to-accent">
+                <Shield className="w-6 h-6 text-primary-foreground" />
               </div>
-              <h3 className="text-2xl font-bold text-white">
+              <h3 className="text-2xl font-bold text-foreground">
                 Safety First
               </h3>
             </div>

@@ -19,7 +19,7 @@ export function ProfileHeader({ user, isOwnProfile = true }: ProfileHeaderProps)
       <Card>
         <CardContent className="pt-6">
           <div className="flex flex-col items-center gap-6 md:flex-row md:items-start">
-            <div className="h-24 w-24 flex-shrink-0 rounded-full bg-muted md:h-32 md:w-32" />
+            <div className="h-24 w-24 flex-shrink-0 rounded-full bg-background border border-border md:h-32 md:w-32" />
 
             <div className="flex-1 text-center md:text-left">
               <div className="mb-2 flex flex-col items-center gap-2 md:flex-row md:items-start">

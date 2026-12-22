@@ -28,9 +28,9 @@ export function RideCard({ ride, isSelected = false, onViewOnMap }: RideCardProp
             <div className="flex items-start gap-2">
               <MapPin className="mt-1 h-4 w-4 flex-shrink-0 text-accent-red" />
               <div className="flex-1">
-                <p className="text-sm font-medium text-primary-dark">{ride.pickup?.address ?? ''}</p>
+                <p className="text-sm font-medium text-foreground">{ride.pickup?.address ?? ''}</p>
                 <div className="my-1 ml-2 h-4 w-px bg-secondary-gray" />
-                <p className="text-sm font-medium text-primary-dark">{ride.dropoff?.address ?? ''}</p>
+                <p className="text-sm font-medium text-foreground">{ride.dropoff?.address ?? ''}</p>
               </div>
             </div>
           </div>
@@ -59,11 +59,11 @@ export function RideCard({ ride, isSelected = false, onViewOnMap }: RideCardProp
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-secondary-gray pt-4">
+        <div className="flex items-center justify-between border-t border-border pt-4">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-light-bg" />
             <div>
-              <p className="font-medium text-primary-dark">{ride.driverName}</p>
+              <p className="font-medium text-foreground">{ride.driverName}</p>
               <div className="flex items-center gap-1 text-sm text-secondary-gray">
                 <Star className="h-3 w-3 fill-accent-red text-accent-red" />
                 <span>{ride.driverRating}</span>

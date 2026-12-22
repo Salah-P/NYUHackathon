@@ -141,7 +141,7 @@ export function SignupForm() {
         <div className="flex justify-center mb-2">
           <Logo size="lg" nonClickable />
         </div>
-        <CardTitle className="text-2xl font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
+        <CardTitle className="text-2xl font-bold text-foreground">
           Create Account
         </CardTitle>
         <CardDescription>Join Wasla with your National University of Science and Technology email</CardDescription>
@@ -155,8 +155,8 @@ export function SignupForm() {
             </Alert>
           )}
           {success && (
-            <Alert className="border-green-200 bg-green-50 text-green-800">
-              <CheckCircle className="h-4 w-4 text-green-600" />
+            <Alert className="border-border bg-card text-foreground">
+              <CheckCircle className="h-4 w-4 text-primary" />
               <AlertDescription>Account created successfully! Redirecting to dashboard...</AlertDescription>
             </Alert>
           )}

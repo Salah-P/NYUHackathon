@@ -30,10 +30,10 @@ const toastVariants = cva(
     variants: {
       variant: {
         default: 'border bg-background text-foreground',
-        success: 'border bg-green-50 border-green-200 text-green-800',
-        error: 'border bg-red-50 border-red-200 text-red-800',
-        warning: 'border bg-yellow-50 border-yellow-200 text-yellow-800',
-        info: 'border bg-blue-50 border-blue-200 text-blue-800',
+        success: 'border border-primary/40 bg-primary/15 text-foreground',
+        error: 'border border-destructive/40 bg-destructive/15 text-foreground',
+        warning: 'border border-primary/30 bg-card text-foreground',
+        info: 'border bg-card border-border text-foreground',
         destructive: 'destructive group border-destructive bg-destructive text-destructive-foreground',
       },
     },
@@ -91,11 +91,11 @@ const ToastIcon = React.forwardRef<
   const Icon = iconMap[variant || 'default']
 
   const iconColors = {
-    success: 'text-green-600',
+    success: 'text-primary',
     error: 'text-red-600',
     warning: 'text-yellow-600',
-    info: 'text-blue-600',
-    default: 'text-gray-600',
+    info: 'text-primary',
+    default: 'text-muted-foreground',
     destructive: 'text-red-600',
   }
 
@@ -118,8 +118,8 @@ const ToastClose = React.forwardRef<
   <ToastPrimitives.Close
     ref={ref}
     className={cn(
-      'absolute right-2 top-2 rounded-md p-1 opacity-0 transition-opacity hover:bg-black/10 focus:opacity-100 focus:outline-none focus:ring-2 group-hover:opacity-100',
-      'text-gray-500 hover:text-gray-700',
+      'absolute right-2 top-2 rounded-md p-1 opacity-0 transition-opacity hover:bg-card/10 focus:opacity-100 focus:outline-none focus:ring-2 group-hover:opacity-100',
+      'text-muted-foreground hover:text-muted-foreground',
       className,
     )}
     toast-close=""

@@ -65,9 +65,9 @@ export function Header() {
       data-testid="main-header"
       className={cn(
         "sticky top-0 z-40 w-full border-b transition-all duration-300 ease-in-out",
-        "border-[#FFD700]"
+        "border-border"
       )}
-      style={{ backgroundColor: '#000000' }}
+      style={{ backgroundColor: '#090909' }}
     >
       <div className="container mx-auto flex h-16 items-center justify-around md:justify-center md:gap-8">
         {/* Logo on the left */}
@@ -89,7 +89,7 @@ export function Header() {
             variant="ghost"
             size="sm"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden h-9 w-9 p-0 text-white hover:text-[#00BFFF] transition-all duration-300 hover:shadow-[0_0_10px_rgba(0,191,255,0.5)]"
+            className="md:hidden h-9 w-9 p-0 text-foreground hover:text-[#D7FF65] transition-all duration-300 hover:shadow-[0_0_10px_rgba(215,255,101,0.5)]"
             aria-label="Toggle mobile menu"
           >
             {isMobileMenuOpen ? (
@@ -109,8 +109,8 @@ export function Header() {
                   className={cn(
                     "text-sm font-medium transition-all duration-300 rounded-md px-2 py-1",
                     isActiveLink("/dashboard")
-                      ? "text-[#FFD700] font-semibold"
-                      : "text-white hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)]"
+                      ? "text-[#D7FF65] font-semibold"
+                      : "text-foreground hover:text-[#D7FF65] hover:shadow-[0_0_10px_rgba(215,255,101,0.6)]"
                   )}
                 >
                   Dashboard
@@ -120,8 +120,8 @@ export function Header() {
                   className={cn(
                     "text-sm font-medium transition-all duration-300 rounded-md px-2 py-1",
                     isActiveLink("/find-ride")
-                      ? "text-[#FFD700] font-semibold"
-                      : "text-white hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)]"
+                      ? "text-[#D7FF65] font-semibold"
+                      : "text-foreground hover:text-[#D7FF65] hover:shadow-[0_0_10px_rgba(215,255,101,0.6)]"
                   )}
                 >
                   Find Ride
@@ -131,8 +131,8 @@ export function Header() {
                   className={cn(
                     "text-sm font-medium transition-all duration-300 rounded-md px-2 py-1",
                     isActiveLink("/post-ride")
-                      ? "text-[#FFD700] font-semibold"
-                      : "text-white hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)]"
+                      ? "text-[#D7FF65] font-semibold"
+                      : "text-foreground hover:text-[#D7FF65] hover:shadow-[0_0_10px_rgba(215,255,101,0.6)]"
                   )}
                 >
                   Post Ride
@@ -142,8 +142,8 @@ export function Header() {
                   className={cn(
                     "text-sm font-medium transition-all duration-300 rounded-md px-2 py-1",
                     isActiveLink("/wallet")
-                      ? "text-[#FFD700] font-semibold"
-                      : "text-white hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)]"
+                      ? "text-[#D7FF65] font-semibold"
+                      : "text-foreground hover:text-[#D7FF65] hover:shadow-[0_0_10px_rgba(215,255,101,0.6)]"
                   )}
                 >
                   Wallet
@@ -153,8 +153,8 @@ export function Header() {
                   className={cn(
                     "text-sm font-medium transition-all duration-300 rounded-md px-2 py-1",
                     isActiveLink("/profile")
-                      ? "text-[#FFD700] font-semibold"
-                      : "text-white hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)]"
+                      ? "text-[#D7FF65] font-semibold"
+                      : "text-foreground hover:text-[#D7FF65] hover:shadow-[0_0_10px_rgba(215,255,101,0.6)]"
                   )}
                 >
                   Profile
@@ -166,7 +166,7 @@ export function Header() {
                 onClick={handleLogout}
                 variant="outline"
                 size="sm"
-                className="h-9 px-4 text-sm font-medium border-white/20 text-white hover:text-[#00BFFF] hover:border-[#00BFFF]/50 hover:shadow-[0_0_10px_rgba(0,191,255,0.6)] transition-all duration-300"
+                className="h-9 px-4 text-sm font-medium border-border text-foreground hover:text-[#D7FF65] hover:border-border/50 hover:shadow-[0_0_10px_rgba(215,255,101,0.6)] transition-all duration-300"
                 aria-label="Logout from account"
               >
                 <LogOut className="w-4 h-4 mr-2" aria-hidden="true" />
@@ -183,8 +183,8 @@ export function Header() {
                   className={cn(
                     "text-sm font-medium transition-all duration-300 rounded-md px-2 py-1",
                     isActiveLink("/")
-                      ? "text-[#FFD700] font-semibold"
-                      : "text-white hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)]"
+                      ? "text-[#D7FF65] font-semibold"
+                      : "text-foreground hover:text-[#D7FF65] hover:shadow-[0_0_10px_rgba(215,255,101,0.6)]"
                   )}
                 >
                   Home
@@ -194,8 +194,8 @@ export function Header() {
                   className={cn(
                     "text-sm font-medium transition-all duration-300 rounded-md px-2 py-1",
                     isActiveLink("/about")
-                      ? "text-[#FFD700] font-semibold"
-                      : "text-white hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)]"
+                      ? "text-[#D7FF65] font-semibold"
+                      : "text-foreground hover:text-[#D7FF65] hover:shadow-[0_0_10px_rgba(215,255,101,0.6)]"
                   )}
                 >
                   About
@@ -205,8 +205,8 @@ export function Header() {
                   className={cn(
                     "text-sm font-medium transition-all duration-300 rounded-md px-2 py-1",
                     isActiveLink("/contact")
-                      ? "text-[#FFD700] font-semibold"
-                      : "text-white hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)]"
+                      ? "text-[#D7FF65] font-semibold"
+                      : "text-foreground hover:text-[#D7FF65] hover:shadow-[0_0_10px_rgba(215,255,101,0.6)]"
                   )}
                 >
                   Contact Us
@@ -226,7 +226,7 @@ export function Header() {
                   asChild
                   variant="outline"
                   size="sm"
-                  className="h-9 px-4 text-sm font-medium border-white/20 text-white hover:text-[#00BFFF] hover:border-[#00BFFF]/50 hover:shadow-[0_0_10px_rgba(0,191,255,0.6)] transition-all duration-300"
+                  className="h-9 px-4 text-sm font-medium border-border text-foreground hover:text-[#D7FF65] hover:border-border/50 hover:shadow-[0_0_10px_rgba(215,255,101,0.6)] transition-all duration-300"
                 >
                   <Link href="/login">Login</Link>
                 </Button>
@@ -236,7 +236,7 @@ export function Header() {
                   asChild
                   variant="primary"
                   size="sm"
-                  className="h-9 px-4 text-sm font-medium bg-[#FFD700] text-black hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)] transition-all duration-300"
+                  className="h-9 px-4 text-sm font-medium bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground transition-all duration-300"
                 >
                   <Link href="/signup">Sign Up</Link>
                 </Button>
@@ -248,7 +248,7 @@ export function Header() {
       
       {/* Mobile Menu Dropdown */}
       {isMobileMenuOpen && (
-        <div className="md:hidden border-t border-white/20 shadow-lg" style={{ backgroundColor: '#000000' }}>
+        <div className="md:hidden border-t border-border shadow-lg" style={{ backgroundColor: '#090909' }}>
           <div className="container mx-auto px-4 py-4">
             {isAuthenticated ? (
               /* Authenticated Mobile Navigation */
@@ -259,8 +259,8 @@ export function Header() {
                   className={cn(
                     "block px-4 py-3 text-sm font-medium transition-all duration-300 rounded-lg",
                     isActiveLink("/dashboard")
-                      ? "text-[#FFD700] font-semibold"
-                      : "text-white hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)]"
+                      ? "text-[#D7FF65] font-semibold"
+                      : "text-foreground hover:text-[#D7FF65] hover:shadow-[0_0_10px_rgba(215,255,101,0.6)]"
                   )}
                 >
                   Dashboard
@@ -271,8 +271,8 @@ export function Header() {
                   className={cn(
                     "block px-4 py-3 text-sm font-medium transition-all duration-300 rounded-lg",
                     isActiveLink("/find-ride")
-                      ? "text-[#FFD700] font-semibold"
-                      : "text-white hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)]"
+                      ? "text-[#D7FF65] font-semibold"
+                      : "text-foreground hover:text-[#D7FF65] hover:shadow-[0_0_10px_rgba(215,255,101,0.6)]"
                   )}
                 >
                   Find Ride
@@ -283,8 +283,8 @@ export function Header() {
                   className={cn(
                     "block px-4 py-3 text-sm font-medium transition-all duration-300 rounded-lg",
                     isActiveLink("/post-ride")
-                      ? "text-[#FFD700] font-semibold"
-                      : "text-white hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)]"
+                      ? "text-[#D7FF65] font-semibold"
+                      : "text-foreground hover:text-[#D7FF65] hover:shadow-[0_0_10px_rgba(215,255,101,0.6)]"
                   )}
                 >
                   Post Ride
@@ -295,8 +295,8 @@ export function Header() {
                   className={cn(
                     "block px-4 py-3 text-sm font-medium transition-all duration-300 rounded-lg",
                     isActiveLink("/wallet")
-                      ? "text-[#FFD700] font-semibold"
-                      : "text-white hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)]"
+                      ? "text-[#D7FF65] font-semibold"
+                      : "text-foreground hover:text-[#D7FF65] hover:shadow-[0_0_10px_rgba(215,255,101,0.6)]"
                   )}
                 >
                   Wallet
@@ -307,13 +307,13 @@ export function Header() {
                   className={cn(
                     "block px-4 py-3 text-sm font-medium transition-all duration-300 rounded-lg",
                     isActiveLink("/profile")
-                      ? "text-[#FFD700] font-semibold"
-                      : "text-white hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)]"
+                      ? "text-[#D7FF65] font-semibold"
+                      : "text-foreground hover:text-[#D7FF65] hover:shadow-[0_0_10px_rgba(215,255,101,0.6)]"
                   )}
                 >
                   Profile
                 </Link>
-                <div className="border-t border-white/20 pt-2 mt-2">
+                <div className="border-t border-border pt-2 mt-2">
                   <Button
                     onClick={() => {
                       handleLogout()
@@ -321,7 +321,7 @@ export function Header() {
                     }}
                     variant="outline"
                     size="sm"
-                    className="w-full justify-start border-white/20 text-white hover:text-[#00BFFF] hover:border-[#00BFFF]/50 hover:shadow-[0_0_10px_rgba(0,191,255,0.6)] transition-all duration-300"
+                    className="w-full justify-start border-border text-foreground hover:text-[#D7FF65] hover:border-border/50 hover:shadow-[0_0_10px_rgba(215,255,101,0.6)] transition-all duration-300"
                   >
                     <LogOut className="w-4 h-4 mr-2" />
                     Logout
@@ -337,8 +337,8 @@ export function Header() {
                   className={cn(
                     "block px-4 py-3 text-sm font-medium transition-all duration-300 rounded-lg",
                     isActiveLink("/")
-                      ? "text-[#FFD700] font-semibold"
-                      : "text-white hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)]"
+                      ? "text-[#D7FF65] font-semibold"
+                      : "text-foreground hover:text-[#D7FF65] hover:shadow-[0_0_10px_rgba(215,255,101,0.6)]"
                   )}
                 >
                   Home
@@ -349,8 +349,8 @@ export function Header() {
                   className={cn(
                     "block px-4 py-3 text-sm font-medium transition-all duration-300 rounded-lg",
                     isActiveLink("/about")
-                      ? "text-[#FFD700] font-semibold"
-                      : "text-white hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)]"
+                      ? "text-[#D7FF65] font-semibold"
+                      : "text-foreground hover:text-[#D7FF65] hover:shadow-[0_0_10px_rgba(215,255,101,0.6)]"
                   )}
                 >
                   About
@@ -361,18 +361,18 @@ export function Header() {
                   className={cn(
                     "block px-4 py-3 text-sm font-medium transition-all duration-300 rounded-lg",
                     isActiveLink("/contact")
-                      ? "text-[#FFD700] font-semibold"
-                      : "text-white hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)]"
+                      ? "text-[#D7FF65] font-semibold"
+                      : "text-foreground hover:text-[#D7FF65] hover:shadow-[0_0_10px_rgba(215,255,101,0.6)]"
                   )}
                 >
                   Contact Us
                 </Link>
-                <div className="border-t border-white/20 pt-2 mt-2 space-y-2">
+                <div className="border-t border-border pt-2 mt-2 space-y-2">
                   <Button
                     asChild
                     variant="outline"
                     size="sm"
-                    className="w-full border-white/20 text-white hover:text-[#00BFFF] hover:border-[#00BFFF]/50 hover:shadow-[0_0_10px_rgba(0,191,255,0.6)] transition-all duration-300"
+                    className="w-full border-border text-foreground hover:text-[#D7FF65] hover:border-border/50 hover:shadow-[0_0_10px_rgba(215,255,101,0.6)] transition-all duration-300"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     <Link href="/login">Login</Link>
@@ -381,7 +381,7 @@ export function Header() {
                     asChild
                     variant="primary"
                     size="sm"
-                    className="w-full bg-[#FFD700] text-black hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)] transition-all duration-300"
+                    className="w-full bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground transition-all duration-300"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     <Link href="/signup">Sign Up</Link>

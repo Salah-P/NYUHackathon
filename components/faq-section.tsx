@@ -36,10 +36,10 @@ export function FAQSection() {
   return (
     <div className="w-full max-w-4xl mx-auto">
       <div className="text-center mb-8">
-        <h2 className="text-3xl font-bold text-gray-900 mb-4">
+        <h2 className="text-3xl font-bold text-foreground mb-4">
           Frequently Asked Questions
         </h2>
-        <p className="text-lg text-gray-600">
+        <p className="text-lg text-muted-foreground">
           Find answers to common questions about Wasla
         </p>
       </div>
@@ -49,12 +49,12 @@ export function FAQSection() {
           <AccordionItem 
             key={faq.id} 
             value={faq.id}
-            className="border border-gray-200 rounded-lg mb-4 px-6 bg-white shadow-sm hover:shadow-md transition-shadow duration-200"
+            className="border border-border rounded-lg mb-4 px-6 bg-card shadow-sm hover:shadow-md transition-shadow duration-200"
           >
-            <AccordionTrigger className="text-left py-6 hover:no-underline text-base font-semibold text-gray-900">
+            <AccordionTrigger className="text-left py-6 hover:no-underline text-base font-semibold text-foreground">
               {faq.question}
             </AccordionTrigger>
-            <AccordionContent className="text-gray-600 leading-relaxed pb-6">
+            <AccordionContent className="text-muted-foreground leading-relaxed pb-6">
               {faq.answer}
             </AccordionContent>
           </AccordionItem>
@@ -63,7 +63,7 @@ export function FAQSection() {
 
       {/* Link to full FAQ page */}
       <div className="text-center mt-8">
-        <Button asChild variant="outline" className="text-emerald-600 border-emerald-200 hover:bg-emerald-50">
+        <Button asChild variant="outline" className="text-primary border-border hover:bg-card">
           <Link href="/faq">
             View All Questions
           </Link>

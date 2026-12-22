@@ -38,10 +38,10 @@ export function HomePageClient() {
   // Show loading spinner while checking authentication status
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-light-bg">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
           <div className="mb-4 h-8 w-8 animate-spin rounded-full border-2 border-accent-red border-t-transparent mx-auto"></div>
-          <p className="text-secondary-gray font-medium">Loading...</p>
+          <p className="text-muted-foreground font-medium">Loading...</p>
         </div>
       </div>
     )
@@ -51,10 +51,10 @@ export function HomePageClient() {
   // This prevents flash of content before redirect
   if (isAuthenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-light-bg">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
           <div className="mb-4 h-8 w-8 animate-spin rounded-full border-2 border-accent-red border-t-transparent mx-auto"></div>
-          <p className="text-secondary-gray font-medium">Redirecting to dashboard...</p>
+          <p className="text-muted-foreground font-medium">Redirecting to dashboard...</p>
         </div>
       </div>
     )

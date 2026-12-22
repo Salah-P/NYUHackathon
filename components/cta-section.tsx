@@ -16,13 +16,13 @@ interface TestimonialProps {
 
 function Testimonial({ quote, author }: TestimonialProps) {
   return (
-    <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-lg px-4 py-3 border border-white/20">
+    <div className="flex items-center gap-3 bg-card backdrop-blur-sm rounded-lg px-4 py-3 border border-border">
       <Avatar name={author} size="sm" />
       <div className="flex-1 min-w-0">
-        <p className="text-white text-sm font-medium leading-relaxed">
+        <p className="text-foreground text-sm font-medium leading-relaxed">
           "{quote}"
         </p>
-        <p className="text-white/70 text-xs mt-1">
+        <p className="text-muted-foreground text-xs mt-1">
           — {author}
         </p>
       </div>
@@ -63,7 +63,7 @@ export function CTASection() {
     <section 
       ref={elementRef}
       className={cn(
-        "w-full py-20 bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 relative overflow-hidden scroll-reveal",
+        "w-full py-20 bg-gradient-to-r from-primary via-primary to-accent relative overflow-hidden scroll-reveal",
         isVisible && "visible"
       )}
     >
@@ -83,13 +83,13 @@ export function CTASection() {
           {/* Impact Banner Headline */}
           <div className={cn("transition-all duration-600 ease-out mb-4", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8")}
             style={{transitionDelay: isVisible ? '100ms' : '0ms'}}>
-            <h2 className="text-4xl md:text-5xl font-bold text-white">
+            <h2 className="text-4xl md:text-5xl font-bold text-primary-foreground">
               Join hundreds of students already reducing costs and carbon — one ride at a time.
             </h2>
           </div>
 
           {/* Animated Counter Row */}
-          <div className="flex flex-col md:flex-row items-center justify-center text-white/90 text-lg font-semibold mb-10 gap-2 md:gap-6">
+          <div className="flex flex-col md:flex-row items-center justify-center text-primary-foreground text-lg font-semibold mb-10 gap-2 md:gap-6">
             <span><span className="tabular-nums text-3xl font-bold">{ridesShared.toLocaleString()}</span> rides shared</span>
             <span className="hidden md:block text-2xl font-light">|</span>
             <span><span className="tabular-nums text-3xl font-bold">{co2Saved.toLocaleString()}</span> kg CO₂ saved</span>
@@ -101,7 +101,7 @@ export function CTASection() {
             <Button
               asChild
               size="lg"
-              className="h-16 px-12 text-lg font-semibold rounded-full bg-white text-emerald-600 hover:bg-white/90 hover:text-emerald-700 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 transform"
+              className="h-16 px-12 text-lg font-semibold rounded-full bg-background text-foreground hover:bg-card hover:text-primary shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 transform"
             >
               <Link href={isAuthenticated ? "/find-ride" : "/signup"}>
                 {isAuthenticated ? "Find a Ride Now" : "Get Started Now"}
@@ -110,7 +110,7 @@ export function CTASection() {
           </div>
 
           {/* Trust indicator / Extra info */}
-          <p className="text-white/70 text-sm mt-6">
+          <p className="text-primary-foreground/80 text-sm mt-6">
             {isAuthenticated 
               ? "Browse rides • Post your own • Start saving today"
               : "Join for free • No setup fees • Start carpooling today"

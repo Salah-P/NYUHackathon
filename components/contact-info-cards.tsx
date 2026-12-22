@@ -14,22 +14,22 @@ interface ContactInfoCardProps {
 function ContactInfoCard({ icon: Icon, label, value, href, className }: ContactInfoCardProps) {
   const CardContent = () => (
     <div className={cn(
-      "flex flex-col items-center text-center p-6 bg-white rounded-xl border border-gray-200 hover:border-emerald-300 hover:shadow-md transition-all duration-200 group",
+      "flex flex-col items-center text-center p-6 bg-card rounded-xl border border-border hover:border-primary hover:shadow-md transition-all duration-200 group",
       className
     )}>
       {/* Icon */}
-      <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mb-4 group-hover:bg-emerald-200 transition-colors duration-200">
-        <Icon className="w-6 h-6 text-emerald-600" />
+      <div className="w-12 h-12 bg-primary/15 rounded-full flex items-center justify-center mb-4 group-hover:bg-primary/25 transition-colors duration-200">
+        <Icon className="w-6 h-6 text-primary" />
       </div>
       
       {/* Label */}
-      <h3 className="text-sm font-medium text-gray-600 mb-2 uppercase tracking-wide">
+      <h3 className="text-sm font-medium text-muted-foreground mb-2 uppercase tracking-wide">
         {label}
       </h3>
       
       {/* Value */}
       <p className={cn(
-        "text-base font-semibold text-gray-900 group-hover:text-emerald-700 transition-colors duration-200",
+        "text-base font-semibold text-foreground group-hover:text-primary-hover transition-colors duration-200",
         href && "hover:underline"
       )}>
         {value}
@@ -42,7 +42,7 @@ function ContactInfoCard({ icon: Icon, label, value, href, className }: ContactI
     return (
       <a 
         href={href} 
-        className="block focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 rounded-xl"
+        className="block focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-xl"
         aria-label={`${label}: ${value}`}
       >
         <CardContent />

@@ -35,7 +35,7 @@ export function Logo({ size = "lg", className, nonClickable = false, wrappedInLi
   )
   
   const textClasses = cn(
-    "font-bold bg-gradient-to-r from-pink-400 via-purple-500 to-yellow-400 bg-clip-text text-transparent transition-all duration-300 ease-out",
+    "font-bold text-foreground transition-all duration-300 ease-out",
     isLarge ? "text-3xl md:text-4xl" : "text-xl logo-hover-text"
   )
 
@@ -76,7 +76,7 @@ export function Logo({ size = "lg", className, nonClickable = false, wrappedInLi
         />
       ) : (
         <div 
-          className="rounded-full flex-shrink-0 bg-gradient-to-br from-pink-400 via-purple-500 to-yellow-400 flex items-center justify-center"
+          className="rounded-full flex-shrink-0 bg-primary flex items-center justify-center"
           style={{
             width: `${iconSize}px`,
             height: `${iconSize}px`,
@@ -86,7 +86,7 @@ export function Logo({ size = "lg", className, nonClickable = false, wrappedInLi
           }}
         >
           <Car 
-            className="text-white" 
+            className="text-primary-foreground" 
             style={{ 
               width: `${iconSize * 0.6}px`, 
               height: `${iconSize * 0.6}px` 

@@ -85,19 +85,19 @@ export function DashboardWelcomeHeader() {
   }, [user.id])
 
   return (
-    <div className="bg-card border-b border-secondary px-4 py-6 sm:px-6 lg:px-8">
+    <div className="bg-card border-b border-border px-4 py-6 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Greeting Section */}
         <div className="mb-6">
-          <h1 className="text-3xl font-extrabold text-white sm:text-4xl">
+          <h1 className="text-3xl font-extrabold text-foreground sm:text-4xl">
             {isNewUser ? `Welcome to Wasla, ${user.name?.split(' ')[0] || 'there'}!` : `Welcome back, ${user.name?.split(' ')[0] || 'there'}!`}
           </h1>
-          <p className="mt-1 text-base font-semibold text-pink">
+          <p className="mt-1 text-base font-semibold text-muted-foreground">
             {isNewUser ? "Let's get you started with your first ride!" : currentDate}
           </p>
           {isNewUser && (
-            <div className="mt-3 p-4 bg-primary-pink/10 border border-primary-pink/20 rounded-lg">
-              <p className="text-sm text-primary-pink">
+            <div className="mt-3 p-4 bg-primary/10 border border-border rounded-lg">
+              <p className="text-sm text-foreground">
                 🎉 <strong>New to Wasla?</strong> Start by finding a ride or posting one to connect with other university students!
               </p>
             </div>
@@ -107,24 +107,24 @@ export function DashboardWelcomeHeader() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {/* Wallet Balance */}
           {isLoading ? (
-            <div className="bg-background-light rounded-lg p-4 border border-secondary animate-pulse">
+            <div className="bg-background rounded-lg p-4 border border-border animate-pulse">
               <div className="flex items-center">
-                <div className="flex-shrink-0 w-5 h-5 rounded bg-gray-200"></div>
+                <div className="flex-shrink-0 w-5 h-5 rounded bg-border"></div>
                 <div className="ml-3 flex-1">
-                  <div className="h-4 bg-gray-200 rounded w-24 mb-2"></div>
-                  <div className="h-6 bg-gray-200 rounded w-16"></div>
+                  <div className="h-4 bg-border rounded w-24 mb-2"></div>
+                  <div className="h-6 bg-border rounded w-16"></div>
                 </div>
               </div>
             </div>
           ) : (
-            <div className="bg-card rounded-lg p-4 border border-secondary">
+            <div className="bg-card rounded-lg p-4 border border-border">
               <div className="flex items-center">
                 <div className="flex-shrink-0">
-                  <Wallet className="h-5 w-5 text-[#FFD700]" />
+                  <Wallet className="h-5 w-5 text-[#D7FF65]" />
                 </div>
                 <div className="ml-3">
-                  <p className="text-sm font-semibold text-white/80">Wallet Balance</p>
-                  <p className="text-lg font-extrabold text-white">
+                  <p className="text-sm font-semibold text-muted-foreground">Wallet Balance</p>
+                  <p className="text-lg font-extrabold text-foreground">
                     OMR {walletData.balance.toFixed(2)}
                   </p>
                 </div>
@@ -132,26 +132,26 @@ export function DashboardWelcomeHeader() {
             </div>
           )}
           {/* Total Rides */}
-          <div className="bg-card rounded-lg p-4 border border-secondary">
+          <div className="bg-card rounded-lg p-4 border border-border">
             <div className="flex items-center">
               <div className="flex-shrink-0">
-                <Calendar className="h-5 w-5 text-[#FFD700]" />
+                <Calendar className="h-5 w-5 text-[#D7FF65]" />
               </div>
               <div className="ml-3">
-                <p className="text-sm font-semibold text-white/80">Total Rides</p>
-                <p className="text-lg font-extrabold text-white">{user.totalTrips} rides</p>
+                <p className="text-sm font-semibold text-muted-foreground">Total Rides</p>
+                <p className="text-lg font-extrabold text-foreground">{user.totalTrips} rides</p>
               </div>
             </div>
           </div>
           {/* Member Since */}
-          <div className="bg-card rounded-lg p-4 border border-secondary">
+          <div className="bg-card rounded-lg p-4 border border-border">
             <div className="flex items-center">
               <div className="flex-shrink-0">
-                <User className="h-5 w-5 text-[#FFD700]" />
+                <User className="h-5 w-5 text-[#D7FF65]" />
               </div>
               <div className="ml-3">
-                <p className="text-sm font-semibold text-white/80">Member Since</p>
-                <p className="text-lg font-extrabold text-white">{memberSince}</p>
+                <p className="text-sm font-semibold text-muted-foreground">Member Since</p>
+                <p className="text-lg font-extrabold text-foreground">{memberSince}</p>
               </div>
             </div>
           </div>

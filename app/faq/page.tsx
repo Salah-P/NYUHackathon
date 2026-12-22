@@ -151,12 +151,12 @@ export default function FAQPage() {
   })).filter(category => category.questions.length > 0)
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200">
+      <div className="bg-card border-b border-border">
         <div className="max-w-4xl mx-auto px-4 py-6">
           <div className="flex items-center gap-4 mb-6">
-            <Button variant="ghost" size="sm" asChild className="text-gray-600 hover:text-gray-900">
+            <Button variant="ghost" size="sm" asChild className="text-muted-foreground hover:text-foreground">
               <Link href="/">
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back to Home
@@ -166,10 +166,10 @@ export default function FAQPage() {
           </div>
           
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900 mb-4">
+            <h1 className="text-4xl font-bold text-foreground mb-4">
               Frequently Asked Questions
             </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Find answers to common questions about Wasla
             </p>
           </div>
@@ -182,18 +182,18 @@ export default function FAQPage() {
         {/* Search Bar */}
         <div className="mb-8">
           <div className="relative max-w-2xl mx-auto">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
             <Input
               type="text"
               placeholder="Search for questions..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 h-12 text-lg border-2 border-gray-200 focus:border-emerald-500 rounded-xl"
+              className="pl-10 h-12 text-lg border-2 border-border focus:border-primary rounded-xl"
             />
           </div>
           {searchTerm && (
             <div className="text-center mt-4">
-              <p className="text-gray-600">
+              <p className="text-muted-foreground">
                 {filteredCategories.reduce((total, category) => total + category.questions.length, 0)} 
                 {filteredCategories.reduce((total, category) => total + category.questions.length, 0) === 1 ? ' result' : ' results'} found for "{searchTerm}"
               </p>
@@ -205,10 +205,10 @@ export default function FAQPage() {
         {filteredCategories.length > 0 ? (
           <div className="space-y-8">
             {filteredCategories.map((category) => (
-              <div key={category.id} className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+              <div key={category.id} className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
                 {/* Category Header */}
-                <div className="bg-gray-50 px-6 py-4 border-b border-gray-200">
-                  <h2 className="text-xl font-semibold text-gray-900 flex items-center gap-3">
+                <div className="bg-background px-6 py-4 border-b border-border">
+                  <h2 className="text-xl font-semibold text-foreground flex items-center gap-3">
                     <span className="text-2xl">{category.icon}</span>
                     {category.title}
                   </h2>
@@ -224,12 +224,12 @@ export default function FAQPage() {
                   {category.questions.map((faq, index) => (
                     <AccordionItem key={faq.id} value={`${category.id}-${faq.id}`}>
                       <AccordionTrigger className="text-left hover:no-underline py-6">
-                        <span className="font-medium text-gray-900 pr-4">
+                        <span className="font-medium text-foreground pr-4">
                           {faq.question}
                         </span>
                       </AccordionTrigger>
                       <AccordionContent className="pb-6">
-                        <div className="text-gray-700 leading-relaxed pl-0">
+                        <div className="text-muted-foreground leading-relaxed pl-0">
                           {faq.answer}
                         </div>
                       </AccordionContent>
@@ -240,16 +240,16 @@ export default function FAQPage() {
             ))}
           </div>
         ) : searchTerm ? (
-          <div className="text-center py-16 bg-white rounded-lg shadow-sm border border-gray-200">
-            <HelpCircle className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">No results found</h3>
-            <p className="text-gray-600 mb-6">
+          <div className="text-center py-16 bg-card rounded-lg shadow-sm border border-border">
+            <HelpCircle className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+            <h3 className="text-xl font-semibold text-foreground mb-2">No results found</h3>
+            <p className="text-muted-foreground mb-6">
               We couldn't find any questions matching "{searchTerm}". Try a different search term or browse our categories above.
             </p>
             <Button 
               variant="outline" 
               onClick={() => setSearchTerm("")}
-              className="text-emerald-600 border-emerald-200 hover:bg-emerald-50"
+              className="text-primary border-border hover:bg-card"
             >
               Clear Search
             </Button>
@@ -257,12 +257,12 @@ export default function FAQPage() {
         ) : null}
 
         {/* Contact Support Section */}
-        <div className="mt-16 bg-gradient-to-br from-emerald-50 to-blue-50 rounded-2xl p-8 text-center">
+        <div className="mt-16 bg-gradient-to-br from-card to-background rounded-2xl p-8 text-center">
           <div className="max-w-2xl mx-auto">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <h2 className="text-2xl font-bold text-foreground mb-4">
               Still have questions?
             </h2>
-            <p className="text-gray-600 mb-6">
+            <p className="text-muted-foreground mb-6">
               Can't find the answer you're looking for? Our support team is here to help you get the most out of Wasla.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

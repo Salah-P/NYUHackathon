@@ -15,15 +15,15 @@ export function MapError({
   className = "" 
 }: MapErrorProps) {
   return (
-    <Card className={`border-red-200 bg-red-50 ${className}`}>
+    <Card className={`border-destructive/40 bg-destructive/15 ${className}`}>
       <CardContent className="flex flex-col items-center justify-center p-8 text-center">
         <div className="relative mb-4">
-          <MapPin className="h-12 w-12 text-red-400" />
-          <AlertTriangle className="h-6 w-6 text-red-500 absolute -top-1 -right-1" />
+          <MapPin className="h-12 w-12 text-destructive" />
+          <AlertTriangle className="h-6 w-6 text-destructive absolute -top-1 -right-1" />
         </div>
         
-        <h3 className="text-lg font-semibold text-red-800 mb-2">Map Unavailable</h3>
-        <p className="text-red-600 mb-4 max-w-sm">
+        <h3 className="text-lg font-semibold text-foreground mb-2">Map Unavailable</h3>
+        <p className="text-muted-foreground mb-4 max-w-sm">
           {error}. This might be due to network issues or API limitations.
         </p>
         
@@ -31,7 +31,7 @@ export function MapError({
           <Button
             variant="outline"
             onClick={onRetry}
-            className="border-red-300 text-red-700 hover:bg-red-100"
+            className="border-destructive/40 text-foreground hover:bg-destructive/15"
           >
             <RefreshCw className="h-4 w-4 mr-2" />
             Try Again

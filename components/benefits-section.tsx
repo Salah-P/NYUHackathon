@@ -19,15 +19,15 @@ function BenefitCard({ icon: Icon, title, description, className }: BenefitCardP
       className
     )}>
       {/* Icon with red accent */}
-      <div className="flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-r from-red-600 to-red-500 mb-6 shadow-md">
-        <Icon className="w-8 h-8 text-white" />
+      <div className="flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-r from-primary to-accent mb-6 shadow-md">
+        <Icon className="w-8 h-8 text-primary-foreground" />
       </div>
       
       {/* Content */}
-      <h3 className="text-xl font-bold text-white mb-4">
+      <h3 className="text-xl font-bold text-foreground mb-4">
         {title}
       </h3>
-      <p className="text-gray-300 leading-relaxed">
+      <p className="text-muted-foreground leading-relaxed">
         {description}
       </p>
     </Card>
@@ -65,17 +65,17 @@ export function BenefitsSection() {
     <section 
       ref={elementRef}
       className={cn(
-        "w-full py-20 bg-[#151627] scroll-reveal",
+        "w-full py-20 bg-[#171717] scroll-reveal",
         isVisible && "visible"
       )}
     >
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-white mb-4">
+          <h2 className="text-4xl font-bold text-foreground mb-4">
             Built for Students, by Students.
           </h2>
-          <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Why Choose Wasla
           </p>
         </div>

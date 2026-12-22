@@ -189,7 +189,7 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
     const directionsRenderer = new google.maps.DirectionsRenderer({
       suppressMarkers: true,
       polylineOptions: {
-        strokeColor: '#10b981', // emerald-500
+        strokeColor: '#D7FF65', // emerald-500
         strokeWeight: 4,
         strokeOpacity: 0.8
       }
@@ -206,7 +206,7 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
       icon: {
         path: google.maps.SymbolPath.CIRCLE,
         scale: 15,
-        fillColor: '#10b981', // emerald-500
+        fillColor: '#D7FF65', // emerald-500
         fillOpacity: 1,
         strokeColor: '#ffffff',
         strokeWeight: 3
@@ -314,7 +314,7 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
     <>
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-black/50 z-50"
+        className="fixed inset-0 bg-background/50 z-50"
         onClick={onClose}
       />
       
@@ -331,7 +331,7 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
             <div>
               <CardTitle className="flex items-center gap-2">
-                <Navigation className="h-5 w-5 text-emerald-600" />
+                <Navigation className="h-5 w-5 text-primary" />
                 Ride Details
               </CardTitle>
               <CardDescription>
@@ -352,42 +352,42 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
             {/* Map */}
             <div className="relative flex-1 min-h-0">
               {isLoading && (
-                <div className="absolute inset-0 bg-gray-100 rounded-lg flex items-center justify-center z-10">
+                <div className="absolute inset-0 bg-card rounded-lg flex items-center justify-center z-10">
                   <div className="flex flex-col items-center">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600 mb-2"></div>
-                    <div className="text-gray-600 text-sm">Loading route...</div>
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mb-2"></div>
+                    <div className="text-muted-foreground text-sm">Loading route...</div>
                   </div>
                 </div>
               )}
               
               {hasError && (
-                <div className="absolute inset-0 bg-red-50 border border-red-200 rounded-lg flex items-center justify-center z-10">
+                <div className="absolute inset-0 bg-destructive/10 border border-destructive/40 rounded-lg flex items-center justify-center z-10">
                   <div className="text-center">
-                    <div className="text-red-600 font-medium mb-2">Failed to load route</div>
-                    <div className="text-red-500 text-sm">Please try again later.</div>
+                    <div className="text-destructive font-medium mb-2">Failed to load route</div>
+                    <div className="text-muted-foreground text-sm">Please try again later.</div>
                   </div>
                 </div>
               )}
               
               <div
                 ref={mapRef}
-                className="w-full h-full bg-gray-100 rounded-lg"
+                className="w-full h-full bg-card rounded-lg"
                 style={{ minHeight: isMobile ? '300px' : '400px' }}
               />
             </div>
 
             {/* Route Info */}
             {routeInfo && (
-              <div className="flex items-center gap-4 p-3 bg-emerald-50 rounded-lg">
+              <div className="flex items-center gap-4 p-3 bg-card rounded-lg">
                 <div className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-emerald-600" />
-                  <span className="text-sm font-medium text-emerald-800">
+                  <MapPin className="h-4 w-4 text-primary" />
+                  <span className="text-sm font-medium text-foreground">
                     {routeInfo.distance}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-emerald-600" />
-                  <span className="text-sm font-medium text-emerald-800">
+                  <Clock className="h-4 w-4 text-primary" />
+                  <span className="text-sm font-medium text-foreground">
                     {routeInfo.duration}
                   </span>
                 </div>
@@ -398,16 +398,16 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
             <div className="space-y-4">
               {/* Driver Info */}
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 bg-emerald-100 rounded-full flex items-center justify-center">
-                  <span className="text-emerald-600 font-semibold text-sm">
+                <div className="h-10 w-10 bg-primary/15 rounded-full flex items-center justify-center">
+                  <span className="text-primary font-semibold text-sm">
                     {ride.driverName?.split(' ').map(n => n[0]).join('') || 'D'}
                   </span>
                 </div>
                 <div>
-                  <div className="font-medium text-gray-900">{ride.driverName}</div>
+                  <div className="font-medium text-foreground">{ride.driverName}</div>
                   <div className="flex items-center gap-1">
                     <Star className="h-3 w-3 text-yellow-400 fill-current" />
-                    <span className="text-sm text-gray-600">{ride.driverRating.toFixed(1)}</span>
+                    <span className="text-sm text-muted-foreground">{ride.driverRating.toFixed(1)}</span>
                   </div>
                 </div>
               </div>
@@ -417,35 +417,35 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
               {/* Trip Details */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <div className="text-sm text-gray-500 mb-1">Date & Time</div>
-                  <div className="font-medium text-gray-900">{ride.date} at {ride.time}</div>
+                  <div className="text-sm text-muted-foreground mb-1">Date & Time</div>
+                  <div className="font-medium text-foreground">{ride.date} at {ride.time}</div>
                 </div>
                 <div>
-                  <div className="text-sm text-gray-500 mb-1">Seats Available</div>
+                  <div className="text-sm text-muted-foreground mb-1">Seats Available</div>
                   <div className="flex items-center gap-1">
-                    <Users className="h-4 w-4 text-gray-400" />
-                    <span className="font-medium text-gray-900">{ride.seatsAvailable}</span>
+                    <Users className="h-4 w-4 text-muted-foreground" />
+                    <span className="font-medium text-foreground">{ride.seatsAvailable}</span>
                   </div>
                 </div>
                 <div>
-                  <div className="text-sm text-gray-500 mb-1">Price per Seat</div>
+                  <div className="text-sm text-muted-foreground mb-1">Price per Seat</div>
                   <div className="flex items-center gap-1">
-                    <DollarSign className="h-4 w-4 text-emerald-600" />
-                    <span className="font-bold text-emerald-600">OMR {ride.pricePerSeat}</span>
+                    <DollarSign className="h-4 w-4 text-primary" />
+                    <span className="font-bold text-primary">OMR {ride.pricePerSeat}</span>
                   </div>
                 </div>
                 {ride.carModel && (
                   <div>
-                    <div className="text-sm text-gray-500 mb-1">Vehicle</div>
-                    <div className="font-medium text-gray-900">
+                    <div className="text-sm text-muted-foreground mb-1">Vehicle</div>
+                    <div className="font-medium text-foreground">
                       {ride.carColor} {ride.carModel}
                     </div>
                   </div>
                 )}
                 {ride.carNumberPlate && (
                   <div>
-                    <div className="text-sm text-gray-500 mb-1">Number Plate</div>
-                    <div className="font-medium text-gray-900">
+                    <div className="text-sm text-muted-foreground mb-1">Number Plate</div>
+                    <div className="font-medium text-foreground">
                       {ride.carNumberPlate}
                     </div>
                   </div>
@@ -456,8 +456,8 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
                 <>
                   <Separator />
                   <div>
-                    <div className="text-sm text-gray-500 mb-1">Notes</div>
-                    <div className="text-sm text-gray-700">{ride.notes}</div>
+                    <div className="text-sm text-muted-foreground mb-1">Notes</div>
+                    <div className="text-sm text-muted-foreground">{ride.notes}</div>
                   </div>
                 </>
               )}
@@ -466,7 +466,7 @@ const SingleRideMap: React.FC<SingleRideMapProps> = ({
               <div className="flex gap-3 pt-2">
                 <Button
                   onClick={() => onRequestRide(ride.id)}
-                  className="flex-1 bg-emerald-600 hover:bg-emerald-700"
+                  className="flex-1 bg-primary hover:bg-primary-hover"
                 >
                   Request This Ride
                 </Button>

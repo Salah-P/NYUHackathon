@@ -20,7 +20,7 @@ function ActionCard({ icon: Icon, title, description, href, bgColor, iconColor }
       href={href}
       className={cn(
         "group block p-8 rounded-2xl transition-transform duration-200",
-        "bg-[#03045e] border-2 border-[#FFD700]",
+        "bg-[#171717] border-2 border-border",
         "hover:scale-105 hover:shadow-2xl",
         "cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2",
         bgColor
@@ -29,19 +29,19 @@ function ActionCard({ icon: Icon, title, description, href, bgColor, iconColor }
       <div className="flex flex-col items-center text-center h-full">
         {/* Icon */}
         <div className={cn(
-          "flex items-center justify-center w-16 h-16 rounded-full mb-6 action-card-icon border-2 border-[#FFD700]",
-          "bg-[#03045e] shadow-lg group-hover:shadow-xl"
+          "flex items-center justify-center w-16 h-16 rounded-full mb-6 action-card-icon border-2 border-border",
+          "bg-[#171717] shadow-lg group-hover:shadow-xl"
         )}>
           <Icon className={cn(
-            "w-8 h-8 text-[#FFD700] action-card-text",
+            "w-8 h-8 text-[#D7FF65] action-card-text",
             iconColor
           )} />
         </div>
         {/* Content */}
-        <h3 className="text-xl font-bold text-[#FFD700] mb-3 action-card-text">
+        <h3 className="text-xl font-bold text-foreground mb-3 action-card-text">
           {title}
         </h3>
-        <p className="text-[#FFD700] text-sm leading-relaxed action-card-text">
+        <p className="text-muted-foreground text-sm leading-relaxed action-card-text">
           {description}
         </p>
       </div>
@@ -93,7 +93,7 @@ export function DashboardActionCards() {
   return (
     <div className="px-4 py-8 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-2xl font-bold text-white mb-8">Quick Actions</h2>
+        <h2 className="text-2xl font-bold text-foreground mb-8">Quick Actions</h2>
         <div 
           ref={elementRef as any}
           className={cn(

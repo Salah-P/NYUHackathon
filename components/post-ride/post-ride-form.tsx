@@ -205,32 +205,32 @@ export function PostRideForm() {
     <div className="max-w-4xl mx-auto space-y-6">
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Driver Information */}
-        <Card className="bg-black text-white rounded-2xl shadow-md">
+        <Card className="bg-background text-foreground rounded-2xl shadow-md">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-white">
-              <Users className="h-5 w-5 text-[#FFD700]" />
+            <CardTitle className="flex items-center gap-2 text-foreground">
+              <Users className="h-5 w-5 text-[#D7FF65]" />
               Driver Information
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="driverName" className="text-white">Driver Name</Label>
+                <Label htmlFor="driverName" className="text-foreground">Driver Name</Label>
                 <Input
                   id="driverName"
                   type="text"
                   value={formData.driverName}
                   onChange={(e) => setFormData(prev => ({ ...prev, driverName: e.target.value }))}
                   placeholder="Your full name"
-                  className="bg-black text-white border-[#FFD700] h-12 rounded-xl"
+                  className="bg-background text-foreground border-primary h-12 rounded-xl"
                   readOnly
                 />
               </div>
 
               {formData.contact && (
                 <div className="space-y-2">
-                  <Label htmlFor="contact" className="flex items-center gap-2 text-white">
-                    <Phone className="h-4 w-4 text-[#FFD700]" /> Driver Contact
+                  <Label htmlFor="contact" className="flex items-center gap-2 text-foreground">
+                    <Phone className="h-4 w-4 text-[#D7FF65]" /> Driver Contact
                   </Label>
                   <Input
                     id="contact"
@@ -238,9 +238,9 @@ export function PostRideForm() {
                     value={formData.contact}
                     onChange={() => {}}
                     readOnly
-                    className="bg-black text-white border-[#FFD700] h-12 rounded-xl"
+                    className="bg-background text-foreground border-primary h-12 rounded-xl"
                   />
-                  <p className="text-xs text-white/70">Fetched automatically from your profile</p>
+                  <p className="text-xs text-foreground/70">Fetched automatically from your profile</p>
                 </div>
               )}
             </div>
@@ -248,18 +248,18 @@ export function PostRideForm() {
         </Card>
 
         {/* Travel Date & Time */}
-        <Card className="bg-black text-white rounded-2xl shadow-md">
+        <Card className="bg-background text-foreground rounded-2xl shadow-md">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-white">
-              <CalendarIcon className="h-5 w-5 text-[#FFD700]" />
+            <CardTitle className="flex items-center gap-2 text-foreground">
+              <CalendarIcon className="h-5 w-5 text-[#D7FF65]" />
               Travel Date & Time
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="date" className="flex items-center gap-2 text-white">
-                  <CalendarIcon className="h-4 w-4 text-[#FFD700]" />
+                <Label htmlFor="date" className="flex items-center gap-2 text-foreground">
+                  <CalendarIcon className="h-4 w-4 text-[#D7FF65]" />
                   Date
                 </Label>
                 <Popover>
@@ -267,12 +267,12 @@ export function PostRideForm() {
                     <UIButton
                       variant="outline"
                       id="date"
-                      className={`w-full justify-start text-left font-medium rounded-xl border border-[#FFD700] bg-black text-white hover:bg-black/90 ${errors.date ? 'border-red-500' : ''}`}
+                      className={`w-full justify-start text-left font-medium rounded-xl border border-primary bg-background text-foreground hover:bg-background/90 ${errors.date ? 'border-red-500' : ''}`}
                     >
                       {selectedDate ? format(selectedDate, 'PPP') : <span>Select a date</span>}
                     </UIButton>
                   </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0 bg-black text-white border border-[#FFD700]" align="start">
+                  <PopoverContent className="w-auto p-0 bg-background text-foreground border border-primary" align="start">
                     <Calendar
                       mode="single"
                       selected={selectedDate}
@@ -295,15 +295,15 @@ export function PostRideForm() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="timeSlot" className="flex items-center gap-2 text-white">
-                  <Clock className="h-4 w-4 text-[#FFD700]" />
+                <Label htmlFor="timeSlot" className="flex items-center gap-2 text-foreground">
+                  <Clock className="h-4 w-4 text-[#D7FF65]" />
                   Time Slot
                 </Label>
                 <Select
                   value={formData.timeSlot}
                   onValueChange={(value) => setFormData(prev => ({ ...prev, timeSlot: value }))}
                 >
-                  <SelectTrigger id="timeSlot" className={errors.time ? "border-red-500" : "border-[#FFD700] bg-black text-white h-12 rounded-xl"}>
+                  <SelectTrigger id="timeSlot" className={errors.time ? "border-red-500" : "border-primary bg-background text-foreground h-12 rounded-xl"}>
                     <SelectValue placeholder="Select a time slot" />
                   </SelectTrigger>
                   <SelectContent>
@@ -324,13 +324,13 @@ export function PostRideForm() {
         </Card>
 
         {/* Route Selection Section */}
-        <Card className="bg-black text-white rounded-2xl shadow-md">
+        <Card className="bg-background text-foreground rounded-2xl shadow-md">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-white">
-              <MapPin className="h-5 w-5 text-[#FFD700]" />
+            <CardTitle className="flex items-center gap-2 text-foreground">
+              <MapPin className="h-5 w-5 text-[#D7FF65]" />
               Select Your Route
             </CardTitle>
-            <CardDescription className="text-white/70">Choose your start and end locations</CardDescription>
+            <CardDescription className="text-foreground/70">Choose your start and end locations</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {/* Location Inputs */}
@@ -376,17 +376,17 @@ export function PostRideForm() {
         </Card>
 
         {/* Car Details */}
-        <Card className="bg-black text-white rounded-2xl shadow-md">
+        <Card className="bg-background text-foreground rounded-2xl shadow-md">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-white">
-              <Car className="h-5 w-5 text-[#FFD700]" />
+            <CardTitle className="flex items-center gap-2 text-foreground">
+              <Car className="h-5 w-5 text-[#D7FF65]" />
               Car Details
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="carDetails" className="flex items-center gap-2 text-white">
-                <Car className="h-4 w-4 text-[#FFD700]" />
+              <Label htmlFor="carDetails" className="flex items-center gap-2 text-foreground">
+                <Car className="h-4 w-4 text-[#D7FF65]" />
                 Car Details
               </Label>
               <Input
@@ -395,7 +395,7 @@ export function PostRideForm() {
                 value={formData.carDetails}
                 onChange={(e) => setFormData(prev => ({ ...prev, carDetails: e.target.value }))}
                 placeholder="e.g., Toyota Camry 2020, Black"
-                className={`${errors.carDetails ? "border-red-500" : "border-[#FFD700]"} bg-black text-white h-12 rounded-xl`}
+                className={`${errors.carDetails ? "border-red-500" : "border-primary"} bg-background text-foreground h-12 rounded-xl`}
                 required
               />
               {errors.carDetails && (
@@ -408,15 +408,15 @@ export function PostRideForm() {
 
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="seats" className="flex items-center gap-2 text-white">
-                  <Users className="h-4 w-4 text-[#FFD700]" />
+                <Label htmlFor="seats" className="flex items-center gap-2 text-foreground">
+                  <Users className="h-4 w-4 text-[#D7FF65]" />
                   Available Seats
                 </Label>
                 <Select
                   value={formData.seats.toString()}
                   onValueChange={(value) => setFormData(prev => ({ ...prev, seats: Number.parseInt(value) }))}
                 >
-                  <SelectTrigger className={errors.seats ? "border-red-500" : "border-[#FFD700] bg-black text-white h-12 rounded-xl"}>
+                  <SelectTrigger className={errors.seats ? "border-red-500" : "border-primary bg-background text-foreground h-12 rounded-xl"}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -436,8 +436,8 @@ export function PostRideForm() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="carNumberPlate" className="flex items-center gap-2 text-white">
-                  <Car className="h-4 w-4 text-[#FFD700]" />
+                <Label htmlFor="carNumberPlate" className="flex items-center gap-2 text-foreground">
+                  <Car className="h-4 w-4 text-[#D7FF65]" />
                   Car Number Plate
                 </Label>
                 <Input
@@ -446,51 +446,51 @@ export function PostRideForm() {
                   value={formData.carNumberPlate}
                   onChange={(e) => setFormData(prev => ({ ...prev, carNumberPlate: e.target.value }))}
                   placeholder="e.g., ABC 12345"
-                  className="bg-black text-white border-[#FFD700] h-12 rounded-xl"
+                  className="bg-background text-foreground border-primary h-12 rounded-xl"
                   required
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="notes" className="text-white">Additional Notes (Optional)</Label>
+              <Label htmlFor="notes" className="text-foreground">Additional Notes (Optional)</Label>
               <Textarea
                 id="notes"
                 value={formData.notes}
                 onChange={(e) => setFormData(prev => ({ ...prev, notes: e.target.value }))}
                 placeholder="Any special instructions, preferences, or additional information..."
                 rows={3}
-                className="bg-black text-white border-[#FFD700] rounded-xl"
+                className="bg-background text-foreground border-primary rounded-xl"
               />
             </div>
           </CardContent>
         </Card>
 
         {/* Pricing Details (Placeholder) */}
-        <Card className="bg-black text-white rounded-2xl shadow-md">
+        <Card className="bg-background text-foreground rounded-2xl shadow-md">
           <CardHeader>
-            <CardTitle className="text-white">Pricing Details</CardTitle>
-            <CardDescription className="text-white/70">
+            <CardTitle className="text-foreground">Pricing Details</CardTitle>
+            <CardDescription className="text-foreground/70">
               Pricing will be calculated automatically based on distance and time.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid gap-3 md:grid-cols-3">
               <div>
-                <p className="text-sm text-white/70">Estimated Distance</p>
-                <p className="text-lg font-semibold text-white">
+                <p className="text-sm text-foreground/70">Estimated Distance</p>
+                <p className="text-lg font-semibold text-foreground">
                   {formData.route.distance > 0 ? `${(formData.route.distance / 1000).toFixed(1)} km` : "—"}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-white/70">Estimated Duration</p>
-                <p className="text-lg font-semibold text-white">
+                <p className="text-sm text-foreground/70">Estimated Duration</p>
+                <p className="text-lg font-semibold text-foreground">
                   {formData.route.duration > 0 ? `${Math.round(formData.route.duration / 60)} min` : "—"}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-white/70">Price per Seat</p>
-                <p className="text-lg font-semibold text-white">Auto-calculated</p>
+                <p className="text-sm text-foreground/70">Price per Seat</p>
+                <p className="text-lg font-semibold text-foreground">Auto-calculated</p>
               </div>
             </div>
           </CardContent>

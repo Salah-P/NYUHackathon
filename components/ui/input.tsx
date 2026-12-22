@@ -64,7 +64,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               <LeftIcon className={cn(
                 "h-4 w-4 transition-colors duration-200",
                 hasError ? "text-red-500" : 
-                isFocused ? "text-primary" : "text-secondary"
+                isFocused ? "text-primary" : "text-muted-foreground"
               )} />
             </div>
           )}
@@ -83,7 +83,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               'file:text-foreground selection:bg-primary selection:text-primary-foreground',
               'h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs',
               'transition-all duration-200 outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium',
-              'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:text-gray-400 disabled:bg-gray-50',
+              'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:text-muted-foreground disabled:bg-card',
               'md:text-sm',
               
               // Padding adjustments for icons
@@ -91,10 +91,10 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               (RightIcon || showPasswordToggle || isInputValid || hasError) && 'pr-10',
               
               // Placeholder styles
-              'placeholder:text-secondary',
+              'placeholder:text-muted-foreground bg-card text-foreground',
               
               // Border and focus states
-              !hasError && !isInputValid && 'border-secondary',
+              !hasError && !isInputValid && 'border-border',
               isFocused && !hasError && 'border-primary ring-2 ring-primary/20',
               hasError && 'border-red-500 ring-2 ring-red-500/20',
               isInputValid && !isFocused && !hasError && 'border-green-500',
@@ -120,7 +120,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="text-gray-400 hover:text-gray-600 transition-colors duration-200"
+                className="text-muted-foreground hover:text-muted-foreground transition-colors duration-200"
                 tabIndex={-1}
               >
                 {showPassword ? (
@@ -133,7 +133,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             {RightIcon && !showPasswordToggle && !hasError && !isInputValid && (
               <RightIcon className={cn(
                 "h-4 w-4 transition-colors duration-200",
-                isFocused ? "text-primary" : "text-secondary"
+                isFocused ? "text-primary" : "text-muted-foreground"
               )} />
             )}
           </div>
@@ -148,7 +148,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               </p>
             )}
             {helperText && !hasError && (
-              <p className="text-sm text-secondary">
+              <p className="text-sm text-muted-foreground">
                 {helperText}
               </p>
             )}
@@ -156,7 +156,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           {maxLength && (
             <p className={cn(
               "text-sm ml-2",
-              hasError ? "text-red-500" : "text-secondary"
+              hasError ? "text-red-500" : "text-muted-foreground"
             )}>
               {valueString.length}/{maxLength}
             </p>

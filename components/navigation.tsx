@@ -48,7 +48,7 @@ export function Navigation() {
   }
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#FFD700] md:top-0 md:bottom-auto" style={{ backgroundColor: '#000000' }}>
+    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border md:top-0 md:bottom-auto" style={{ backgroundColor: '#090909' }}>
       <div className="container mx-auto flex h-16 items-center justify-around md:justify-center md:gap-8">
         {links.map((link) => {
           const Icon = link.icon
@@ -60,13 +60,13 @@ export function Navigation() {
               className={cn(
                 "flex flex-col items-center gap-1 px-4 py-2 text-sm font-medium transition-all duration-300 rounded-md md:flex-row md:gap-2",
                 isActive 
-                  ? "text-[#FFD700] font-semibold" 
-                  : "text-white hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)]",
+                  ? "text-[#D7FF65] font-semibold" 
+                  : "text-foreground hover:text-[#D7FF65] hover:shadow-[0_0_10px_rgba(215,255,101,0.6)]",
               )}
             >
               <Icon className={cn(
                 "h-5 w-5",
-                isActive ? "text-[#FFD700]" : "text-white"
+                isActive ? "text-[#D7FF65]" : "text-foreground"
               )} />
               <span className="text-xs md:text-sm">{link.label}</span>
             </Link>
@@ -77,7 +77,7 @@ export function Navigation() {
             variant="ghost"
             size="sm"
             onClick={handleLogout}
-            className="flex flex-col items-center gap-1 px-4 py-2 text-sm font-medium text-white hover:text-[#00BFFF] hover:shadow-[0_0_10px_rgba(0,191,255,0.6)] transition-all duration-300 rounded-md md:flex-row md:gap-2"
+            className="flex flex-col items-center gap-1 px-4 py-2 text-sm font-medium text-foreground hover:text-[#D7FF65] hover:shadow-[0_0_10px_rgba(215,255,101,0.6)] transition-all duration-300 rounded-md md:flex-row md:gap-2"
           >
             <LogOut className="h-5 w-5" />
             <span className="text-xs md:text-sm">Logout</span>

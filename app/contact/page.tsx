@@ -14,7 +14,7 @@ export const revalidate = 21600 // Revalidate every 6 hours
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       {/* Main Container with Max Width */}
       <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
         
@@ -23,10 +23,10 @@ export default function ContactPage() {
           <div className="mb-8 flex justify-center">
             <Logo size="lg" />
           </div>
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="text-4xl font-bold text-foreground mb-4">
             Contact Us
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Have questions? We're here to help!
           </p>
         </div>

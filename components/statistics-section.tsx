@@ -20,16 +20,16 @@ function StatisticItem({ icon: Icon, number, label, className, isVisible = false
       className
     )}>
       {/* Icon */}
-      <div className="flex items-center justify-center w-12 h-12 rounded-full bg-white/10 mb-4 transition-transform duration-500 delay-200">
+      <div className="flex items-center justify-center w-12 h-12 rounded-full bg-card mb-4 transition-transform duration-500 delay-200">
         <Icon className={cn(
-          "w-6 h-6 text-white transition-transform duration-500 delay-200",
+          "w-6 h-6 text-foreground transition-transform duration-500 delay-200",
           isVisible ? "scale-100" : "scale-75"
         )} />
       </div>
       
       {/* Number */}
       <div className={cn(
-        "text-4xl md:text-5xl lg:text-6xl font-bold mb-2 bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent transition-all duration-700 delay-300",
+        "text-4xl md:text-5xl lg:text-6xl font-bold mb-2 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent transition-all duration-700 delay-300",
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
       )}>
         {number}
@@ -37,7 +37,7 @@ function StatisticItem({ icon: Icon, number, label, className, isVisible = false
       
       {/* Label */}
       <div className={cn(
-        "text-white/80 text-sm md:text-base font-medium transition-all duration-500 delay-400",
+        "text-muted-foreground text-sm md:text-base font-medium transition-all duration-500 delay-400",
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
       )}>
         {label}
@@ -79,7 +79,7 @@ export function StatisticsSection() {
     <section 
       ref={elementRef}
       className={cn(
-        "w-full py-20 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 relative overflow-hidden scroll-reveal",
+        "w-full py-20 bg-gradient-to-r from-background via-card to-background relative overflow-hidden scroll-reveal",
         isVisible && "visible"
       )}
     >

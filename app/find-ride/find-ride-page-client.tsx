@@ -161,21 +161,21 @@ export function FindRidePageClient() {
       <div className="container mx-auto px-4 py-8 max-w-7xl">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-primary-dark mb-3">Find a Ride</h1>
+          <h1 className="text-4xl font-bold text-foreground mb-3">Find a Ride</h1>
           <p className="text-lg text-secondary-gray">Search for rides and connect with fellow students</p>
         </div>
 
         {/* Search Filters */}
-        <Card className="mb-8 shadow-sm border-0 text-white" style={{ backgroundColor: '#000000', background: '#000000' }}>
+        <Card className="mb-8 shadow-sm border-0 text-foreground" style={{ backgroundColor: '#171717', background: '#171717' }}>
           <CardHeader className="pb-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-red-50 rounded-lg">
+                <div className="p-2 bg-primary/10 rounded-lg">
                   <Filter className="h-5 w-5 text-accent-red" />
                 </div>
                 <div>
-                  <CardTitle className="text-xl text-white">Search Filters</CardTitle>
-                  <CardDescription className="mt-1 text-gray-300">Refine your search to find the perfect ride</CardDescription>
+                  <CardTitle className="text-xl text-foreground">Search Filters</CardTitle>
+                  <CardDescription className="mt-1 text-muted-foreground">Refine your search to find the perfect ride</CardDescription>
                 </div>
               </div>
             <div className="flex items-center gap-2">
@@ -208,43 +208,43 @@ export function FindRidePageClient() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
             {/* From */}
             <div className="space-y-2">
-              <Label htmlFor="from" className="text-white">From</Label>
+              <Label htmlFor="from" className="text-foreground">From</Label>
               <Input
                 id="from"
                 placeholder="Pickup location"
                 value={filters.from}
                 onChange={(e) => setFilters(prev => ({ ...prev, from: e.target.value }))}
-                className="bg-black text-white border-[#FFD700]"
+                className="bg-background text-foreground border-primary"
               />
             </div>
 
             {/* To */}
             <div className="space-y-2">
-              <Label htmlFor="to" className="text-white">To</Label>
+              <Label htmlFor="to" className="text-foreground">To</Label>
               <Input
                 id="to"
                 placeholder="Destination"
                 value={filters.to}
                 onChange={(e) => setFilters(prev => ({ ...prev, to: e.target.value }))}
-                className="bg-black text-white border-[#FFD700]"
+                className="bg-background text-foreground border-primary"
               />
             </div>
 
             {/* Date */}
             <div className="space-y-2">
-              <Label htmlFor="date" className="text-white">Date</Label>
+              <Label htmlFor="date" className="text-foreground">Date</Label>
               <Popover>
                 <PopoverTrigger asChild>
                   <UIButton
                     variant="outline"
                     id="date"
-                    className="w-full justify-start text-left font-normal rounded-xl border-2 transition-all duration-200 bg-black text-white hover:bg-black/80 hover:text-white border-yellow-400"
+                    className="w-full justify-start text-left font-normal rounded-xl border-2 transition-all duration-200 bg-background text-foreground hover:bg-background/80 hover:text-foreground border-border"
                   >
                     <CalendarIcon className="mr-2 h-4 w-4" />
                     {filters.date ? format(new Date(filters.date), 'PPP') : <span>Select a date</span>}
                   </UIButton>
                 </PopoverTrigger>
-                <PopoverContent className="w-auto p-0 bg-black text-white border-yellow-400" align="start">
+                <PopoverContent className="w-auto p-0 bg-background text-foreground border-border" align="start">
                   <Calendar
                     mode="single"
                     selected={filters.date ? new Date(filters.date) : undefined}
@@ -261,30 +261,30 @@ export function FindRidePageClient() {
 
             {/* Gender */}
             <div className="space-y-2">
-              <Label htmlFor="gender" className="text-white">Gender</Label>
+              <Label htmlFor="gender" className="text-foreground">Gender</Label>
               <Select value={filters.gender} onValueChange={(value) => setFilters(prev => ({ ...prev, gender: value }))}>
-                <SelectTrigger className="bg-black text-white border-[#FFD700]">
+                <SelectTrigger className="bg-background text-foreground border-primary">
                   <SelectValue placeholder="Any" />
                 </SelectTrigger>
-                <SelectContent className="bg-black text-white border-[#FFD700]">
-                  <SelectItem value="any" className="text-white hover:bg-gray-800">Any</SelectItem>
-                  <SelectItem value="male" className="text-white hover:bg-gray-800">Male</SelectItem>
-                  <SelectItem value="female" className="text-white hover:bg-gray-800">Female</SelectItem>
+                <SelectContent className="bg-background text-foreground border-primary">
+                  <SelectItem value="any" className="text-foreground hover:bg-card">Any</SelectItem>
+                  <SelectItem value="male" className="text-foreground hover:bg-card">Male</SelectItem>
+                  <SelectItem value="female" className="text-foreground hover:bg-card">Female</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             {/* University */}
             <div className="space-y-2">
-              <Label htmlFor="university" className="text-white">University</Label>
+              <Label htmlFor="university" className="text-foreground">University</Label>
               <Select value={filters.university} onValueChange={(value) => setFilters(prev => ({ ...prev, university: value }))}>
-                <SelectTrigger className="bg-black text-white border-[#FFD700]">
+                <SelectTrigger className="bg-background text-foreground border-primary">
                   <SelectValue placeholder="All" />
                 </SelectTrigger>
-                <SelectContent className="bg-black text-white border-[#FFD700]">
-                  <SelectItem value="all" className="text-white hover:bg-gray-800">All Universities</SelectItem>
+                <SelectContent className="bg-background text-foreground border-primary">
+                  <SelectItem value="all" className="text-foreground hover:bg-card">All Universities</SelectItem>
                   {ACTIVE_UNIVERSITIES.map((university) => (
-                    <SelectItem key={university.value} value={university.value} className="text-white hover:bg-gray-800">
+                    <SelectItem key={university.value} value={university.value} className="text-foreground hover:bg-card">
                       {university.name}
                     </SelectItem>
                   ))}
@@ -298,18 +298,18 @@ export function FindRidePageClient() {
         {/* View Toggle and Results */}
         <div className="space-y-6">
           {/* View Toggle */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 text-white rounded-lg shadow-sm border border-[#FFD700]" style={{ backgroundColor: '#000000', background: '#000000' }}>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 text-foreground rounded-lg shadow-sm border border-primary" style={{ backgroundColor: '#171717', background: '#171717' }}>
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-2">
-                <span className="text-lg font-semibold text-white">
+                <span className="text-lg font-semibold text-foreground">
                   {filteredRides.length}
                 </span>
-                <span className="text-gray-300">
+                <span className="text-muted-foreground">
                   {filteredRides.length === 1 ? "ride" : "rides"} found
                 </span>
               </div>
               {hasActiveFilters && (
-                <Badge variant="secondary" className="bg-red-50 text-accent-red border-red-200">
+                <Badge variant="secondary" className="bg-primary/10 text-primary border-border">
                   Filtered
                 </Badge>
               )}
@@ -321,7 +321,7 @@ export function FindRidePageClient() {
                   variant="outline"
                   size="sm"
                   onClick={handleBackToList}
-                  className="flex items-center gap-2 border-gray-300 hover:bg-gray-50"
+                  className="flex items-center gap-2 border-border hover:bg-background"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   Back to List
@@ -335,8 +335,8 @@ export function FindRidePageClient() {
                   onClick={() => setViewMode("list")}
                   className={`flex items-center gap-2 transition-all duration-200 ${
                     viewMode === "list" 
-                      ? "bg-[#FFD700] shadow-sm text-black" 
-                      : "text-gray-300 hover:text-[#FFD700]"
+                      ? "bg-primary shadow-sm text-primary-foreground" 
+                      : "text-muted-foreground hover:text-primary"
                   }`}
                 >
                   <List className="h-4 w-4" />
@@ -348,8 +348,8 @@ export function FindRidePageClient() {
                   onClick={() => setViewMode("map")}
                   className={`flex items-center gap-2 transition-all duration-200 ${
                     viewMode === "map" 
-                      ? "bg-[#FFD700] shadow-sm text-black" 
-                      : "text-gray-300 hover:text-[#FFD700]"
+                      ? "bg-primary shadow-sm text-primary-foreground" 
+                      : "text-muted-foreground hover:text-primary"
                   }`}
                 >
                   <Map className="h-4 w-4" />
@@ -363,12 +363,12 @@ export function FindRidePageClient() {
         {isLoading ? (
           <div className="min-h-[400px] flex items-center justify-center">
             <div className="text-center">
-              <div className="mb-4 h-8 w-8 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent mx-auto"></div>
-              <p className="text-gray-600 font-medium">Loading rides...</p>
+              <div className="mb-4 h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent mx-auto"></div>
+              <p className="text-muted-foreground font-medium">Loading rides...</p>
             </div>
           </div>
         ) : filteredRides.length === 0 ? (
-          <div className="min-h-[400px] flex items-center justify-center rounded-lg border border-dashed border-gray-300 bg-gray-50/30">
+          <div className="min-h-[400px] flex items-center justify-center rounded-lg border border-dashed border-border bg-background/30">
             <EmptyState
               icon={SearchX}
               title="No rides found"
@@ -413,31 +413,31 @@ export function FindRidePageClient() {
                 {/* Map */}
                 <div className="lg:col-span-2">
                   <Card className="shadow-lg border-0 overflow-hidden">
-                    <CardHeader className="bg-gradient-to-r from-emerald-50 to-teal-50 border-b">
+                    <CardHeader className="bg-card border-b border-border">
                       <CardTitle className="flex items-center gap-3 text-xl">
-                        <div className="p-2 bg-emerald-100 rounded-lg">
-                          <Map className="h-5 w-5 text-emerald-600" />
+                        <div className="p-2 bg-primary/15 rounded-lg">
+                          <Map className="h-5 w-5 text-primary" />
                         </div>
                         Available Rides on Map
                       </CardTitle>
-                      <CardDescription className="text-gray-600">
+                      <CardDescription className="text-muted-foreground">
                         Click on numbered markers to view ride details and request rides
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="p-0">
                       <Suspense fallback={
-                        <div className="h-[600px] bg-gray-50 flex items-center justify-center">
+                        <div className="h-[600px] bg-background flex items-center justify-center">
                           <div className="text-center">
                             <div className="relative mb-4">
-                              <div className="h-8 w-8 text-emerald-600 animate-pulse flex items-center justify-center mx-auto">
+                              <div className="h-8 w-8 text-primary animate-pulse flex items-center justify-center mx-auto">
                                 📍
                               </div>
                               <div className="absolute -top-1 -right-1">
-                                <div className="h-4 w-4 text-emerald-500 animate-spin border-2 border-emerald-500 border-t-transparent rounded-full"></div>
+                                <div className="h-4 w-4 text-primary animate-spin border-2 border-primary border-t-transparent rounded-full"></div>
                               </div>
                             </div>
-                            <p className="text-gray-700 font-medium">Loading interactive map...</p>
-                            <p className="text-gray-500 text-sm mt-1">This may take a few seconds</p>
+                            <p className="text-muted-foreground font-medium">Loading interactive map...</p>
+                            <p className="text-muted-foreground text-sm mt-1">This may take a few seconds</p>
                           </div>
                         </div>
                       }>
@@ -455,14 +455,14 @@ export function FindRidePageClient() {
                 {/* Side Panel / Bottom Sheet */}
                 <div className="lg:col-span-1">
                   <Card className="h-fit shadow-lg border-0">
-                    <CardHeader className="bg-gradient-to-r from-emerald-50 to-teal-50 border-b">
+                    <CardHeader className="bg-card border-b border-border">
                       <CardTitle className="flex items-center gap-2 text-lg">
-                        <div className="p-1.5 bg-emerald-100 rounded-md">
-                          <List className="h-4 w-4 text-emerald-600" />
+                        <div className="p-1.5 bg-primary/15 rounded-md">
+                          <List className="h-4 w-4 text-primary" />
                         </div>
                         Ride List
                       </CardTitle>
-                      <CardDescription className="text-gray-600">
+                      <CardDescription className="text-muted-foreground">
                         {filteredRides.length} rides available
                       </CardDescription>
                     </CardHeader>
@@ -470,7 +470,7 @@ export function FindRidePageClient() {
                       {filteredRides.map((ride, index) => (
                         <div 
                           key={ride.id} 
-                          className="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 hover:border-emerald-200 transition-all duration-200 cursor-pointer group"
+                          className="border border-border rounded-lg p-4 hover:bg-background hover:border-border transition-all duration-200 cursor-pointer group"
                           onClick={() => handleViewRideDetails(ride)}
                           style={{
                             animationDelay: `${index * 100}ms`,
@@ -479,36 +479,36 @@ export function FindRidePageClient() {
                         >
                           <div className="flex items-start justify-between mb-3">
                             <div className="flex items-center gap-3">
-                              <div className="h-8 w-8 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 font-semibold text-sm">
+                              <div className="h-8 w-8 bg-primary/15 rounded-full flex items-center justify-center text-primary font-semibold text-sm">
                                 {index + 1}
                               </div>
                               <div>
-                                <div className="font-medium text-sm text-gray-900">{ride.driverName}</div>
+                                <div className="font-medium text-sm text-foreground">{ride.driverName}</div>
                                 <div className="flex items-center gap-1">
                                   <span className="text-yellow-400 text-xs">★</span>
-                                  <span className="text-xs text-gray-600">{ride.driverRating.toFixed(1)}</span>
+                                  <span className="text-xs text-muted-foreground">{ride.driverRating.toFixed(1)}</span>
                                 </div>
                               </div>
                             </div>
-                            <Badge variant="secondary" className="text-xs bg-emerald-100 text-emerald-700">
+                            <Badge variant="secondary" className="text-xs bg-primary/15 text-primary-hover">
                               {ride.seatsAvailable} seats
                             </Badge>
                           </div>
                           
-                          <div className="text-xs text-gray-600 mb-3 leading-relaxed">
+                          <div className="text-xs text-muted-foreground mb-3 leading-relaxed">
                             <div className="truncate">{ride.pickup.address}</div>
-                            <div className="text-center text-gray-400 my-1">↓</div>
+                            <div className="text-center text-muted-foreground my-1">↓</div>
                             <div className="truncate">{ride.dropoff.address}</div>
                           </div>
                           
                           <div className="flex items-center justify-between">
-                            <div className="text-lg font-bold text-emerald-600">
+                            <div className="text-lg font-bold text-primary">
                               OMR {ride.pricePerSeat}
                             </div>
                             <Button
                               size="sm"
                               variant="outline"
-                              className="text-xs border-emerald-200 text-emerald-700 hover:bg-emerald-50 group-hover:border-emerald-300"
+                              className="text-xs border-border text-primary-hover hover:bg-card group-hover:border-primary"
                             >
                               View Route
                             </Button>

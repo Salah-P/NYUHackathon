@@ -13,12 +13,12 @@ export const revalidate = 604800 // Revalidate weekly
 
 export default function PrivacyPolicy() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200">
+      <div className="bg-card border-b border-border">
         <div className="max-w-4xl mx-auto px-4 py-6">
           <div className="flex items-center gap-4">
-            <Button variant="ghost" size="sm" asChild className="text-gray-600 hover:text-gray-900">
+            <Button variant="ghost" size="sm" asChild className="text-muted-foreground hover:text-foreground">
               <Link href="/">
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back to Home
@@ -27,8 +27,8 @@ export default function PrivacyPolicy() {
             <div className="flex items-center gap-3">
               <Logo size="sm" nonClickable />
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">Privacy Policy</h1>
-                <p className="text-sm text-gray-500">Last updated: October 2024</p>
+                <h1 className="text-2xl font-bold text-foreground">Privacy Policy</h1>
+                <p className="text-sm text-muted-foreground">Last updated: October 2024</p>
               </div>
             </div>
           </div>
@@ -37,45 +37,45 @@ export default function PrivacyPolicy() {
 
       {/* Main Content */}
       <div className="max-w-4xl mx-auto px-4 py-8">
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+        <div className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
           {/* Table of Contents */}
-          <div className="bg-gray-50 px-8 py-6 border-b border-gray-200">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+          <div className="bg-background px-8 py-6 border-b border-border">
+            <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
               <Shield className="w-5 h-5" />
               Table of Contents
             </h2>
             <nav className="grid grid-cols-1 md:grid-cols-2 gap-2">
-              <a href="#introduction" className="text-sm text-emerald-600 hover:text-emerald-700 hover:underline">
+              <a href="#introduction" className="text-sm text-primary hover:text-primary-hover hover:underline">
                 Introduction
               </a>
-              <a href="#information-collected" className="text-sm text-emerald-600 hover:text-emerald-700 hover:underline">
+              <a href="#information-collected" className="text-sm text-primary hover:text-primary-hover hover:underline">
                 1. Information We Collect
               </a>
-              <a href="#how-we-use" className="text-sm text-emerald-600 hover:text-emerald-700 hover:underline">
+              <a href="#how-we-use" className="text-sm text-primary hover:text-primary-hover hover:underline">
                 2. How We Use Your Information
               </a>
-              <a href="#information-sharing" className="text-sm text-emerald-600 hover:text-emerald-700 hover:underline">
+              <a href="#information-sharing" className="text-sm text-primary hover:text-primary-hover hover:underline">
                 3. Information Sharing
               </a>
-              <a href="#data-security" className="text-sm text-emerald-600 hover:text-emerald-700 hover:underline">
+              <a href="#data-security" className="text-sm text-primary hover:text-primary-hover hover:underline">
                 4. Data Security Measures
               </a>
-              <a href="#user-rights" className="text-sm text-emerald-600 hover:text-emerald-700 hover:underline">
+              <a href="#user-rights" className="text-sm text-primary hover:text-primary-hover hover:underline">
                 5. User Rights
               </a>
-              <a href="#cookies" className="text-sm text-emerald-600 hover:text-emerald-700 hover:underline">
+              <a href="#cookies" className="text-sm text-primary hover:text-primary-hover hover:underline">
                 6. Cookies and Tracking
               </a>
-              <a href="#third-party" className="text-sm text-emerald-600 hover:text-emerald-700 hover:underline">
+              <a href="#third-party" className="text-sm text-primary hover:text-primary-hover hover:underline">
                 7. Third-Party Services
               </a>
-              <a href="#children-privacy" className="text-sm text-emerald-600 hover:text-emerald-700 hover:underline">
+              <a href="#children-privacy" className="text-sm text-primary hover:text-primary-hover hover:underline">
                 8. Children's Privacy
               </a>
-              <a href="#changes" className="text-sm text-emerald-600 hover:text-emerald-700 hover:underline">
+              <a href="#changes" className="text-sm text-primary hover:text-primary-hover hover:underline">
                 9. Changes to Privacy Policy
               </a>
-              <a href="#contact" className="text-sm text-emerald-600 hover:text-emerald-700 hover:underline">
+              <a href="#contact" className="text-sm text-primary hover:text-primary-hover hover:underline">
                 10. Contact Us
               </a>
             </nav>
@@ -86,14 +86,14 @@ export default function PrivacyPolicy() {
             {/* Introduction */}
             <section id="introduction" className="mb-8">
               <div className="mb-8">
-                <h2 className="text-2xl font-semibold text-gray-900 mb-4">Our Commitment to Your Privacy</h2>
-                <p className="text-lg text-gray-700 leading-relaxed">
+                <h2 className="text-2xl font-semibold text-foreground mb-4">Our Commitment to Your Privacy</h2>
+                <p className="text-lg text-muted-foreground leading-relaxed">
                   At Wasla, we are committed to protecting your privacy and ensuring the security of your personal information. 
                   As a student-focused carpooling platform, we understand the importance of maintaining trust and transparency 
                   when handling your data. This Privacy Policy explains how we collect, use, store, and protect your information 
                   when you use our services.
                 </p>
-                <p className="text-gray-700 leading-relaxed mt-4">
+                <p className="text-muted-foreground leading-relaxed mt-4">
                   We believe in giving you control over your data and will always be transparent about our practices. 
                   Your privacy is not just a legal requirement for us—it's a core value that guides every decision we make.
                 </p>
@@ -102,14 +102,14 @@ export default function PrivacyPolicy() {
 
             {/* Section 1: Information We Collect */}
             <section id="information-collected" className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">1. Information We Collect</h2>
-              <div className="space-y-4 text-gray-700">
+              <h2 className="text-2xl font-semibold text-foreground mb-4">1. Information We Collect</h2>
+              <div className="space-y-4 text-muted-foreground">
                 <p>
                   We collect only the information necessary to provide you with safe, reliable carpooling services. 
                   We minimize data collection and only gather what is essential for our platform to function effectively.
                 </p>
 
-                <h3 className="text-xl font-medium text-gray-900">Personal Information</h3>
+                <h3 className="text-xl font-medium text-foreground">Personal Information</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Account Information:</strong> Name, university email address, phone number, university affiliation, 
@@ -125,7 +125,7 @@ export default function PrivacyPolicy() {
                   </li>
                 </ul>
 
-                <h3 className="text-xl font-medium text-gray-900">Ride-Related Information</h3>
+                <h3 className="text-xl font-medium text-foreground">Ride-Related Information</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Ride Details:</strong> Pickup and destination locations, ride times, pricing information, 
@@ -141,7 +141,7 @@ export default function PrivacyPolicy() {
                   </li>
                 </ul>
 
-                <h3 className="text-xl font-medium text-gray-900">Platform Usage Information</h3>
+                <h3 className="text-xl font-medium text-foreground">Platform Usage Information</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Account Activity:</strong> Login times, feature usage, and platform interactions
@@ -156,7 +156,7 @@ export default function PrivacyPolicy() {
                   </li>
                 </ul>
 
-                <h3 className="text-xl font-medium text-gray-900">Financial Information</h3>
+                <h3 className="text-xl font-medium text-foreground">Financial Information</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Payment Data:</strong> Wallet balance, transaction history, and payment method 
@@ -172,14 +172,14 @@ export default function PrivacyPolicy() {
 
             {/* Section 2: How We Use Your Information */}
             <section id="how-we-use" className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">2. How We Use Your Information</h2>
-              <div className="space-y-4 text-gray-700">
+              <h2 className="text-2xl font-semibold text-foreground mb-4">2. How We Use Your Information</h2>
+              <div className="space-y-4 text-muted-foreground">
                 <p>
                   We use your information exclusively to provide, maintain, and improve our carpooling services. 
                   We never sell your personal data to third parties for marketing purposes.
                 </p>
 
-                <h3 className="text-xl font-medium text-gray-900">Core Service Functions</h3>
+                <h3 className="text-xl font-medium text-foreground">Core Service Functions</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Ride Matching:</strong> Connecting you with compatible drivers and passengers based 
@@ -199,7 +199,7 @@ export default function PrivacyPolicy() {
                   </li>
                 </ul>
 
-                <h3 className="text-xl font-medium text-gray-900">Platform Improvement and Support</h3>
+                <h3 className="text-xl font-medium text-foreground">Platform Improvement and Support</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Customer Support:</strong> Responding to your inquiries and providing technical assistance
@@ -218,7 +218,7 @@ export default function PrivacyPolicy() {
                   </li>
                 </ul>
 
-                <h3 className="text-xl font-medium text-gray-900">Legal and Safety Purposes</h3>
+                <h3 className="text-xl font-medium text-foreground">Legal and Safety Purposes</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Compliance:</strong> Meeting legal obligations and regulatory requirements
@@ -236,14 +236,14 @@ export default function PrivacyPolicy() {
 
             {/* Section 3: Information Sharing */}
             <section id="information-sharing" className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">3. Information Sharing</h2>
-              <div className="space-y-4 text-gray-700">
+              <h2 className="text-2xl font-semibold text-foreground mb-4">3. Information Sharing</h2>
+              <div className="space-y-4 text-muted-foreground">
                 <p>
                   We are committed to protecting your privacy and only share your information in very limited circumstances. 
                   We never sell your personal data.
                 </p>
 
-                <h3 className="text-xl font-medium text-gray-900">With Other Platform Users</h3>
+                <h3 className="text-xl font-medium text-foreground">With Other Platform Users</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Ride Participants:</strong> We share limited information between drivers and passengers 
@@ -260,7 +260,7 @@ export default function PrivacyPolicy() {
                   </li>
                 </ul>
 
-                <h3 className="text-xl font-medium text-gray-900">With Service Providers</h3>
+                <h3 className="text-xl font-medium text-foreground">With Service Providers</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Payment Processors:</strong> Financial information is shared only with secure 
@@ -276,7 +276,7 @@ export default function PrivacyPolicy() {
                   </li>
                 </ul>
 
-                <h3 className="text-xl font-medium text-gray-900">Legal Requirements</h3>
+                <h3 className="text-xl font-medium text-foreground">Legal Requirements</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Law Enforcement:</strong> We may share information when required by law, court order, 
@@ -296,14 +296,14 @@ export default function PrivacyPolicy() {
 
             {/* Section 4: Data Security Measures */}
             <section id="data-security" className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">4. Data Security Measures</h2>
-              <div className="space-y-4 text-gray-700">
+              <h2 className="text-2xl font-semibold text-foreground mb-4">4. Data Security Measures</h2>
+              <div className="space-y-4 text-muted-foreground">
                 <p>
                   The security of your personal information is our top priority. We implement industry-standard 
                   security measures to protect your data against unauthorized access, alteration, disclosure, or destruction.
                 </p>
 
-                <h3 className="text-xl font-medium text-gray-900">Technical Safeguards</h3>
+                <h3 className="text-xl font-medium text-foreground">Technical Safeguards</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Encryption:</strong> All data is encrypted in transit and at rest using strong encryption protocols
@@ -322,7 +322,7 @@ export default function PrivacyPolicy() {
                   </li>
                 </ul>
 
-                <h3 className="text-xl font-medium text-gray-900">Operational Security</h3>
+                <h3 className="text-xl font-medium text-foreground">Operational Security</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Staff Training:</strong> All team members receive regular training on data protection 
@@ -341,8 +341,8 @@ export default function PrivacyPolicy() {
                   </li>
                 </ul>
 
-                <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
-                  <p className="text-blue-800">
+                <div className="bg-card p-4 rounded-lg border border-border">
+                  <p className="text-foreground">
                     <strong>Note:</strong> While we implement strong security measures, no internet-based system 
                     can be guaranteed 100% secure. We encourage you to use strong, unique passwords and report 
                     any suspicious activity immediately.
@@ -353,14 +353,14 @@ export default function PrivacyPolicy() {
 
             {/* Section 5: User Rights */}
             <section id="user-rights" className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">5. User Rights</h2>
-              <div className="space-y-4 text-gray-700">
+              <h2 className="text-2xl font-semibold text-foreground mb-4">5. User Rights</h2>
+              <div className="space-y-4 text-muted-foreground">
                 <p>
                   You have important rights regarding your personal information. We are committed to helping you 
                   exercise these rights and maintain control over your data.
                 </p>
 
-                <h3 className="text-xl font-medium text-gray-900">Access and Portability</h3>
+                <h3 className="text-xl font-medium text-foreground">Access and Portability</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>View Your Data:</strong> You can access and review most of your personal information 
@@ -375,7 +375,7 @@ export default function PrivacyPolicy() {
                   </li>
                 </ul>
 
-                <h3 className="text-xl font-medium text-gray-900">Correction and Updates</h3>
+                <h3 className="text-xl font-medium text-foreground">Correction and Updates</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Update Information:</strong> You can correct or update your personal information 
@@ -387,7 +387,7 @@ export default function PrivacyPolicy() {
                   </li>
                 </ul>
 
-                <h3 className="text-xl font-medium text-gray-900">Deletion and Account Closure</h3>
+                <h3 className="text-xl font-medium text-foreground">Deletion and Account Closure</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Delete Account:</strong> You can request account deletion at any time, and we will 
@@ -404,7 +404,7 @@ export default function PrivacyPolicy() {
                   </li>
                 </ul>
 
-                <h3 className="text-xl font-medium text-gray-900">How to Exercise Your Rights</h3>
+                <h3 className="text-xl font-medium text-foreground">How to Exercise Your Rights</h3>
                 <p>
                   To exercise any of these rights, you can:
                 </p>
@@ -418,14 +418,14 @@ export default function PrivacyPolicy() {
 
             {/* Section 6: Cookies and Tracking */}
             <section id="cookies" className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">6. Cookies and Tracking</h2>
-              <div className="space-y-4 text-gray-700">
+              <h2 className="text-2xl font-semibold text-foreground mb-4">6. Cookies and Tracking</h2>
+              <div className="space-y-4 text-muted-foreground">
                 <p>
                   We use cookies and similar technologies to improve your experience on our platform. 
                   We are transparent about our use of these technologies and give you control over your preferences.
                 </p>
 
-                <h3 className="text-xl font-medium text-gray-900">Types of Cookies We Use</h3>
+                <h3 className="text-xl font-medium text-foreground">Types of Cookies We Use</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Essential Cookies:</strong> Required for basic platform functionality, 
@@ -441,7 +441,7 @@ export default function PrivacyPolicy() {
                   </li>
                 </ul>
 
-                <h3 className="text-xl font-medium text-gray-900">Managing Your Preferences</h3>
+                <h3 className="text-xl font-medium text-foreground">Managing Your Preferences</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Browser Settings:</strong> You can control cookies through your browser settings, 
@@ -461,14 +461,14 @@ export default function PrivacyPolicy() {
 
             {/* Section 7: Third-Party Services */}
             <section id="third-party" className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">7. Third-Party Services</h2>
-              <div className="space-y-4 text-gray-700">
+              <h2 className="text-2xl font-semibold text-foreground mb-4">7. Third-Party Services</h2>
+              <div className="space-y-4 text-muted-foreground">
                 <p>
                   We work with carefully selected third-party service providers to deliver secure, 
                   reliable services. All partners are required to meet our privacy and security standards.
                 </p>
 
-                <h3 className="text-xl font-medium text-gray-900">Payment Processing</h3>
+                <h3 className="text-xl font-medium text-foreground">Payment Processing</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Secure Payment Partners:</strong> Financial transactions are processed through 
@@ -484,7 +484,7 @@ export default function PrivacyPolicy() {
                   </li>
                 </ul>
 
-                <h3 className="text-xl font-medium text-gray-900">Authentication and Security</h3>
+                <h3 className="text-xl font-medium text-foreground">Authentication and Security</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Identity Verification:</strong> Third-party verification services help confirm 
@@ -496,7 +496,7 @@ export default function PrivacyPolicy() {
                   </li>
                 </ul>
 
-                <h3 className="text-xl font-medium text-gray-900">Platform Infrastructure</h3>
+                <h3 className="text-xl font-medium text-foreground">Platform Infrastructure</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Cloud Services:</strong> Reliable cloud infrastructure providers host our platform 
@@ -508,8 +508,8 @@ export default function PrivacyPolicy() {
                   </li>
                 </ul>
 
-                <div className="bg-green-50 p-4 rounded-lg border border-green-200">
-                  <p className="text-green-800">
+                <div className="bg-card p-4 rounded-lg border border-border">
+                  <p className="text-foreground">
                     <strong>Important:</strong> All third-party partners are bound by strict data protection 
                     agreements and may only use your information for the specific services they provide to Wasla. 
                     We regularly audit our partners to ensure compliance with our privacy standards.
@@ -520,10 +520,10 @@ export default function PrivacyPolicy() {
 
             {/* Section 8: Children's Privacy */}
             <section id="children-privacy" className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">8. Children's Privacy</h2>
-              <div className="space-y-4 text-gray-700">
-                <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
-                  <p className="text-yellow-800">
+              <h2 className="text-2xl font-semibold text-foreground mb-4">8. Children's Privacy</h2>
+              <div className="space-y-4 text-muted-foreground">
+                <div className="bg-card p-4 rounded-lg border border-border">
+                  <p className="text-foreground">
                     <strong>University Students Only:</strong> Wasla is designed exclusively for university 
                     students and is not intended for use by children under 18 without appropriate supervision.
                   </p>
@@ -535,7 +535,7 @@ export default function PrivacyPolicy() {
                   attending that institution.
                 </p>
 
-                <h3 className="text-xl font-medium text-gray-900">Age Verification</h3>
+                <h3 className="text-xl font-medium text-foreground">Age Verification</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>University Email Required:</strong> All users must have a valid university email 
@@ -561,15 +561,15 @@ export default function PrivacyPolicy() {
 
             {/* Section 9: Changes to Privacy Policy */}
             <section id="changes" className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">9. Changes to Privacy Policy</h2>
-              <div className="space-y-4 text-gray-700">
+              <h2 className="text-2xl font-semibold text-foreground mb-4">9. Changes to Privacy Policy</h2>
+              <div className="space-y-4 text-muted-foreground">
                 <p>
                   We may update this Privacy Policy from time to time to reflect changes in our practices, 
                   technology, or legal requirements. We are committed to keeping you informed about how we 
                   handle your information.
                 </p>
 
-                <h3 className="text-xl font-medium text-gray-900">Notification of Changes</h3>
+                <h3 className="text-xl font-medium text-foreground">Notification of Changes</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
                     <strong>Email Notification:</strong> We will notify you of significant changes via email 
@@ -585,14 +585,14 @@ export default function PrivacyPolicy() {
                   </li>
                 </ul>
 
-                <h3 className="text-xl font-medium text-gray-900">Your Continued Use</h3>
+                <h3 className="text-xl font-medium text-foreground">Your Continued Use</h3>
                 <p>
                   Your continued use of Wasla after any changes to this Privacy Policy constitutes your 
                   acceptance of the updated terms. If you do not agree with the changes, you should 
                   discontinue use of our platform and may request account deletion if desired.
                 </p>
 
-                <h3 className="text-xl font-medium text-gray-900">Previous Versions</h3>
+                <h3 className="text-xl font-medium text-foreground">Previous Versions</h3>
                 <p>
                   We maintain records of previous versions of this Privacy Policy for your reference 
                   and to ensure transparency about any changes we make.
@@ -602,16 +602,16 @@ export default function PrivacyPolicy() {
 
             {/* Section 10: Contact Us */}
             <section id="contact" className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">10. Contact Us</h2>
-              <div className="space-y-4 text-gray-700">
+              <h2 className="text-2xl font-semibold text-foreground mb-4">10. Contact Us</h2>
+              <div className="space-y-4 text-muted-foreground">
                 <p>
                   If you have questions, concerns, or requests regarding this Privacy Policy or how we handle 
                   your personal information, we encourage you to contact us. We are committed to addressing 
                   your privacy concerns promptly and transparently.
                 </p>
                 
-                <div className="bg-gray-50 p-6 rounded-lg">
-                  <h3 className="text-lg font-medium text-gray-900 mb-3">Privacy Contact Information</h3>
+                <div className="bg-background p-6 rounded-lg">
+                  <h3 className="text-lg font-medium text-foreground mb-3">Privacy Contact Information</h3>
                   <ul className="space-y-3">
                     <li>
                       <strong>Privacy Officer Email:</strong> privacy@wasla.om
@@ -620,7 +620,7 @@ export default function PrivacyPolicy() {
                       <strong>General Support:</strong> support@wasla.om
                     </li>
                     <li>
-                      <strong>Contact Form:</strong> <a href="/contact" className="text-emerald-600 hover:text-emerald-700">Use our Contact Us page</a>
+                      <strong>Contact Form:</strong> <a href="/contact" className="text-primary hover:text-primary-hover">Use our Contact Us page</a>
                     </li>
                     <li>
                       <strong>Response Time:</strong> We typically respond to privacy inquiries within 48 hours
@@ -628,7 +628,7 @@ export default function PrivacyPolicy() {
                   </ul>
                 </div>
 
-                <h3 className="text-xl font-medium text-gray-900">Data Subject Requests</h3>
+                <h3 className="text-xl font-medium text-foreground">Data Subject Requests</h3>
                 <p>
                   For requests related to your personal data (access, correction, deletion, portability), 
                   please contact us with the subject line "Data Subject Request" and include:
@@ -639,7 +639,7 @@ export default function PrivacyPolicy() {
                   <li>Any additional information needed to verify your identity</li>
                 </ul>
 
-                <h3 className="text-xl font-medium text-gray-900">Complaints and Concerns</h3>
+                <h3 className="text-xl font-medium text-foreground">Complaints and Concerns</h3>
                 <p>
                   If you believe we have not handled your personal information in accordance with this Privacy 
                   Policy or applicable laws, please contact us immediately. We take all privacy concerns seriously 
@@ -649,13 +649,13 @@ export default function PrivacyPolicy() {
             </section>
 
             {/* Footer */}
-            <div className="mt-12 pt-8 border-t border-gray-200">
+            <div className="mt-12 pt-8 border-t border-border">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-muted-foreground">
                     This Privacy Policy was last updated on October 2024.
                   </p>
-                  <p className="text-sm text-gray-500 mt-1">
+                  <p className="text-sm text-muted-foreground mt-1">
                     We are committed to protecting your privacy and transparent data practices.
                   </p>
                 </div>

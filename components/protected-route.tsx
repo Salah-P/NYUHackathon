@@ -27,10 +27,10 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   // Show loading spinner while checking authentication status or while not on client
   if (!isClient || isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
-          <div className="mb-4 h-8 w-8 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent mx-auto"></div>
-          <p className="text-gray-600 font-medium">Loading...</p>
+          <div className="mb-4 h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent mx-auto"></div>
+          <p className="text-muted-foreground font-medium">Loading...</p>
         </div>
       </div>
     )
@@ -40,10 +40,10 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   // This prevents flash of content before redirect
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
-          <div className="mb-4 h-8 w-8 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent mx-auto"></div>
-          <p className="text-gray-600 font-medium">Redirecting to login...</p>
+          <div className="mb-4 h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent mx-auto"></div>
+          <p className="text-muted-foreground font-medium">Redirecting to login...</p>
         </div>
       </div>
     )
